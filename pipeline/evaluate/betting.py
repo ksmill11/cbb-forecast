@@ -43,6 +43,9 @@ def replay(p: pd.DataFrame, f: pd.DataFrame, lines: pd.DataFrame) -> pd.DataFram
             # Always learned from last recorded lines: opening lines only exist recently.
             slope = cover.fit(d[d["season"] < season], last)
             now = d[(d["season"] == season) & line.reindex(d.index).notna()]
+            if market == "Spread" and len(now):
+                now = now[[not cover.looks_backwards(m, k) for m, k in
+                           zip(now["margin"], line[now.index], strict=True)]]
             gap, result = now["margin"] - line[now.index], now["actual_margin"] - line[now.index]
             out.append(pd.DataFrame({
                 "season": season, "market": market, "line": when, "date": f.loc[now.index, "date"],
@@ -89,6 +92,8 @@ def run(features: pd.DataFrame, lines: pd.DataFrame) -> str:
         f"{f['date'].max():%Y-%m-%d}. **A backtest, not live results.** Every bet risks 1 unit at "
         "-110, where 52.4% must win to break even. Seasons are named by the year they end.", "",
         "- We cannot confirm these prices could have been bet. Opening lines move quickly.",
+        "- Neutral-site spreads are left out in 2023 and 2026, because the source lists some of "
+        "them backwards. Before this was found on 2026-12-30, they made past profits look better.",
         "- Past rosters and Torvik ratings were downloaded later and may carry hindsight. "
         f"{last - 1}-{last % 100:02d} data was downloaded during the season.", "",
         "## The suggestion rule: every side with a chance to cover above break-even", "",

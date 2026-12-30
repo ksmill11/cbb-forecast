@@ -8,7 +8,8 @@ export function Report() {
   const players = useData<PlayerReport>("player_report").data;
   if (error) return <Failed what="the report card" />;
   if (!data) return <Loading />;
-  const model = data.games_with_a_line["The model"], line = data.games_with_a_line["Closing line"];
+  const checked = data.games_with_a_checked_line ?? data.games_with_a_line;
+  const model = checked["The model"], line = checked["Closing line"];
   const right = live?.filter((r) => r.home_win > 0.5 === r.home_won).length ?? 0;
   const show = (n: number | null, d: number) => (n === null ? "–" : n.toFixed(d));
   return (
@@ -27,10 +28,11 @@ export function Report() {
         </div>
       ) : <p>No live prediction has finished yet. Everything below is a test on a past season.</p>}
       <h2>Compared with simpler methods, 2025–⁠26</h2>
-      <Table head={["Method", "Margin miss", "Total miss", "Winners"]} rows={Object.entries(data.games_with_a_line).map(([name, s]) => [
+      <Table head={["Method", "Margin miss", "Total miss", "Winners"]} rows={Object.entries(checked).map(([name, s]) => [
         name === "Closing line" ? "Last recorded betting line" : name, show(s.margin_error, 2), show(s.total_error, 2), `${show(s["picked_winner_%"], 1)}%`])} />
       <p className="note">
-        Smaller misses are better. On totals the line is clearly better than the model, so totals are never suggested. Past rosters and
+        Smaller misses are better. Corrected December 30, 2026: some neutral-site spreads had been saved backwards by the source, which hid
+        that the line beats the model. Those games are left out here. On totals the line is clearly better than the model, so totals are never suggested. Past rosters and
         Torvik ratings were downloaded later and may carry some hindsight.
       </p>
       <h2>Can you trust the confidence meter?</h2>

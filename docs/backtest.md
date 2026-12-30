@@ -1,6 +1,6 @@
 # Backtest report
 
-Generated 2026-12-30 21:08 UTC. Division I games only. Every season is predicted by a model trained only on earlier seasons, using only what was known before each game's date. **These are backtests, not live results.**
+Generated 2026-12-30 22:50 UTC. Division I games only. Every season is predicted by a model trained only on earlier seasons, using only what was known before each game's date. **These are backtests, not live results.**
 
 ## Validation: 2024-25
 All games:
@@ -22,7 +22,7 @@ Only games that also have a betting line:
 | My ratings only | 5436 | 0.5157 | 0.1748 | 72.83 | 8.9305 | 12.9528 |
 | The model without Torvik | 5436 | 0.5129 | 0.1735 | 72.85 | 8.861 | 12.8661 |
 | The model | 5436 | 0.51 | 0.1723 | 73.6 | 8.8265 | 12.8402 |
-| Closing line | 5436 | 0.5074 | 0.1712 | 73.93 | 8.7421 | 12.674 |
+| Closing line | 5436 | 0.5073 | 0.1712 | 73.93 | 8.7421 | 12.674 |
 
 - Betting lines are the last ones recorded by CollegeBasketballData. We cannot confirm they are true closing prices. Before 2022-23 none are from a named sportsbook.
 - Rosters and Torvik ratings were downloaded after these seasons ended, so they could carry some hindsight. The version without Torvik is shown for that reason. Live results settle it.
@@ -58,6 +58,17 @@ Only games that also have a betting line:
 | The model without Torvik | 5747 | 0.5208 | 0.1768 | 72.21 | 9.0552 | 13.6357 |
 | The model | 5747 | 0.5192 | 0.1759 | 72.75 | 9.018 | 13.6022 |
 | Closing line | 5747 | 0.52 | 0.1764 | 72.12 | 9.0134 | 13.3741 |
+
+**Corrected on 2026-12-30.** The source lists some neutral-site spreads backwards this season, which made the line look worse than it was. Without neutral-site games:
+
+| method | games | log_loss | brier | picked_winner_% | margin_error | total_error |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Home team wins | 5049 | 0.6506 | 0.229 | 64.49 | 11.7655 | 16.0188 |
+| Elo | 5049 | 0.5416 | 0.183 | 72.13 | 9.7947 | nan |
+| My ratings only | 5049 | 0.5154 | 0.1748 | 72.71 | 9.1047 | 13.7085 |
+| The model without Torvik | 5049 | 0.5129 | 0.1737 | 72.77 | 9.0563 | 13.661 |
+| The model | 5049 | 0.5107 | 0.1725 | 73.36 | 9.0083 | 13.6311 |
+| Closing line | 5049 | 0.5051 | 0.1707 | 73.24 | 8.9195 | 13.4282 |
 
 - Betting lines are the last ones recorded by CollegeBasketballData. We cannot confirm they are true closing prices. Before 2022-23 none are from a named sportsbook.
 - Rosters and Torvik ratings were downloaded after these seasons ended, so they could carry some hindsight. The version without Torvik is shown for that reason. Live results settle it.

@@ -143,7 +143,11 @@ def _final_section(saved: dict) -> list[str]:
            f"All choices were fixed before this season was opened on {saved['opened'][:10]}. "
            "All games:", "", frame(saved["all_games"], "method"), "",
            "Only games that also have a betting line:", "",
-           frame(saved["games_with_a_line"], "method"), *NOTES,
+           frame(saved["games_with_a_line"], "method"), "", *(
+               ["**Corrected on 2026-12-30.** The source lists some neutral-site spreads backwards "
+                "this season, which made the line look worse than it was. Without neutral-site "
+                "games:", "", frame(saved["games_with_a_checked_line"], "method")]
+               if "games_with_a_checked_line" in saved else []), *NOTES,
            "When the model gave a team this chance, how often did it win?", "",
            _markdown(pd.DataFrame(saved["calibration"]).T.rename_axis("chance")
                      .pipe(_whole_games).round(3)), ""]

@@ -223,6 +223,20 @@ def lines_table(lines: pd.DataFrame, games: pd.DataFrame, teams: TeamTable) -> p
                  ].sort_values(["date", "game_id", "provider"]).reset_index(drop=True)
 
 
+# Seasons in which CollegeBasketballData lists some neutral-site spreads the wrong way round. Where
+# one team was a clear favourite, 1% to 11% of them were backwards; at home sites almost none were.
+# A close game cannot be checked, so every neutral-site spread in these seasons is left out.
+BACKWARDS = {2017, 2018, 2019, 2020, 2021, 2022, 2023, 2026}
+
+
+def drop_unreliable_spreads(lines: pd.DataFrame, games: pd.DataFrame) -> pd.DataFrame:
+    neutral = games.loc[games["neutral"].astype(bool), "game_id"]
+    bad = lines["season"].isin(BACKWARDS) & lines["game_id"].isin(neutral)
+    out = lines.copy()
+    out.loc[bad, ["spread", "spread_open", "home_moneyline", "away_moneyline"]] = pd.NA
+    return out
+
+
 def check_division_one(schedule: pd.DataFrame, d1: set[int], torvik_ids: set[int],
                        season: int) -> None:
     """Torvik also rates schools that join later or sat a season out (2020-21).
@@ -334,6 +348,8 @@ def build(seasons: list[int]) -> tuple[dict[str, pd.DataFrame], Notes]:
         notes.unavailable += [f"{source.name}: using an older copy of {f}" for f in source.stale]
 
     tables = {k: pd.concat(v, ignore_index=True) for k, v in parts.items() if v}
+    if "lines" in tables:
+        tables["lines"] = drop_unreliable_spreads(tables["lines"], tables["games"])
     config.TABLES.mkdir(parents=True, exist_ok=True)
     for name, frame in tables.items():
         frame.to_parquet(config.TABLES / f"{name}.parquet", index=False)

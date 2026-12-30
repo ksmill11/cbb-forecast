@@ -8,7 +8,13 @@ import numpy as np
 import pandas as pd
 
 from pipeline import config
-from pipeline.export.live import current_lines, first_suggestions, middle_line, official
+from pipeline.export.live import (
+    current_lines,
+    first_suggestions,
+    middle_line,
+    official,
+    still_suggested,
+)
 from pipeline.quality import _markdown
 
 BREAK_EVEN = 52.4  # share of bets that must win at the usual price of -110
@@ -82,10 +88,11 @@ def suggestions_page(log: pd.DataFrame, tables: dict[str, pd.DataFrame],
              + (f"That is {100 * won / n:.1f}%, give or take {196 * np.sqrt(0.25 / n):.1f}. "
                 if n else "") + f"Break-even at -110 is {BREAK_EVEN}%.", "",
              "Every spread where the model's estimated chance to cover beats break-even, most "
-             "likely first.", "",
+             "likely first. A suggestion marked withdrawn no longer passes on the newest numbers, "
+             "but still counts in the live record.", "",
              "**Not a proven edge.** In a backtest of 2026-27 through December 29, this rule went "
-             "365-364 (50.1%) against the last recorded line, which loses money, and 390-342 "
-             "(53.3%) against opening lines, too few games to rule out luck.", "",
+             "174-185 (48.5%) against the last recorded line, which loses money, and 208-172 "
+             "(54.7%) against opening lines, too few games to rule out luck.", "",
              "Check injury news first. A big gap often means the line knows something the model "
              "does not. If the spread you can get is worse than the one shown, the gap is smaller.",
              ""]
@@ -97,14 +104,22 @@ def suggestions_page(log: pd.DataFrame, tables: dict[str, pd.DataFrame],
     if made.empty:
         return "\n".join([*parts, "No upcoming suggestions."]) + "\n"
     side = pd.DataFrame(made["suggestion"].tolist(), index=made.index)
+    newest = log.sort_values("logged_at").drop_duplicates("game_id", keep="last").set_index(
+        "game_id")[["cover_chance", "margin_gap"]].reindex(made["game_id"])
+    still = np.array([still_suggested(s, None if pd.isna(c) else c, None if pd.isna(g) else g)
+                      for s, c, g in zip(made["suggestion"], newest["cover_chance"],
+                                         newest["margin_gap"], strict=True)])
     table = pd.DataFrame({
         "date": made["date"], "game": made["away"] + np.where(made["neutral"], " vs ", " at ")
         + made["home"],
         "suggestion": side["side"] + " " + side["spread"].map("{:+g}".format),
         "model has them": (made["margin"] * np.where(side["home_side"].astype(bool), 1, -1)).map(
             lambda m: f"{'winning' if m > 0 else 'losing'} by {abs(m):.1f}"),
-        "gap": side["gap"], "chance to cover": side["chance"].map("{:.1%}".format),
-        "order": side["chance"]})
+        "gap": side["gap"], "chance when suggested": side["chance"].map("{:.1%}".format),
+        "chance now": [f"{c:.1%}" if k else "-" for c, k in
+                       zip(newest["cover_chance"], still, strict=True)],
+        "still suggested": np.where(still, "yes", "**no, withdrawn**"),
+        "order": side["chance"] + still})
     table = table.sort_values(["date", "order"], ascending=[True, False])
     table = table.drop(columns="order").set_index("date")
     return "\n".join([*parts, _markdown(table)]) + "\n"

@@ -19,6 +19,14 @@ BREAK_EVEN = 110 / 210  # share of bets that must win at the usual price of -110
 FILE = "cover.json"
 
 
+def looks_backwards(margin: float, line: float) -> bool:
+    """Forecast and line clearly favour different teams, so the line was probably saved reversed.
+
+    At home sites this practically never happens with a correct line.
+    """
+    return margin * line < 0 and abs(margin) > 5 and abs(line) > 3
+
+
 def chance(gap: float, sd_margin: float, slope: float) -> float:
     """From 0.5 for no gap, rising with the gap relative to how unpredictable the game is."""
     return float(1 / (1 + np.exp(-slope * abs(gap) / sd_margin)))

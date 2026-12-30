@@ -10,29 +10,36 @@ and [player stat lines](docs/players.md).
 Average points missed on the final margin (lower is better), for games that have a betting line.
 These are backtests, not live results. Full tables: [backtest report](docs/backtest.md).
 
-| Method | 2025-26 final test (5,747 games) |
+| Method | 2025-26 final test (5,049 games) |
 |---|---:|
-| Home team wins | 11.66 |
-| Elo | 9.78 |
-| My ratings only | 9.11 |
-| **The model** | **9.02** |
-| Last recorded betting line | 9.01 |
+| Home team wins | 11.77 |
+| Elo | 9.79 |
+| My ratings only | 9.10 |
+| **The model** | **9.01** |
+| Last recorded betting line | 8.92 |
 
+- **The line is better than the model.** An earlier version of this page showed a near-tie. That was
+  wrong: the source lists some neutral-site spreads backwards in 2025-26 and several older seasons.
+  Neutral-site spreads from those seasons are now left out.
 - It picked the winner in 72.7% of all 5,752 games that season.
-- Its total-points error was 13.60, worse than the line's 13.37.
-- In 2026-27 through December 29 (2,291 games) the model missed by 9.53 and the line by 9.35. That
-  gap is wider than in the final test. Treat the final test's near-tie with the line cautiously:
-  rosters and Torvik ratings for past seasons were downloaded afterwards and may carry hindsight.
+- Its total-points error was 13.63, worse than the line's 13.43.
+- Rosters and Torvik ratings for past seasons were downloaded afterwards and may carry hindsight.
 
 Live predictions are logged before tip-off in [`predictions/`](predictions) and never edited.
 Each prediction is saved with the betting line at that moment, and flagged when the two are 2+
 points apart. Spreads where the model's estimated chance to cover beats break-even become
 [suggestions](docs/suggestions.md), each graded at the line it was made at ([live results](docs/live-results.md)). They are not a proven
-edge: against the last recorded line, the same rule went 365-364
-in 2026-27 through December 29, which loses money.
+edge: against the last recorded line, the same rule went 174-185
+in 2026-27 through December 29, which loses money, and it loses a little over the last four seasons.
 Season-by-season results against the lines are in [docs/betting.md](docs/betting.md)
 (`python -m pipeline betting`). Lines only choose suggestions; they never change predicted scores.
 Games against teams outside Division I are not predicted.
+
+## Keeping up with the season
+Team ratings, form and missing players update every day. Every Tuesday the model also relearns how
+much each input matters, with this season's games counting most. It is replaced only if relearning
+has beaten the opening-day model so far this season, and only if every test passes. Each decision is
+recorded in [model/history.jsonl](model/history.jsonl).
 
 ## Kalshi
 Each game page has a box where you type in the spread and price you see on Kalshi. It shows the

@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 
 from pipeline.export import site
+from pipeline.export.live import still_suggested
 from pipeline.models import cover
 
 NOW = pd.Timestamp("2027-01-06T14:00Z")
@@ -77,3 +78,12 @@ def test_defense_is_shown_as_higher_is_better():
     teams = pd.DataFrame({"season": 2027, "team_id": [1, 2], "conference": "X"})
     out = site.ratings_file(r, teams, pd.Series({1: "Leaky", 2: "Stingy"}))
     assert [(t["team"], t["defense"]) for t in out] == [("Stingy", 8.0), ("Leaky", -8.0)]
+
+
+def test_a_suggestion_is_withdrawn_when_the_newest_numbers_no_longer_back_it():
+    pick = {"home_side": True}
+    assert still_suggested(pick, 0.53, 3.0)
+    assert not still_suggested(pick, 0.51, 3.0)
+    assert not still_suggested(pick, 0.53, -3.0)
+    assert not still_suggested(None, 0.53, 3.0)
+    assert not still_suggested(pick, None, None)

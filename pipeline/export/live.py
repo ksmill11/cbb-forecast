@@ -147,7 +147,7 @@ def suggest(rows: list[dict], log: pd.DataFrame, slope: float) -> list[dict]:
     taken = set(earlier["game_id"]) if len(earlier) else set()
     for row in rows:
         row["suggestion"], row["cover_chance"] = None, None
-        if not row["margin_gap"]:
+        if not row["margin_gap"] or cover.looks_backwards(row["margin"], row["line"]["margin"]):
             continue
         likely = cover.chance(row["margin_gap"], row["sd_margin"], slope)
         row["cover_chance"] = round(likely, 4)
@@ -158,6 +158,15 @@ def suggest(rows: list[dict], log: pd.DataFrame, slope: float) -> list[dict]:
                              "spread": -line if home else line, "gap": abs(row["margin_gap"]),
                              "chance": round(likely, 4)}
     return rows
+
+
+def still_suggested(suggestion: dict | None, chance: float | None, gap: float | None) -> bool:
+    """Whether the newest prediction still backs a side that was suggested earlier.
+
+    The first suggestion always stays in the record. This only decides whether to keep showing it.
+    """
+    return bool(suggestion and chance and gap and chance > cover.BREAK_EVEN
+                and (gap > 0) == suggestion["home_side"])
 
 
 def first_suggestions(log: pd.DataFrame) -> pd.DataFrame:

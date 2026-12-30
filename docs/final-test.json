@@ -432,5 +432,55 @@
     "line_error": 8.96
    }
   }
+ },
+ "games_with_a_checked_line": {
+  "Home team wins": {
+   "games": 5049,
+   "log_loss": 0.6506,
+   "brier": 0.229,
+   "picked_winner_%": 64.49,
+   "margin_error": 11.7655,
+   "total_error": 16.0188
+  },
+  "Elo": {
+   "games": 5049,
+   "log_loss": 0.5416,
+   "brier": 0.183,
+   "picked_winner_%": 72.13,
+   "margin_error": 9.7947,
+   "total_error": NaN
+  },
+  "My ratings only": {
+   "games": 5049,
+   "log_loss": 0.5154,
+   "brier": 0.1748,
+   "picked_winner_%": 72.71,
+   "margin_error": 9.1047,
+   "total_error": 13.7085
+  },
+  "The model without Torvik": {
+   "games": 5049,
+   "log_loss": 0.5129,
+   "brier": 0.1737,
+   "picked_winner_%": 72.77,
+   "margin_error": 9.0563,
+   "total_error": 13.661
+  },
+  "The model": {
+   "games": 5049,
+   "log_loss": 0.5107,
+   "brier": 0.1725,
+   "picked_winner_%": 73.36,
+   "margin_error": 9.0083,
+   "total_error": 13.6311
+  },
+  "Closing line": {
+   "games": 5049,
+   "log_loss": 0.5051,
+   "brier": 0.1707,
+   "picked_winner_%": 73.24,
+   "margin_error": 8.9195,
+   "total_error": 13.4282
+  }
  }
 }

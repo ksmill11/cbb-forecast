@@ -150,3 +150,5 @@ summary { cursor: pointer; padding: 12px 0; font-weight: 600; }
 input[type="number"] { font: inherit; font-size: 16px; width: 100%; min-height: 44px; padding: 8px 14px; border: 1px solid var(--rule); border-radius: 8px; background: var(--bg); color: var(--ink); }
 .kalshi select { width: 100%; }
 .kalshi + div .pick { margin-bottom: 14px; }
+.pick.gone { background: none; color: var(--soft); }
+.pick.gone b { text-decoration: line-through; }

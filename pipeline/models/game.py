@@ -14,7 +14,7 @@ from pathlib import Path
 import lightgbm as lgb
 import numpy as np
 import pandas as pd
-from sklearn.linear_model import RidgeCV
+from sklearn.linear_model import Ridge, RidgeCV
 
 GROUPS: dict[str, list[str]] = {
     "ratings": ["base_margin", "base_total", "pace", "home_court", "games_min"],
@@ -57,12 +57,16 @@ class Linear:
     weights: list[float] = field(default_factory=list)
     intercept: float = 0.0
 
-    def fit(self, f: pd.DataFrame, y: pd.Series) -> Linear:
+    def fit(self, f: pd.DataFrame, y: pd.Series, weight: np.ndarray | None = None) -> Linear:
+        """`weight` says how much each game counts. Without it, every game counts the same."""
         x = f[self.columns].astype("float64")
         self.centre = x.mean().tolist()
         self.scale = x.std().replace(0, 1).tolist()
         z = ((x.fillna(x.mean()) - self.centre) / self.scale).to_numpy()
-        model = RidgeCV(alphas=[1, 10, 100, 1000, 5000]).fit(z, y.to_numpy())
+        if weight is None:
+            model = RidgeCV(alphas=[1, 10, 100, 1000, 5000]).fit(z, y.to_numpy())
+        else:
+            model = Ridge(alpha=100).fit(z, y.to_numpy(), sample_weight=weight)
         self.weights, self.intercept = model.coef_.tolist(), float(model.intercept_)
         return self
 

@@ -66,7 +66,7 @@ export function Profit() {
         : <><b>A past-season test, not live results.</b> The model only used what was known before each game, but {source === "opening"
           ? "opening lines move fast, so you may not have got these prices."
           : "these are the last lines recorded, which are the hardest to beat."}{" "}
-          Older seasons may include some hindsight from data downloaded later.</>}</p>
+          Older seasons may include some hindsight from data downloaded later. Neutral-site games are left out of 2025–26, because some of their spreads were saved backwards.</>}</p>
       <label className="slider" htmlFor="least">
         <span>Confident picks: at least <b>{least.toFixed(1)}%</b> likely to cover</span>
         <input id="least" type="range" min={50} max={60} step={0.2} value={least} onChange={(e) => setLeast(Number(e.target.value))} />

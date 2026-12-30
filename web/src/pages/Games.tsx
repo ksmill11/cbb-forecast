@@ -25,6 +25,16 @@ function outcome(g: Game) {
   return lead > 0 ? " ✓ Won" : lead < 0 ? " ✗ Lost" : " Tied";
 }
 
+/** An unfinished game's suggestion that the newest numbers no longer support. It still counts in the live record. */
+const withdrawn = (g: Game) => g.suggestion !== null && !g.final && !g.still_suggested;
+
+/** What to show: the newest line and chance before the game, the recorded ones once it is over. */
+function shownPick(g: Game) {
+  const s = g.suggestion!;
+  if (g.final || !g.still_suggested || !g.line || g.cover_chance === null) return s;
+  return { ...s, spread: s.home_side ? -g.line.margin : g.line.margin, chance: g.cover_chance };
+}
+
 function Card({ g }: { g: Game }) {
   const best = favourite(g);
   const started = g.status !== "scheduled" || (g.tip_utc !== null && Date.parse(g.tip_utc) < Date.now());
@@ -47,8 +57,8 @@ function Card({ g }: { g: Game }) {
         {g.margin_gap !== null && <span>Model differs by {Math.abs(g.margin_gap).toFixed(1)}</span>}
       </div>
       {g.suggestion && (
-        <p className="pick"><b>{g.suggestion.side} {spread(g.suggestion.spread)}</b>
-          <span>{pct(g.suggestion.chance, 1)} to cover{outcome(g)}</span></p>
+        <p className={withdrawn(g) ? "pick gone" : "pick"}><b>{g.suggestion.side} {spread(shownPick(g).spread)}</b>
+          <span>{withdrawn(g) ? "Withdrawn" : <>{pct(shownPick(g).chance, 1)} to cover{outcome(g)}</>}</span></p>
       )}
     </a>
   );
@@ -79,11 +89,12 @@ export function Games() {
   const day = chosen && dates.includes(chosen) ? chosen : dates.find((d) => d >= today) ?? dates[dates.length - 1];
   const name = (d: string) => d === today ? "Today" : d === addDays(today, 1) ? "Tomorrow" : d === addDays(today, -1) ? "Yesterday" : dayName(d);
   const that = games.filter((g) => g.date === day);
-  const picks = that.filter((g) => g.suggestion).sort((a, b) => b.suggestion!.chance - a.suggestion!.chance);
+  const picks = that.filter((g) => g.suggestion && !withdrawn(g)).sort((a, b) => shownPick(b).chance - shownPick(a).chance);
   const find = text.trim().toLowerCase();
-  const shown = that.filter((g) => (!only || g.suggestion) && `${g.home} ${g.away}`.toLowerCase().includes(find));
+  const shown = that.filter((g) => (!only || (g.suggestion && !withdrawn(g))) && `${g.home} ${g.away}`.toLowerCase().includes(find));
   if (sort === "confidence") shown.sort((a, b) => favourite(b).chance - favourite(a).chance);
   if (sort === "cover") shown.sort((a, b) => (b.cover_chance ?? 0) - (a.cover_chance ?? 0));
+  const gone = that.filter(withdrawn).length;
   const lines = that.filter((g) => g.line).length;
   return (
     <>
@@ -96,7 +107,7 @@ export function Games() {
           <h2>Suggested spreads</h2>
           <ol>
             {picks.map((g) => {
-              const s = g.suggestion!;
+              const s = shownPick(g);
               const m = g.margin * (s.home_side ? 1 : -1);
               return (
                 <li key={g.game_id}><a href={`#/game/${g.game_id}`}>
@@ -117,6 +128,8 @@ export function Games() {
           ? `Only ${lines} of these ${that.length} games have a betting line so far. Suggestions appear as lines are posted.`
           : "No spread is far enough from the model to suggest."}</p>
       )}
+      {gone > 0 && <p className="notice"><b>{gone} earlier {gone === 1 ? "suggestion was" : "suggestions were"} withdrawn.</b> On the newest numbers they no longer
+        look worth betting. They still count in the live record.</p>}
       <div className="tools">
         <input id="find" type="search" placeholder="Find a team" aria-label="Find a team" value={text} onChange={(e) => setText(e.target.value)} />
         <Choice label="Sort games" value={sort} onChange={setSort}
@@ -136,7 +149,7 @@ export function GamePage({ id }: { id: number }) {
   const g = games.find((x) => x.game_id === id);
   if (!g) return <><h1>Game not found</h1><p className="lead">Only upcoming and recent games are kept here. <a href="#/">See the games</a>.</p></>;
   const best = favourite(g);
-  const s = g.suggestion;
+  const s = g.suggestion && shownPick(g);
   const reasons = g.reasons.filter((r) => Math.abs(r.points) >= 0.05);
   const most = Math.max(...reasons.map((r) => Math.abs(r.points)), 1);
   return (
@@ -150,7 +163,9 @@ export function GamePage({ id }: { id: number }) {
         {g.final && <p>Final score: {g.away} {g.final[1]}, {g.home} {g.final[0]}</p>}
       </div>
       <Meter chance={best.chance} name={best.name} />
-      {s && <p className="pick big"><b>{s.side} {spread(s.spread)}</b><span>Suggested: {pct(s.chance, 1)} chance to cover{outcome(g)}</span></p>}
+      {s && (withdrawn(g)
+        ? <p className="notice"><b>Withdrawn: {s.side} {spread(s.spread)}.</b> It was suggested earlier, but no longer looks worth betting on the newest numbers.</p>
+        : <p className="pick big"><b>{s.side} {spread(s.spread)}</b><span>Suggested: {pct(s.chance, 1)} chance to cover{outcome(g)}</span></p>)}
       <h2>Where the final margin could land</h2>
       <MarginCurve margin={g.margin} sd={g.sd_margin} line={g.line?.margin ?? null} home={g.home} away={g.away} />
       <p>

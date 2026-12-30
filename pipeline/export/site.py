@@ -19,7 +19,7 @@ from pipeline.evaluate.players import FINAL_TEST as PLAYER_TEST
 from pipeline.evaluate.players import NAMES
 from pipeline.evaluate.report import FINAL_TEST
 from pipeline.export import live_players
-from pipeline.export.live import first_suggestions
+from pipeline.export.live import first_suggestions, still_suggested
 from pipeline.models import cover
 from pipeline.models.players import SHOWN
 from pipeline.models.train import FOLDER
@@ -74,9 +74,13 @@ def games_file(log: pd.DataFrame, games: pd.DataFrame, now: datetime) -> list[di
     for row in d.sort_values(["date", "real_tip"]).to_dict("records"):
         game = {k: row.get(k) for k in GAME} | {"status": row["status"], "final": None,
                                                 "suggestion": first.get(row["game_id"])}
+        game["still_suggested"] = still_suggested(
+            game["suggestion"], *(None if pd.isna(row.get(k)) else row[k]
+                                  for k in ("cover_chance", "margin_gap")))
         line = row.get("line")
         game["odds"] = cover.odds(row["margin"], line["margin"], row["sd_margin"], slope) if (
-            isinstance(line, dict)) else None
+            isinstance(line, dict)
+            and not cover.looks_backwards(row["margin"], line["margin"])) else None
         if row["status"] == "final":
             game["final"] = [int(row["home_final"]), int(row["away_final"])]
         out.append(game)

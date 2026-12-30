@@ -9,7 +9,7 @@ export interface Game {
   line: { margin: number; total: number | null; open_margin: number | null; books: number; seen_at: string } | null;
   margin_gap: number | null; cover_chance: number | null; logged_at: string; model: string;
   odds: { middle: number; width: number } | null;
-  status: string; final: [number, number] | null; suggestion: Suggestion | null;
+  status: string; final: [number, number] | null; suggestion: Suggestion | null; still_suggested: boolean;
 }
 export interface LiveRow {
   game_id: number; date: string; home: string; away: string; chance: number | null; won: 0 | 1 | null;
@@ -37,7 +37,7 @@ type Bet = [number, number, 0 | 1 | null];
 export type Backtest = Record<"opening" | "last", Record<string, { start: string; end: string; bets: Bet[] }>>;
 type Scores = Record<string, Record<string, number | null>>;
 export interface Report {
-  opened: string; all_games: Scores; games_with_a_line: Scores;
+  opened: string; all_games: Scores; games_with_a_line: Scores; games_with_a_checked_line?: Scores;
   calibration: Record<string, { games: number; said: number; happened: number }>;
 }
 

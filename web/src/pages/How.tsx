@@ -15,7 +15,7 @@ export const How = () => (
     <ul>
       <li>It does not read injury news. It only notices regulars who missed their team's last game.</li>
       <li>It does not predict games against teams outside Division I.</li>
-      <li>It has not proven that it can make money. Past tests did better than this season so far.</li>
+      <li>It has not proven that it can make money. In past tests the last betting line was more accurate, and suggestions lost a little against it.</li>
     </ul>
   </article>
 );
