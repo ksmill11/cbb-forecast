@@ -11,7 +11,7 @@ import requests
 
 from pipeline import build, config, geo, quality
 from pipeline.evaluate import betting, grade, report
-from pipeline.export import live
+from pipeline.export import live, site
 from pipeline.features.build import build_features
 from pipeline.models import cover
 from pipeline.models.game import GameModel
@@ -46,6 +46,7 @@ def main() -> int:
     commands.add_parser("train", help="train the published model on all finished seasons")
     commands.add_parser("predict", help="log predictions for games that have not started")
     commands.add_parser("betting", help="replay past seasons against the betting lines")
+    commands.add_parser("site", help="write the data files for the website")
     commands.add_parser("grade", help="score the live predictions that have finished")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
@@ -100,6 +101,8 @@ def main() -> int:
     elif args.command == "betting":
         features = pd.read_parquet(config.FEATURES / "games.parquet")
         print(betting.run(features, build.read_tables()["lines"]))
+    elif args.command == "site":
+        print(site.run(live.read_log(), build.read_tables()))
     elif args.command == "grade":
         log, tables = live.read_log(), build.read_tables()
         print(grade.write_report(log, tables))

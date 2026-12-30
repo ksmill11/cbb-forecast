@@ -1,5 +1,5 @@
 .env
-data/
+/data/
 .venv/
 __pycache__/
 *.pyc
@@ -8,3 +8,9 @@ __pycache__/
 node_modules/
 web/dist/
 *.egg-info/
+# Rebuilt by every run; only the backtest file is committed.
+web/public/data/games.json
+web/public/data/live.json
+web/public/data/meta.json
+web/public/data/ratings.json
+web/public/data/report.json

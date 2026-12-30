@@ -3,8 +3,8 @@
 Forecasts for men's college basketball: game scores and player stat lines, with an honest public
 record of how good they are. It also compares each forecast with the betting line. No profit is promised.
 
-**Status:** Phases 1 and 2 are complete: data, game model, backtest and live prediction log. The
-website comes next.
+**Status:** Phases 1 to 3 are complete: data, game model, backtests, live prediction log and
+website. Player stat lines come next.
 
 ## How good is it?
 Average points missed on the final margin (lower is better), for games that have a betting line.
@@ -88,7 +88,19 @@ itself at 800. A full rebuild from nothing uses about 330.
 3. Choose **New repository secret**. Name it `CBBD_API_KEY`, paste the key and save.
 
 ## Turning on GitHub Pages
-There is nothing to publish until Phase 3. The steps will be added here then.
+1. On GitHub, open **Settings**, then **Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Open **Actions**, choose **Daily predictions**, then **Run workflow**.
+
+The site appears at `https://<owner>.github.io/cbb-forecast/` and updates after every run.
+
+## Working on the website
+```bash
+python -m pipeline site
+```
+```bash
+cd web && npm install && npm run dev
+```
 
 ## Marking a player as out
 Add a line to `manual/overrides.csv`. The status can be `out`, `doubtful`, `questionable` or

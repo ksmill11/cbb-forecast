@@ -14,6 +14,7 @@ import pandas as pd
 from pipeline import config
 from pipeline.evaluate import backtest as bt
 from pipeline.evaluate.report import CHOSEN, TREE_WEIGHT
+from pipeline.export import site
 from pipeline.models import cover
 from pipeline.quality import _markdown
 
@@ -81,6 +82,7 @@ def run(features: pd.DataFrame, lines: pd.DataFrame) -> str:
     spreads["chance to cover"] = pd.cut(
         spreads["chance"], [0.5, 0.51, cover.BREAK_EVEN, 0.54, 0.56, 1],
         labels=["50-51%", "51-52.4%", "52.4-54%", "54-56%", "56%+"])
+    site.save("backtest", site.backtest_file(d))
     text = "\n".join([
         "# Against the betting lines", "",
         f"Generated {datetime.now(UTC):%Y-%m-%d %H:%M} UTC, games through "

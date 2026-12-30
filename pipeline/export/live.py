@@ -83,6 +83,10 @@ def predict(tables: dict[str, pd.DataFrame], model: GameModel, now: datetime | N
     games = tables["games"]
     seasons = sorted(games["season"].unique())
     f, ratings = build_features(tables, seasons, dates)
+    if ratings is not None and len(ratings):  # for the website's ratings page
+        config.STATE.mkdir(parents=True, exist_ok=True)
+        ratings[ratings["as_of"] <= today].to_parquet(
+            config.STATE / "ratings_latest.parquet", index=False)
     f = f.merge(games[["game_id", "tip_known", "home_name", "away_name"]], on="game_id")
     f = apply_overrides(f, tables["player_games"], load_overrides())
     f = f[predictable(f, now)].reset_index(drop=True)
