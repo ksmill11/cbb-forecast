@@ -47,37 +47,46 @@ def reasons(model: GameModel, f: pd.DataFrame) -> list[list[dict]]:
 
 
 def current_lines(lines: pd.DataFrame | None) -> pd.DataFrame:
-    """The middle spread and total across sportsbooks, as home-side margins, for each game.
+    """The middle spreads across sportsbooks, as home-side margins, for each game.
 
+    With an even number of books there are two middle spreads, `low` and `high`. We never average
+    them, because nobody could bet the result (+2.75, for example).
     Read only after the forecast is finished. Lines are never an input to it.
     """
     if lines is None or lines.empty:
-        return pd.DataFrame(columns=["margin", "total", "open_margin", "books", "seen_at"])
+        return pd.DataFrame(columns=["low", "high", "total", "open_margin", "books", "seen_at"])
     known = lines.dropna(subset=["spread"]).groupby("game_id")
-    numbers = known[["spread", "total", "spread_open"]].median().astype("float64")
-    return pd.DataFrame({"margin": -numbers["spread"], "total": numbers["total"],
+    columns = ["spread", "total", "spread_open"]
+    numbers = known[columns].quantile(0.5, interpolation="lower").astype("float64")
+    upper = known["spread"].quantile(0.5, interpolation="higher").astype("float64")
+    return pd.DataFrame({"low": -upper, "high": -numbers["spread"], "total": numbers["total"],
                          "open_margin": -numbers["spread_open"], "books": known.size(),
                          "seen_at": known["seen_at"].min()})
+
+
+def middle_line(margin: float, low: float, high: float) -> float:
+    """The middle spread closer to our forecast, so that a gap is never overstated."""
+    return low if abs(margin - low) <= abs(margin - high) else high
 
 
 def compare_with_line(margin: float, total: float, line: pd.Series | None) -> dict:
     """How far the published forecast is from the line, and whether that gap is 2+ points."""
     if line is None:
         return {"line": None, "margin_gap": None, "disagrees": None}
-    gap = round(float(margin - line["margin"]), 1)  # positive: we rate the home team higher
+    line_margin = middle_line(margin, line["low"], line["high"])
+    gap = round(float(margin - line_margin), 1)  # positive: we rate the home team higher
 
     def number(value: float) -> float | None:
         return None if pd.isna(value) else round(float(value), 2)
 
-    return {"line": {"margin": number(line["margin"]), "total": number(line["total"]),
+    return {"line": {"margin": number(line_margin), "total": number(line["total"]),
                      "open_margin": number(line["open_margin"]), "books": int(line["books"]),
                      "seen_at": line["seen_at"]},
             "margin_gap": gap, "disagrees": bool(abs(gap) >= DISAGREES)}
 
 
-def predict(tables: dict[str, pd.DataFrame], model: GameModel, now: datetime | None = None,
-            days: int = 2) -> list[dict]:
-    now = now or datetime.now(UTC)
+def upcoming(tables: dict[str, pd.DataFrame], now: datetime, days: int = 2) -> pd.DataFrame:
+    """Features for games that have not started, today and tomorrow."""
     today = pd.Timestamp(now).tz_convert(config.EASTERN).tz_localize(None).normalize()
     dates = [today + pd.Timedelta(days=d) for d in range(days)]
     games = tables["games"]
@@ -89,7 +98,15 @@ def predict(tables: dict[str, pd.DataFrame], model: GameModel, now: datetime | N
             config.STATE / "ratings_latest.parquet", index=False)
     f = f.merge(games[["game_id", "tip_known", "home_name", "away_name"]], on="game_id")
     f = apply_overrides(f, tables["player_games"], load_overrides())
-    f = f[predictable(f, now)].reset_index(drop=True)
+    return f[predictable(f, now)].reset_index(drop=True)
+
+
+def predict(tables: dict[str, pd.DataFrame], model: GameModel, now: datetime | None = None,
+            f: pd.DataFrame | None = None) -> list[dict]:
+    now = now or datetime.now(UTC)
+    f = upcoming(tables, now) if f is None else f
+    games = tables["games"]
+    today = pd.Timestamp(now).tz_convert(config.EASTERN).tz_localize(None).normalize()
     if f.empty:
         return []
     finals = games[(games["status"] == "final") & (games["date"] < today)]
@@ -165,7 +182,7 @@ def write_log(rows: list[dict], folder: Path | None = None) -> Path | None:
 
 def read_log(folder: Path | None = None) -> pd.DataFrame:
     """Official predictions: for each game, the last one logged before tip-off."""
-    rows = [json.loads(line) for path in sorted((folder or LOG).glob("*/*.jsonl"))
+    rows = [json.loads(line) for path in sorted((folder or LOG).glob("2*/*.jsonl"))
             for line in path.read_text().splitlines()]
     if not rows:
         return pd.DataFrame()

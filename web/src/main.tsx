@@ -8,12 +8,13 @@ import { useData, type Meta } from "./data";
 import { dayName, stamp } from "./math";
 import { GamePage, Games } from "./pages/Games";
 import { How } from "./pages/How";
+import { Players } from "./pages/Players";
 import { Profit } from "./pages/Profit";
 import { Ratings } from "./pages/Ratings";
 import { Report } from "./pages/Report";
 import "./style.css";
 
-const TABS = [["", "Games"], ["profit", "Profit"], ["ratings", "Ratings"], ["report", "Report card"], ["how", "How it works"]];
+const TABS = [["", "Games"], ["profit", "Profit"], ["players", "Players"], ["ratings", "Ratings"], ["report", "Report card"], ["how", "How it works"]];
 const route = () => location.hash.replace(/^#\/?/, "").split("/");
 
 function App() {
@@ -52,6 +53,7 @@ function App() {
         )}
         {page === "game" ? <GamePage id={Number(id)} />
           : page === "profit" ? <Profit />
+          : page === "players" ? <Players />
           : page === "ratings" ? <Ratings />
           : page === "report" ? <Report />
           : page === "how" ? <How /> : <Games />}

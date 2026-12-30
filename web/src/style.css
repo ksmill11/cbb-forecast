@@ -138,3 +138,15 @@ summary { cursor: pointer; padding: 12px 0; font-weight: 600; }
   nav a { font-size: 15px; }
 }
 @media (prefers-reduced-motion: no-preference) { .track i { transition: width 0.3s; } }
+
+.line { display: inline-flex; flex-direction: column; align-items: flex-end; line-height: 1.25; }
+.line b { font-size: 17px; }
+.line small { color: var(--soft); font-size: 13px; white-space: nowrap; }
+.line em { font-style: normal; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.lines th small { display: block; margin-left: 0; }
+.lines .doubt { color: var(--accent); font-weight: 600; }
+
+.kalshi label { display: grid; gap: 4px; font-size: 14px; color: var(--soft); flex: 1 1 130px; }
+input[type="number"] { font: inherit; font-size: 16px; width: 100%; min-height: 44px; padding: 8px 14px; border: 1px solid var(--rule); border-radius: 8px; background: var(--bg); color: var(--ink); }
+.kalshi select { width: 100%; }
+.kalshi + div .pick { margin-bottom: 14px; }

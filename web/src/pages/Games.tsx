@@ -3,6 +3,8 @@ import { MarginCurve } from "../charts";
 import { useData, type Game, type Meta } from "../data";
 import { addDays, clock, dayName, easternToday, favourite, pct, signed, spread, stamp } from "../math";
 import { Choice, Failed, Loading, Meter } from "../ui";
+import { KalshiCheck } from "./Kalshi";
+import { GamePlayers } from "./Players";
 
 const REASONS: Record<string, string> = {
   ratings: "Overall team strength", torvik: "Torvik's ratings", four_factors: "Shooting, turnovers, rebounds, free throws",
@@ -164,7 +166,9 @@ export function GamePage({ id }: { id: number }) {
           <div><dt>Total: line / model</dt><dd>{g.line.total ?? "None"} / {g.total.toFixed(1)}</dd></div>
         </dl>
       ) : <p>No line had been posted when this was saved.</p>}
-      <p className="note">Predicted {stamp(g.logged_at)}{g.line && `, with the line as of ${stamp(g.line.seen_at)}, the middle of ${g.line.books} sportsbook${g.line.books > 1 ? "s" : ""}`}. The line never changes the predicted score.</p>
+      <p className="note">Predicted {stamp(g.logged_at)}{g.line && `, with the line as of ${stamp(g.line.seen_at)}, from ${g.line.books} sportsbook${g.line.books > 1 ? "s" : ""}`}. The line never changes the predicted score.</p>
+      <KalshiCheck g={g} />
+      <GamePlayers id={g.game_id} />
       <h2>What moves the prediction</h2>
       <p>Points each part adds toward one team, compared with an average matchup.</p>
       <ul className="reasons">

@@ -7,7 +7,9 @@ export const How = () => (
     <p>It adds home court, travel and rest, recent form, shooting luck and missing regulars, then plays each game 10,000 times on the computer. The score, the win chance and the ranges all come from those same 10,000 games.</p>
     <h2>3. Compare with the betting line</h2>
     <p>Only after the score is set does it look at the line. A spread is suggested when the estimated chance to cover beats 52.4%, the break-even point at −110. That chance is learned from how past disagreements with the line turned out. The line never changes the predicted score.</p>
-    <h2>4. Keep an honest record</h2>
+    <h2>4. Predict each player</h2>
+    <p>For every player it estimates minutes first, so that each team's expected minutes add up to 200. Then it estimates shots, scoring efficiency, rebounds and assists per minute, and adjusts for pace, the opponent and missing teammates. These lines do not change the predicted score.</p>
+    <h2>5. Keep an honest record</h2>
     <p>Predictions are saved before tip-off and never edited. A suggestion is graded at the line it was first made at, even if the line moves. Past-season tests only use what was known before each game, and are always kept apart from live results.</p>
     <h2>What it cannot do</h2>
     <ul>

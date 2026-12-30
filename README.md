@@ -3,8 +3,8 @@
 Forecasts for men's college basketball: game scores and player stat lines, with an honest public
 record of how good they are. It also compares each forecast with the betting line. No profit is promised.
 
-**Status:** Phases 1 to 3 are complete: data, game model, backtests, live prediction log and
-website. Player stat lines come next.
+**Status:** Phases 1 to 4 are complete: data, game model, backtests, live prediction log, website
+and [player stat lines](docs/players.md).
 
 ## How good is it?
 Average points missed on the final margin (lower is better), for games that have a betting line.
@@ -33,6 +33,14 @@ in 2026-27 through December 29, which loses money.
 Season-by-season results against the lines are in [docs/betting.md](docs/betting.md)
 (`python -m pipeline betting`). Lines only choose suggestions; they never change predicted scores.
 Games against teams outside Division I are not predicted.
+
+## Kalshi
+Each game page has a box where you type in the spread and price you see on Kalshi. It shows the
+chance, the break-even point after Kalshi's general fee, and whether the price is worth it. What you
+type stays on your device. Kalshi's prices are not collected here because its
+[developer agreement](https://kalshi-public-docs.s3.amazonaws.com/Kalshi-Developer-Agreement.pdf)
+(section 3.1) forbids sharing them, and this site and its log are public. Suggestions and the profit
+page use sportsbook lines at -110.
 
 ## Run it on your computer
 You need [Python 3.12](https://www.python.org/downloads/) and [Git](https://git-scm.com/downloads).

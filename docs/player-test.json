@@ -1,0 +1,43 @@
+{
+ "opened": "2026-12-30T22:21:29+00:00",
+ "season": 2026,
+ "players": 87539,
+ "stats": {
+  "Minutes": {
+   "the model": 4.965,
+   "season average": 5.423,
+   "last 5 games": 5.112,
+   "inside range %": 82.8,
+   "inside corrected range %": 82.8
+  },
+  "Points": {
+   "the model": 4.214,
+   "season average": 4.287,
+   "last 5 games": 4.381,
+   "inside range %": 84.6,
+   "inside corrected range %": 81.9
+  },
+  "Rebounds": {
+   "the model": 1.775,
+   "season average": 1.826,
+   "last 5 games": 1.874,
+   "inside range %": 84.7,
+   "inside corrected range %": 84.5
+  },
+  "Assists": {
+   "the model": 1.065,
+   "season average": 1.091,
+   "last 5 games": 1.12,
+   "inside range %": 87.8,
+   "inside corrected range %": 87.5
+  },
+  "Threes made": {
+   "the model": 0.744,
+   "season average": 0.748,
+   "last 5 games": 0.771,
+   "inside range %": 88.8,
+   "inside corrected range %": 88.3
+  }
+ },
+ "note": "After the test was opened, ranges were found to be too wide for high scorers. The correction was chosen on 2022-23 to 2024-25. Misses did not change."
+}

@@ -1,5 +1,7 @@
 """The line is compared with a finished forecast, flagged at 2+ points, and graded honestly."""
 
+import math
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -18,8 +20,14 @@ def lines(*spreads):
 
 
 def test_line_is_the_middle_of_the_books_from_the_home_side():
-    line = current_lines(lines(-4.0, -5.0)).loc[1]
-    assert (line["margin"], line["open_margin"], line["books"]) == (4.5, 3.0, 2)
+    line = current_lines(lines(-4.0, -4.5, -7.0)).loc[1]
+    assert (line["low"], line["high"], line["open_margin"], line["books"]) == (4.5, 4.5, 3.0, 3)
+
+
+def test_two_books_are_never_averaged_and_the_harder_spread_is_used():
+    line = current_lines(lines(-2.5, -3.0)).loc[1]
+    assert compare_with_line(6.0, 140, line)["line"]["margin"] == 3.0  # home side: lay 3
+    assert compare_with_line(-1.0, 140, line)["line"]["margin"] == 2.5  # away side: take 2.5
 
 
 @pytest.mark.parametrize(("margin", "gap", "flag"), [
@@ -141,3 +149,9 @@ def test_lines_change_the_suggestion_but_never_the_score(monkeypatch):
             k: v for k, v in plain.items() if k not in from_line}
     assert plain["suggestion"] is None
     assert home["suggestion"]["side"] == "Home" and away["suggestion"]["side"] == "Away"
+
+
+def test_odds_at_the_line_match_the_chance_to_cover():
+    odds = cover.odds(9.0, 4.5, 11.0, 0.53)
+    at_line = 1 / (1 + math.exp((4.5 - odds["middle"]) / odds["width"]))
+    assert at_line == pytest.approx(cover.chance(4.5, 11.0, 0.53), abs=1e-3)

@@ -1,10 +1,11 @@
-import { useData, type LiveRow, type Report as Saved } from "../data";
+import { useData, type LiveRow, type PlayerReport, type Report as Saved } from "../data";
 import { pct } from "../math";
 import { Failed, Loading, Table } from "../ui";
 
 export function Report() {
   const { data, error } = useData<Saved>("report");
   const live = useData<LiveRow[]>("live").data;
+  const players = useData<PlayerReport>("player_report").data;
   if (error) return <Failed what="the report card" />;
   if (!data) return <Loading />;
   const model = data.games_with_a_line["The model"], line = data.games_with_a_line["Closing line"];
@@ -44,6 +45,15 @@ export function Report() {
         ))}
       </ul>
       <p className="note">The bar is what happened. The upright mark is what the model said.</p>
+      {players?.test && <>
+        <h2>Player stat lines, 2025–⁠26</h2>
+        <p>Average miss per game for {players.test.players.toLocaleString("en-US")} player games, counting only players who played.</p>
+        <Table head={["Stat", "Model", "Season avg", "Last 5 avg", "In range"]} rows={Object.entries(players.test.stats).map(([name, s]) => [
+          name, s["the model"].toFixed(2), s["season average"].toFixed(2), s["last 5 games"].toFixed(2), `${(s["inside corrected range %"] ?? s["inside range %"]).toFixed(0)}%`])} />
+        <p className="note">Ranges aim for 80%. Their width was corrected after this test, using earlier seasons only; the misses did not change. {players.live.players > 0
+          ? `Live so far: ${players.live.players.toLocaleString("en-US")} player games, points missed by ${players.live.stats.Points["the model"].toFixed(2)} against ${players.live.stats.Points["season average"].toFixed(2)} for the season average.`
+          : "No live stat line has been graded yet."}</p>
+      </>}
     </>
   );
 }

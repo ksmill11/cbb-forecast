@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 from pipeline import config
-from pipeline.export.live import current_lines, first_suggestions, official
+from pipeline.export.live import current_lines, first_suggestions, middle_line, official
 from pipeline.quality import _markdown
 
 BREAK_EVEN = 52.4  # share of bets that must win at the usual price of -110
@@ -29,8 +29,9 @@ def graded(log: pd.DataFrame, tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
     d["covered"] = np.where(gap.isna() | (gap == 0) | (result == 0), np.nan,
                             np.sign(gap) == np.sign(result))
     d["flagged"] = gap.abs().round(1) >= 2
-    last = current_lines(tables.get("lines"))["margin"]
-    moved = d["game_id"].map(last).astype("float64") - d["line_margin"]
+    last = current_lines(tables.get("lines")).reindex(d["game_id"])
+    now = [middle_line(*x) for x in zip(d["margin"], last["low"], last["high"], strict=True)]
+    moved = pd.Series(now, index=d.index, dtype="float64") - d["line_margin"]
     d["line_moved_our_way"] = np.where(moved.isna() | (moved == 0) | (gap == 0), np.nan,
                                        np.sign(moved) == np.sign(gap))
     return d

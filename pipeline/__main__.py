@@ -5,19 +5,22 @@ from __future__ import annotations
 import argparse
 import logging
 import sys
+from datetime import UTC, datetime
 
 import pandas as pd
 import requests
 
 from pipeline import build, config, geo, quality
-from pipeline.evaluate import betting, grade, report
-from pipeline.export import live, site
+from pipeline.evaluate import betting, grade, players, report
+from pipeline.export import live, live_players, site
 from pipeline.features.build import build_features
 from pipeline.models import cover
 from pipeline.models.game import GameModel
+from pipeline.models.players import PlayerModel
 from pipeline.models.train import FOLDER, train
 from pipeline.sources.base import SourceUnavailable
 from pipeline.sources.cbbd import CBBD
+from pipeline.sources.overrides import load_overrides
 
 
 def show_budget() -> bool:
@@ -43,6 +46,8 @@ def main() -> int:
     commands.add_parser("features", help="calculate ratings and features for every game")
     test = commands.add_parser("backtest", help="score the model on past seasons")
     test.add_argument("--open-final-test", action="store_true", help="can only be done once")
+    who = commands.add_parser("players", help="score the player stat lines on past seasons")
+    who.add_argument("--open-final-test", action="store_true", help="can only be done once")
     commands.add_parser("train", help="train the published model on all finished seasons")
     commands.add_parser("predict", help="log predictions for games that have not started")
     commands.add_parser("betting", help="replay past seasons against the betting lines")
@@ -88,13 +93,25 @@ def main() -> int:
     elif args.command == "backtest":
         features = pd.read_parquet(config.FEATURES / "games.parquet")
         print(report.run(features, build.read_tables(), args.open_final_test))
+    elif args.command == "players":
+        features = pd.read_parquet(config.FEATURES / "games.parquet")
+        print(players.run(build.read_tables(), features, args.open_final_test))
     elif args.command == "train":
         model = train(pd.read_parquet(config.FEATURES / "games.parquet"),
                       build.read_tables()["lines"])
+        who = players.train(build.read_tables(),
+                            pd.read_parquet(config.FEATURES / "games.parquet"))
+        print(f"{who.version}, trained on games through {who.trained_through}")
         print(f"{model.version}, trained on games through {model.trained_through}")
     elif args.command == "predict":
-        rows = live.predict(build.read_tables(), GameModel.load(FOLDER))
+        tables, now = build.read_tables(), datetime.now(UTC)
+        features = live.upcoming(tables, now)
+        rows = live.predict(tables, GameModel.load(FOLDER), now, features)
         path = live.write_log(live.suggest(rows, live.read_log(), cover.load(FOLDER)))
+        lines = live_players.predict(tables, features, rows, PlayerModel.load(players.FOLDER),
+                                     load_overrides())
+        live_players.write_log(lines)
+        print(f"player stat lines for {len(lines)} of today's games")
         flagged = sum(bool(r["disagrees"]) for r in rows)
         print(f"logged {len(rows)} games to {path}, {flagged} of them 2+ points from the line"
               if path else "no upcoming games to log")

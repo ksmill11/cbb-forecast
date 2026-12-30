@@ -24,6 +24,20 @@ def chance(gap: float, sd_margin: float, slope: float) -> float:
     return float(1 / (1 + np.exp(-slope * abs(gap) / sd_margin)))
 
 
+# How fast the chance moves with the points needed. Learned from 16,456 walk-forward forecasts,
+# 2022-23 to 2024-25, at eleven spreads each from 15 below the line to 15 above it.
+SPREAD_OF_RESULTS = 1.73
+
+
+def odds(margin: float, line: float, sd_margin: float, slope: float) -> dict:
+    """Chance the home side wins by more than k, at any k: 1 / (1 + exp((k - middle) / width)).
+
+    At the line itself this equals `chance` above.
+    """
+    return {"middle": round(line + slope / SPREAD_OF_RESULTS * (margin - line), 3),
+            "width": round(sd_margin / SPREAD_OF_RESULTS, 3)}
+
+
 def fit(p: pd.DataFrame, line_margin: pd.Series) -> float:
     """`p` holds walk-forward forecasts: margin, sd_margin, season and actual_margin."""
     gap = p["margin"] - line_margin.reindex(p.index)

@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { addDays, confidence, easternToday, profit, signed, spread, threshold } from "./math";
+import { addDays, confidence, easternToday, profit, signed, spread, threshold, kalshi, kalshiFee } from "./math";
 
 const rows = [
   { day: 2, chance: 0.56, won: 1 as const }, { day: 1, chance: 0.51, won: 0 as const },
@@ -30,4 +30,14 @@ test("numbers and dates read correctly", () => {
   expect(addDays("2026-12-31", 1)).toBe("2027-01-01");
   expect(easternToday(new Date("2027-01-01T03:00:00Z"))).toBe("2026-12-31");
   expect([confidence(0.5), confidence(0.7), confidence(0.95)]).toEqual(["Toss-up", "Likely", "Very strong"]);
+});
+
+test("Kalshi contracts are judged after the fee, from either side", () => {
+  const odds = { middle: 4, width: 6 };
+  expect(kalshi(odds, true, 4).yes).toBeCloseTo(0.5);
+  expect(kalshi(odds, true, 9.5).yes).toBeLessThan(0.3);
+  expect(kalshi(odds, false, 4.5).yes + kalshi(odds, true, -4.5).yes).toBeCloseTo(1);
+  expect(kalshiFee(0.5)).toBeCloseTo(0.0175);
+  expect(kalshi(odds, true, 4).buyYes(50).gain).toBeCloseTo(-1.75);
+  expect(kalshi(odds, true, 4).buyNo(45).gain).toBeCloseTo(50 - 45 - 1.7325);
 });

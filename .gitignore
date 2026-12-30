@@ -13,4 +13,6 @@ web/public/data/games.json
 web/public/data/live.json
 web/public/data/meta.json
 web/public/data/ratings.json
+web/public/data/players.json
+web/public/data/player_report.json
 web/public/data/report.json

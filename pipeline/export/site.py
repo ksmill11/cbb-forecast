@@ -15,9 +15,14 @@ import pandas as pd
 
 from pipeline import config
 from pipeline.evaluate.grade import graded, suggestion_record
+from pipeline.evaluate.players import FINAL_TEST as PLAYER_TEST
+from pipeline.evaluate.players import NAMES
 from pipeline.evaluate.report import FINAL_TEST
+from pipeline.export import live_players
 from pipeline.export.live import first_suggestions
 from pipeline.models import cover
+from pipeline.models.players import SHOWN
+from pipeline.models.train import FOLDER
 
 OUT = config.ROOT / "web" / "public" / "data"
 RATINGS = config.STATE / "ratings_latest.parquet"
@@ -64,10 +69,14 @@ def games_file(log: pd.DataFrame, games: pd.DataFrame, now: datetime) -> list[di
     d["tip_utc"] = d["real_tip"].where(d["tip_known"])
     made = first_suggestions(log)
     first = made.set_index("game_id")["suggestion"].to_dict() if len(made) else {}
+    slope = cover.load(FOLDER)
     out = []
     for row in d.sort_values(["date", "real_tip"]).to_dict("records"):
         game = {k: row.get(k) for k in GAME} | {"status": row["status"], "final": None,
                                                 "suggestion": first.get(row["game_id"])}
+        line = row.get("line")
+        game["odds"] = cover.odds(row["margin"], line["margin"], row["sd_margin"], slope) if (
+            isinstance(line, dict)) else None
         if row["status"] == "final":
             game["final"] = [int(row["home_final"]), int(row["away_final"])]
         out.append(game)
@@ -126,6 +135,63 @@ def backtest_file(replayed: pd.DataFrame) -> dict:
     return out
 
 
+def players_file(log: pd.DataFrame, shown: list[dict], tables: dict[str, pd.DataFrame]
+                 ) -> list[dict]:
+    """Stat lines for the games on the site: [middle of the forecast, low, high] per stat."""
+    if log.empty:
+        return []
+    games = {g["game_id"]: g for g in shown}
+    d = log[log["game_id"].isin(games)]
+    p = tables["player_games"]
+    p = p[p["season"] == p["season"].max()]
+    names = p.drop_duplicates("player_id", keep="last").set_index("player_id")["player"]
+    d = live_players.graded(d, p, tables["games"]).set_index(["game_id", "player_id"]) if len(
+        d) else d
+    out = []
+    for r in log[log["game_id"].isin(games)].to_dict("records"):
+        g, key = games[r["game_id"]], (r["game_id"], r["player_id"])
+        real = d.loc[key] if key in d.index else None
+        home = r["team_id"] == g["home_id"]
+        out.append({
+            "player_id": r["player_id"], "name": names.get(r["player_id"], "Unknown player"),
+            "game_id": r["game_id"], "date": r["date"], "home_side": bool(home),
+            "team": g["home"] if home else g["away"], "opponent": g["away"] if home else g["home"],
+            "play": r["play"],
+            "stats": {s: [r[s], r[f"{s}_low"], r[f"{s}_high"]] for s in SHOWN},
+            "average": averages(p, r["player_id"], r["date"]),
+            "real": None if real is None or pd.isna(real["pts_real"]) else
+            {s: real[f"{s}_real"] for s in SHOWN}})
+    return out
+
+
+def averages(p: pd.DataFrame, player: int, date: str) -> dict:
+    """Season and last-5 averages before the game, for comparison."""
+    if "_by_player" not in p.attrs:
+        played = p[p["min"] > 0].assign(reb=lambda t: t["oreb"] + t["dreb"]).sort_values("date")
+        played[SHOWN] = played[SHOWN].astype("float64")
+        p.attrs["_by_player"] = dict(list(played.groupby("player_id")[["date", *SHOWN]]))
+    mine = p.attrs["_by_player"].get(player)
+    if mine is None:
+        return {}
+    mine = mine[mine["date"] < date]
+    return {s: [round(mine[s].mean(), 1), round(mine[s].tail(5).mean(), 1)] for s in SHOWN}
+
+
+def player_record(log: pd.DataFrame, tables: dict[str, pd.DataFrame]) -> dict:
+    """How live stat lines did, for players who played, against their season average."""
+    if log.empty:
+        return {"players": 0, "stats": {}}
+    d = live_players.graded(log, tables["player_games"], tables["games"])
+    if d.empty:
+        return {"players": 0, "stats": {}}
+    d = d[d["min_real"].notna() & (d["played"] >= 3) & (d["min_avg"] >= 10)]
+    return {"players": len(d), "stats": {NAMES[s]: {
+        "the model": (d[s] - d[f"{s}_real"]).abs().mean(),
+        "season average": (d[f"{s}_avg"] - d[f"{s}_real"]).abs().mean(),
+        "inside range %": 100 * d[f"{s}_real"].between(d[f"{s}_low"], d[f"{s}_high"]).mean()}
+        for s in SHOWN} if len(d) else {}}
+
+
 def run(log: pd.DataFrame, tables: dict[str, pd.DataFrame], folder: Path | None = None,
         now: datetime | None = None) -> dict:
     now = now or datetime.now(UTC)
@@ -145,6 +211,10 @@ def run(log: pd.DataFrame, tables: dict[str, pd.DataFrame], folder: Path | None 
     save("meta", meta, folder)
     save("games", shown, folder)
     save("live", live, folder)
+    lines = live_players.read_log(games)
+    save("players", players_file(lines, shown, tables), folder)
+    test = json.loads(PLAYER_TEST.read_text()) if PLAYER_TEST.exists() else None
+    save("player_report", {"test": test, "live": player_record(lines, tables)}, folder)
     save("report", json.loads(FINAL_TEST.read_text()), folder)
     if RATINGS.exists():
         names = pd.read_csv(config.REFERENCE / "teams.csv").set_index("team_id")["name"]

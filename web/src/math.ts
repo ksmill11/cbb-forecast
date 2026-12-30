@@ -33,7 +33,6 @@ export const signed = (n: number, digits = 1) => {
   const text = Math.abs(n).toFixed(digits);
   return Number(text) === 0 ? text : (n < 0 ? "−" : "+") + text;
 };
-/** Spreads can land on quarter points when two sportsbooks differ. */
 export const spread = (n: number) => (n === 0 ? "even" : (n < 0 ? "−" : "+") + String(Math.abs(n)));
 export const pct = (n: number, digits = 0) => `${(100 * n).toFixed(digits)}%`;
 
@@ -63,3 +62,17 @@ export const clock = (iso: string) =>
   new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
 export const stamp = (iso: string) =>
   new Date(iso).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+
+/** Kalshi's general fee for taking a price, per $1 contract: 0.07 × price × (1 − price). */
+export const kalshiFee = (price: number) => 0.07 * price * (1 - price);
+
+/** Chance that one side wins by more than `points`, and what a Yes or No contract is worth against its price. */
+export function kalshi(odds: { middle: number; width: number }, home: boolean, points: number) {
+  const middle = home ? odds.middle : -odds.middle;
+  const yes = 1 / (1 + Math.exp((points - middle) / odds.width));
+  const worth = (chance: number, cents: number) => {
+    const price = cents / 100, needed = price + kalshiFee(price);
+    return { chance, needed, gain: 100 * (chance - needed) };
+  };
+  return { yes, no: 1 - yes, buyYes: (cents: number) => worth(yes, cents), buyNo: (cents: number) => worth(1 - yes, cents) };
+}

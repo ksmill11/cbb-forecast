@@ -8,6 +8,7 @@ export interface Game {
   reasons: { group: string; points: number }[];
   line: { margin: number; total: number | null; open_margin: number | null; books: number; seen_at: string } | null;
   margin_gap: number | null; cover_chance: number | null; logged_at: string; model: string;
+  odds: { middle: number; width: number } | null;
   status: string; final: [number, number] | null; suggestion: Suggestion | null;
 }
 export interface LiveRow {
@@ -21,6 +22,16 @@ export interface Meta {
 export interface Rating {
   rank: number; team_id: number; team: string; conference: string; games: number;
   overall: number; offense: number; defense: number; pace: number;
+}
+export type Stat = "min" | "pts" | "reb" | "ast" | "fg3m";
+export interface PlayerLine {
+  player_id: number; name: string; game_id: number; date: string; home_side: boolean; team: string;
+  opponent: string; play: number; stats: Record<Stat, [number, number, number]>;
+  average: Partial<Record<Stat, [number, number]>>; real: Record<Stat, number> | null;
+}
+type PlayerScores = Record<string, Record<string, number>>;
+export interface PlayerReport {
+  test: { players: number; stats: PlayerScores } | null; live: { players: number; stats: PlayerScores };
 }
 type Bet = [number, number, 0 | 1 | null];
 export type Backtest = Record<"opening" | "last", Record<string, { start: string; end: string; bets: Bet[] }>>;
