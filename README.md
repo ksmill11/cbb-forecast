@@ -1,7 +1,7 @@
 # CBB Forecast
 
 Forecasts for men's college basketball: game scores and player stat lines, with an honest public
-record of how good they are. This is an analytics project, not betting advice.
+record of how good they are. It also compares each forecast with the betting line. No profit is promised.
 
 **Status:** Phases 1 and 2 are complete: data, game model, backtest and live prediction log. The
 website comes next.
@@ -25,6 +25,13 @@ These are backtests, not live results. Full tables: [backtest report](docs/backt
   rosters and Torvik ratings for past seasons were downloaded afterwards and may carry hindsight.
 
 Live predictions are logged before tip-off in [`predictions/`](predictions) and never edited.
+Each prediction is saved with the betting line at that moment, and flagged when the two are 2+
+points apart. Spreads where the model's estimated chance to cover beats break-even become
+[suggestions](docs/suggestions.md), each graded at the line it was made at ([live results](docs/live-results.md)). They are not a proven
+edge: against the last recorded line, the same rule went 365-364
+in 2026-27 through December 29, which loses money.
+Season-by-season results against the lines are in [docs/betting.md](docs/betting.md)
+(`python -m pipeline betting`). Lines only choose suggestions; they never change predicted scores.
 Games against teams outside Division I are not predicted.
 
 ## Run it on your computer

@@ -10,9 +10,10 @@ import pandas as pd
 import requests
 
 from pipeline import build, config, geo, quality
-from pipeline.evaluate import report
+from pipeline.evaluate import betting, grade, report
 from pipeline.export import live
 from pipeline.features.build import build_features
+from pipeline.models import cover
 from pipeline.models.game import GameModel
 from pipeline.models.train import FOLDER, train
 from pipeline.sources.base import SourceUnavailable
@@ -44,6 +45,8 @@ def main() -> int:
     test.add_argument("--open-final-test", action="store_true", help="can only be done once")
     commands.add_parser("train", help="train the published model on all finished seasons")
     commands.add_parser("predict", help="log predictions for games that have not started")
+    commands.add_parser("betting", help="replay past seasons against the betting lines")
+    commands.add_parser("grade", help="score the live predictions that have finished")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 
@@ -85,12 +88,22 @@ def main() -> int:
         features = pd.read_parquet(config.FEATURES / "games.parquet")
         print(report.run(features, build.read_tables(), args.open_final_test))
     elif args.command == "train":
-        model = train(pd.read_parquet(config.FEATURES / "games.parquet"))
+        model = train(pd.read_parquet(config.FEATURES / "games.parquet"),
+                      build.read_tables()["lines"])
         print(f"{model.version}, trained on games through {model.trained_through}")
     elif args.command == "predict":
         rows = live.predict(build.read_tables(), GameModel.load(FOLDER))
-        path = live.write_log(rows)
-        print(f"logged {len(rows)} games to {path}" if path else "no upcoming games to log")
+        path = live.write_log(live.suggest(rows, live.read_log(), cover.load(FOLDER)))
+        flagged = sum(bool(r["disagrees"]) for r in rows)
+        print(f"logged {len(rows)} games to {path}, {flagged} of them 2+ points from the line"
+              if path else "no upcoming games to log")
+    elif args.command == "betting":
+        features = pd.read_parquet(config.FEATURES / "games.parquet")
+        print(betting.run(features, build.read_tables()["lines"]))
+    elif args.command == "grade":
+        log, tables = live.read_log(), build.read_tables()
+        print(grade.write_report(log, tables))
+        print(grade.suggestions_page(log, tables))
     return 0
 
 

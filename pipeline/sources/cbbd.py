@@ -100,7 +100,10 @@ class CBBD(Source):
         fetched = self.download(
             f"{API}{endpoint}", filename, params=params, validate=is_list, **kwargs
         )
-        return json.loads(fetched.path.read_text())
+        rows = json.loads(fetched.path.read_text())
+        for row in rows:
+            row["_seen_at"] = fetched.fetched_at.isoformat()
+        return rows
 
     def teams(self, season: int) -> pd.DataFrame:
         """Division I teams for a season. `sourceId` is the ESPN team id."""
@@ -149,7 +152,7 @@ class CBBD(Source):
             if start > today:
                 break
             # A window is final once it has been over for three days.
-            age = None if end < today - timedelta(days=3) else 12
+            age = None if end < today - timedelta(days=3) else 1
             name = f"{label}_{start:%Y%m%d}.json"
             saved = self._saved(self.dir / name, self.dir / f"{name}.meta.json")
             if age is None and saved and saved.fetched_at < end + timedelta(days=3):
@@ -200,7 +203,7 @@ def flatten_games(rows: list[dict]) -> pd.DataFrame:
 
 LINE_COLUMNS = ["cbbd_game_id", "season", "start_utc", "home_cbbd_id", "away_cbbd_id",
                 "provider", "spread", "total", "home_moneyline", "away_moneyline",
-                "spread_open", "total_open"]
+                "spread_open", "total_open", "seen_at"]
 
 
 def flatten_lines(rows: list[dict]) -> pd.DataFrame:
@@ -217,6 +220,7 @@ def flatten_lines(rows: list[dict]) -> pd.DataFrame:
         "away_moneyline": line["awayMoneyline"],
         "spread_open": line["spreadOpen"],
         "total_open": line["overUnderOpen"],
+        "seen_at": g.get("_seen_at"),  # when we downloaded it
     } for g in rows for line in g["lines"]], columns=LINE_COLUMNS)
     # Set explicitly so that a window without lines still joins cleanly with the others.
     frame["start_utc"] = pd.to_datetime(frame["start_utc"], utc=True)

@@ -219,7 +219,7 @@ def lines_table(lines: pd.DataFrame, games: pd.DataFrame, teams: TeamTable) -> p
     home, away = pairs["home_moneyline"], pairs["away_moneyline"]
     pairs["home_moneyline"], pairs["away_moneyline"] = home.mask(flip, away), away.mask(flip, home)
     return pairs[["game_id", "season", "date", "provider", "spread", "total", "home_moneyline",
-                  "away_moneyline", "spread_open", "total_open"]
+                  "away_moneyline", "spread_open", "total_open", "seen_at"]
                  ].sort_values(["date", "game_id", "provider"]).reset_index(drop=True)
 
 

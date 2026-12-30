@@ -3,7 +3,7 @@
 **Goal:** predict men's college basketball games one at a time (score, margin, total, win chance)
 and player stat lines, publish them on GitHub Pages, and honestly track how good they are.
 
-**Not goals:** betting advice of any kind, bracket odds, NET rankings.
+**Not goals:** stake sizing, parlays, sportsbook links, bracket odds, NET rankings.
 
 ## Decisions
 - Public repository, free tiers only. No key or raw data is ever committed.
@@ -14,7 +14,8 @@ and player stat lines, publish them on GitHub Pages, and honestly track how good
 - Every table that can feed a feature has `as_of`, the first game date it may be used for.
   Results from date D have `as_of` D + 1. So do Torvik ratings dated D, because they already
   include the games played on D.
-- Betting lines are a benchmark and never a model input.
+- Betting lines are a benchmark and never a model input. They are read after the scores are predicted,
+  only to suggest spreads whose estimated chance to cover beats break-even (`pipeline/models/cover.py`).
 - KenPom has no module yet: its API documentation is only available to buyers.
 - NCAA tournament games are predicted like any other neutral-site game.
 - Live predictions start being logged at the end of Phase 2.

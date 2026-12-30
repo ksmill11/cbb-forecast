@@ -15,10 +15,12 @@ import pandas as pd
 from pipeline import config
 from pipeline.features.build import build_features
 from pipeline.features.context import apply_overrides
-from pipeline.models.game import GameModel, forecast
+from pipeline.models import cover
+from pipeline.models.game import GROUPS, GameModel, forecast
 from pipeline.sources.overrides import load_overrides
 
 LOG = config.ROOT / "predictions"
+DISAGREES = 2.0  # points between our margin and the line before a game is flagged
 SAFETY = timedelta(minutes=5)  # do not log a game that is about to start
 
 
@@ -37,13 +39,40 @@ def predictable(f: pd.DataFrame, now: datetime) -> pd.Series:
 def reasons(model: GameModel, f: pd.DataFrame) -> list[list[dict]]:
     """Points each group of features adds to the home side's margin."""
     parts = model.linear["margin"].contributions(f)
-    from pipeline.models.game import GROUPS
-
     grouped = pd.DataFrame({g: parts[[c for c in GROUPS[g] if c in parts]].sum(axis=1)
                             for g in model.groups})
     return [[{"group": g, "points": round(float(v), 2)}
              for g, v in row.sort_values(key=abs, ascending=False).items()]
             for _, row in grouped.iterrows()]
+
+
+def current_lines(lines: pd.DataFrame | None) -> pd.DataFrame:
+    """The middle spread and total across sportsbooks, as home-side margins, for each game.
+
+    Read only after the forecast is finished. Lines are never an input to it.
+    """
+    if lines is None or lines.empty:
+        return pd.DataFrame(columns=["margin", "total", "open_margin", "books", "seen_at"])
+    known = lines.dropna(subset=["spread"]).groupby("game_id")
+    numbers = known[["spread", "total", "spread_open"]].median().astype("float64")
+    return pd.DataFrame({"margin": -numbers["spread"], "total": numbers["total"],
+                         "open_margin": -numbers["spread_open"], "books": known.size(),
+                         "seen_at": known["seen_at"].min()})
+
+
+def compare_with_line(margin: float, total: float, line: pd.Series | None) -> dict:
+    """How far the published forecast is from the line, and whether that gap is 2+ points."""
+    if line is None:
+        return {"line": None, "margin_gap": None, "disagrees": None}
+    gap = round(float(margin - line["margin"]), 1)  # positive: we rate the home team higher
+
+    def number(value: float) -> float | None:
+        return None if pd.isna(value) else round(float(value), 2)
+
+    return {"line": {"margin": number(line["margin"]), "total": number(line["total"]),
+                     "open_margin": number(line["open_margin"]), "books": int(line["books"]),
+                     "seen_at": line["seen_at"]},
+            "margin_gap": gap, "disagrees": bool(abs(gap) >= DISAGREES)}
 
 
 def predict(tables: dict[str, pd.DataFrame], model: GameModel, now: datetime | None = None,
@@ -64,6 +93,7 @@ def predict(tables: dict[str, pd.DataFrame], model: GameModel, now: datetime | N
                     & (games["date"] < today) & (games["date"] >= today - pd.Timedelta(days=3))]
     out = forecast(model, f)
     why = reasons(model, f)
+    lines = current_lines(tables.get("lines"))
     return [{
         "game_id": int(g.game_id), "logged_at": now.isoformat(timespec="seconds"),
         "model": model.version, "tip_utc": g.tip_utc.isoformat() if g.tip_known else None,
@@ -75,6 +105,8 @@ def predict(tables: dict[str, pd.DataFrame], model: GameModel, now: datetime | N
         "margin_range": [p.margin_low, p.margin_high], "total_range": [p.total_low, p.total_high],
         "sd_margin": round(p.sd_margin, 2), "sd_total": round(p.sd_total, 2),
         "reasons": why[i],
+        **compare_with_line(round(p.margin, 1), p.total,
+                            lines.loc[g.game_id] if g.game_id in lines.index else None),
         # Kept so we can later check that past ratings were never rewritten.
         "inputs": {"base_margin": round(g.base_margin, 3),
                    "torvik_margin": None if pd.isna(g.torvik_margin)
@@ -84,15 +116,46 @@ def predict(tables: dict[str, pd.DataFrame], model: GameModel, now: datetime | N
     } for i, (g, p) in enumerate(zip(f.itertuples(), out.itertuples(), strict=True))]
 
 
+def suggest(rows: list[dict], log: pd.DataFrame, slope: float) -> list[dict]:
+    """Suggest a side wherever its estimated chance to cover is better than break-even.
+
+    A suggestion is made once, at the line of that moment, and later runs never replace it.
+    Otherwise suggestions that aged badly could quietly drop out of the record.
+    """
+    earlier = first_suggestions(log)
+    taken = set(earlier["game_id"]) if len(earlier) else set()
+    for row in rows:
+        row["suggestion"], row["cover_chance"] = None, None
+        if not row["margin_gap"]:
+            continue
+        likely = cover.chance(row["margin_gap"], row["sd_margin"], slope)
+        row["cover_chance"] = round(likely, 4)
+        if likely <= cover.BREAK_EVEN or row["game_id"] in taken:
+            continue
+        home, line = row["margin_gap"] > 0, row["line"]["margin"]
+        row["suggestion"] = {"side": row["home"] if home else row["away"], "home_side": home,
+                             "spread": -line if home else line, "gap": abs(row["margin_gap"]),
+                             "chance": round(likely, 4)}
+    return rows
+
+
+def first_suggestions(log: pd.DataFrame) -> pd.DataFrame:
+    if log.empty or "suggestion" not in log:
+        return pd.DataFrame()
+    made = log[log["suggestion"].map(lambda s: isinstance(s, dict))]
+    return made.sort_values("logged_at").drop_duplicates("game_id")
+
+
 def write_log(rows: list[dict], folder: Path | None = None) -> Path | None:
     if not rows:
         return None
     logged = datetime.fromisoformat(rows[0]["logged_at"])
     season = config.current_season(logged.astimezone(config.EASTERN))
     path = (folder or LOG) / str(season) / f"{logged:%Y%m%dT%H%M%SZ}.jsonl"
+    text = "".join(json.dumps(row) + "\n" for row in rows)  # fail before creating the file
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("x") as handle:  # "x" refuses to overwrite an existing file
-        handle.writelines(json.dumps(row) + "\n" for row in rows)
+        handle.write(text)
     return path
 
 

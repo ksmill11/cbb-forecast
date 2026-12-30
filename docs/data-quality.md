@@ -1,6 +1,6 @@
 # Data quality report
 
-Generated 2026-12-30 20:55 UTC by `python -m pipeline build`. A season is named by the year it ends in.
+Generated 2026-12-30 21:17 UTC by `python -m pipeline build`. A season is named by the year it ends in.
 
 ## Problems that must be fixed
 None.
