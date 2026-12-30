@@ -1,12 +1,24 @@
 # Data quality report
 
-Generated 2026-12-30 21:17 UTC by `python -m pipeline build`. A season is named by the year it ends in.
+Generated 2026-12-30 23:33 UTC by `python -m pipeline build`. A season is named by the year it ends in.
 
 ## Problems that must be fixed
 None.
 
 ## Sources missing or out of date
-None.
+- 2015: torvik: https://barttorvik.com/timemachine/bundles/2015_team_results_daily.zip: 403 Client Error: Forbidden for url: https://barttorvik.com/timemachine/bundles/2015_team_results_daily.zip
+- 2016: torvik: https://barttorvik.com/timemachine/bundles/2016_team_results_daily.zip: 403 Client Error: Forbidden for url: https://barttorvik.com/timemachine/bundles/2016_team_results_daily.zip
+- 2017: torvik: https://barttorvik.com/timemachine/bundles/2017_team_results_daily.zip: 403 Client Error: Forbidden for url: https://barttorvik.com/timemachine/bundles/2017_team_results_daily.zip
+- 2018: torvik: https://barttorvik.com/timemachine/bundles/2018_team_results_daily.zip: 403 Client Error: Forbidden for url: https://barttorvik.com/timemachine/bundles/2018_team_results_daily.zip
+- 2019: torvik: https://barttorvik.com/timemachine/bundles/2019_team_results_daily.zip: 403 Client Error: Forbidden for url: https://barttorvik.com/timemachine/bundles/2019_team_results_daily.zip
+- 2020: torvik: https://barttorvik.com/timemachine/bundles/2020_team_results_daily.zip: 403 Client Error: Forbidden for url: https://barttorvik.com/timemachine/bundles/2020_team_results_daily.zip
+- 2021: torvik: https://barttorvik.com/timemachine/bundles/2021_team_results_daily.zip: 403 Client Error: Forbidden for url: https://barttorvik.com/timemachine/bundles/2021_team_results_daily.zip
+- 2022: torvik: https://barttorvik.com/timemachine/bundles/2022_team_results_daily.zip: 403 Client Error: Forbidden for url: https://barttorvik.com/timemachine/bundles/2022_team_results_daily.zip
+- 2023: torvik: https://barttorvik.com/timemachine/bundles/2023_team_results_daily.zip: 403 Client Error: Forbidden for url: https://barttorvik.com/timemachine/bundles/2023_team_results_daily.zip
+- 2024: torvik: https://barttorvik.com/timemachine/bundles/2024_team_results_daily.zip: 403 Client Error: Forbidden for url: https://barttorvik.com/timemachine/bundles/2024_team_results_daily.zip
+- 2025: torvik: https://barttorvik.com/timemachine/bundles/2025_team_results_daily.zip: 403 Client Error: Forbidden for url: https://barttorvik.com/timemachine/bundles/2025_team_results_daily.zip
+- 2026: torvik: https://barttorvik.com/timemachine/bundles/2026_team_results_daily.zip: 403 Client Error: Forbidden for url: https://barttorvik.com/timemachine/bundles/2026_team_results_daily.zip
+- 2027: torvik: https://barttorvik.com/timemachine/bundles/2027_team_results_daily.zip: 403 Client Error: Forbidden for url: https://barttorvik.com/timemachine/bundles/2027_team_results_daily.zip
 
 ## Rows left out on purpose
 - 2027: games with teams still to be decided: 75
@@ -58,34 +70,21 @@ Division I games. Errors are average points missed by the median line.
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2015 | 5499 | 72.5 | 8.19 | 13.2 | 73.4 |
 | 2016 | 5516 | 72.4 | 8.37 | 13.52 | 74 |
-| 2017 | 5525 | 72 | 8.74 | 13.2 | 73.1 |
-| 2018 | 5540 | 72.8 | 8.72 | 13.49 | 73.6 |
-| 2019 | 5603 | 98.8 | 8.79 | 13.32 | 73.7 |
-| 2020 | 5328 | 99.9 | 8.77 | 13.13 | 73 |
-| 2021 | 3944 | 99.6 | 9.05 | 13.11 | 71.7 |
-| 2022 | 5475 | 99.6 | 8.71 | 12.94 | 73.2 |
-| 2023 | 5715 | 100 | 8.83 | 12.95 | 72.4 |
+| 2017 | 5525 | 61 | 8.68 | 13.2 | 73.4 |
+| 2018 | 5540 | 61.6 | 8.73 | 13.49 | 74.2 |
+| 2019 | 5603 | 87.1 | 8.75 | 13.32 | 74.3 |
+| 2020 | 5328 | 91.4 | 8.67 | 13.13 | 73.7 |
+| 2021 | 3944 | 87.4 | 9.05 | 13.11 | 72.1 |
+| 2022 | 5475 | 87.1 | 8.62 | 12.94 | 73.9 |
+| 2023 | 5715 | 86.6 | 8.75 | 12.95 | 73.3 |
 | 2024 | 5726 | 92.6 | 8.87 | 12.9 | 72.9 |
 | 2025 | 5764 | 94.3 | 8.74 | 12.67 | 73.9 |
-| 2026 | 5752 | 99.9 | 9.01 | 13.37 | 72.2 |
+| 2026 | 5752 | 87.8 | 8.92 | 13.37 | 73.3 |
 | 2027 | 2300 | 99.6 | 9.35 | 13.13 | 76.1 |
 
 ## Torvik rating dates
 A rating dated D already includes games on D, so we only use it from D + 1.
 Checked by comparing each rating's win-loss record with our own game list.
 
-| season | team_game_days | includes_that_day_% | excludes_that_day_% | includes_later_games_% |
-| ---: | ---: | ---: | ---: | ---: |
-| 2015 | 10995 | 99.9 | 0.1 | 0 |
-| 2016 | 11030 | 100 | 0 | 0 |
-| 2017 | 11049 | 99.8 | 0 | 0.2 |
-| 2018 | 11075 | 100 | 0 | 0 |
-| 2019 | 11205 | 100 | 0 | 0 |
-| 2020 | 10656 | 98.4 | 1.3 | 0.3 |
-| 2021 | 7888 | 99.6 | 0.4 | 0 |
-| 2022 | 10950 | 99.5 | 0.3 | 0.2 |
-| 2023 | 11428 | 99.8 | 0.2 | 0 |
-| 2024 | 11452 | 99.9 | 0.1 | 0 |
-| 2025 | 11528 | 99.7 | 0.1 | 0.2 |
-| 2026 | 11504 | 99.9 | 0.1 | 0 |
-| 2027 | 4599 | 99.7 | 0.2 | 0.1 |
+| index |
+| ---: |
