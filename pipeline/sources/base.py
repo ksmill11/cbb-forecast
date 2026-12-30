@@ -68,10 +68,12 @@ class Source:
         params: dict | None = None,
         max_age_hours: float | None = None,
         validate: Callable[[bytes], None] | None = None,
+        post: dict | None = None,
     ) -> Fetched:
         """Return a local copy of `url`.
 
         `max_age_hours=None` means a saved copy never expires (finished seasons).
+        `post` sends a JSON body, for sources whose public pages ask that way.
         `validate` should raise ValueError if the content is not what we expect.
         """
         path = self.dir / filename
@@ -81,7 +83,7 @@ class Source:
             return saved
 
         try:
-            body, response_headers = self._get(url, params)
+            body, response_headers = self._get(url, params, post)
             if validate:
                 validate(body)
         except (requests.RequestException, ValueError, SourceUnavailable) as error:
@@ -122,7 +124,7 @@ class Source:
                 time.sleep(wait)
             self._last_request = time.monotonic()
 
-    def _get(self, url: str, params: dict | None) -> tuple[bytes, dict]:
+    def _get(self, url: str, params: dict | None, post: dict | None = None) -> tuple[bytes, dict]:
         last: Exception | None = None
         for attempt in range(self.retries):
             if attempt:
@@ -130,9 +132,10 @@ class Source:
             self._pace()
             self.before_request()
             try:
-                response = self.session.get(
-                    url, params=params, headers=self.headers(), timeout=self.timeout
-                )
+                send = self.session.post if post is not None else self.session.get
+                body = {"json": post} if post is not None else {}
+                response = send(url, params=params, headers=self.headers(),
+                                timeout=self.timeout, **body)
             except requests.RequestException as error:
                 last = error
                 continue

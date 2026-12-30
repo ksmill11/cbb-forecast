@@ -172,7 +172,9 @@ def page(r: pd.DataFrame, s: dict) -> str:
             "looks.",
             f"- No verdict before {ENOUGH} finished picks. It passes only if picks beat 52.4% at "
             "the price one look later, and the first price was reliably better than the last one. "
-            "The model may relearn during the test.", ""]
+            "The model may relearn during the test.",
+            "- From 2026-12-31 the forecasts also use some conferences' public availability "
+            "reports. The rules above did not change.", ""]
     if not s["picks"]:
         return "\n".join([*text, "No picks yet."]) + "\n"
 

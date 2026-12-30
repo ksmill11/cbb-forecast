@@ -23,7 +23,8 @@ and player stat lines, publish them on GitHub Pages, and honestly track how good
   Elo and style matchups were tested and dropped. See `docs/backtest.md`.
 - Player absences come from box scores (regulars who missed the last game) plus
   `manual/overrides.csv`. RotoWire, MyGameSim and Action Network were checked and their terms
-  forbid automated collection, so they are not used.
+  forbid automated collection, so they are not used. Public conference reports are read where
+  allowed (`pipeline/sources/availability.py`).
 
 ## Seasons
 | Use | Seasons |

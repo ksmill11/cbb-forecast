@@ -122,7 +122,16 @@ python -m pipeline site
 cd web && npm install && npm run dev
 ```
 
+## Who is available
+Each prediction run reads the public availability reports of the Sun Belt, Missouri Valley and
+Mountain West (conference games only) and treats a listed player as in or out. The reports are not
+stored in this repository. Other conferences are not read, because their terms forbid it or their
+sites refuse automated requests. If a report cannot be read, the run continues without it and shows
+a warning.
+
 ## Marking a player as out
+Your own entries always win over a conference report.
+
 Add a line to `manual/overrides.csv`. The status can be `out`, `doubtful`, `questionable` or
 `available`:
 ```

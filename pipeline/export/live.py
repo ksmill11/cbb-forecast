@@ -85,8 +85,12 @@ def compare_with_line(margin: float, total: float, line: pd.Series | None) -> di
             "margin_gap": gap, "disagrees": bool(abs(gap) >= DISAGREES)}
 
 
-def upcoming(tables: dict[str, pd.DataFrame], now: datetime, days: int = 2) -> pd.DataFrame:
-    """Features for games that have not started, today and tomorrow."""
+def upcoming(tables: dict[str, pd.DataFrame], now: datetime, days: int = 2,
+             listed: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Features for games that have not started, today and tomorrow.
+
+    `listed` holds players known to be in or out. Without it, only manual/overrides.csv is used.
+    """
     today = pd.Timestamp(now).tz_convert(config.EASTERN).tz_localize(None).normalize()
     dates = [today + pd.Timedelta(days=d) for d in range(days)]
     games = tables["games"]
@@ -97,7 +101,8 @@ def upcoming(tables: dict[str, pd.DataFrame], now: datetime, days: int = 2) -> p
         ratings[ratings["as_of"] <= today].to_parquet(
             config.STATE / "ratings_latest.parquet", index=False)
     f = f.merge(games[["game_id", "tip_known", "home_name", "away_name"]], on="game_id")
-    f = apply_overrides(f, tables["player_games"], load_overrides())
+    f = apply_overrides(f, tables["player_games"],
+                        load_overrides() if listed is None else listed)
     return f[predictable(f, now)].reset_index(drop=True)
 
 

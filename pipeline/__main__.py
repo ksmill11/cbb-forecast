@@ -18,6 +18,7 @@ from pipeline.models import cover
 from pipeline.models.game import GameModel
 from pipeline.models.players import PlayerModel
 from pipeline.models.train import FOLDER, train
+from pipeline.sources import availability
 from pipeline.sources.base import SourceUnavailable
 from pipeline.sources.cbbd import CBBD
 from pipeline.sources.overrides import load_overrides
@@ -107,11 +108,16 @@ def main() -> int:
         print(f"{model.version}, trained on games through {model.trained_through}")
     elif args.command == "predict":
         tables, now = build.read_tables(), datetime.now(UTC)
-        features = live.upcoming(tables, now)
+        today = pd.Timestamp(now).tz_convert(config.EASTERN).tz_localize(None).normalize()
+        manual = load_overrides()
+        listed = availability.combine(manual, availability.Availability().reports(),
+                                      tables["player_games"], today)
+        print(f"{len(listed) - len(manual)} players listed in conference availability reports")
+        features = live.upcoming(tables, now, listed=listed)
         rows = live.predict(tables, GameModel.load(FOLDER), now, features)
         path = live.write_log(live.suggest(rows, live.read_log(), cover.load(FOLDER)))
         lines = live_players.predict(tables, features, rows, PlayerModel.load(players.FOLDER),
-                                     load_overrides())
+                                     listed)
         live_players.write_log(lines)
         print(f"player stat lines for {len(lines)} of today's games")
         flagged = sum(bool(r["disagrees"]) for r in rows)

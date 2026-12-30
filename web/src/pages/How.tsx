@@ -13,7 +13,7 @@ export const How = () => (
     <p>Predictions are saved before tip-off and never edited. A suggestion is graded at the line it was first made at, even if the line moves. Past-season tests only use what was known before each game, and are always kept apart from live results.</p>
     <h2>What it cannot do</h2>
     <ul>
-      <li>It does not read injury news. It only notices regulars who missed their team's last game.</li>
+      <li>It reads official availability reports from only three conferences: Sun Belt, Missouri Valley and Mountain West. For everyone else, it only notices regulars who missed their team's last game.</li>
       <li>It does not predict games against teams outside Division I.</li>
       <li>It has not proven that it can make money. In past tests the last betting line was more accurate, and suggestions lost a little against it.</li>
     </ul>

@@ -75,7 +75,7 @@ export function Players() {
         </section>
       ))}
       <p className="note">
-        The model does not read injury news. A player marked “may not play” has missed recent games. Check the news before relying on any line.
+        The model reads injury reports from only three conferences. A player marked “may not play” has missed recent games. Check the news before relying on any line.
       </p>
     </>
   );
