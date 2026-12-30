@@ -121,7 +121,7 @@ def backtest_file(replayed: pd.DataFrame) -> dict:
         start = g["date"].min()
         out["opening" if "opening" in line else "last"][str(season)] = {
             "start": f"{start:%Y-%m-%d}", "end": f"{g['date'].max():%Y-%m-%d}",
-            "bets": [[int((b.date - start).days), round(b.chance * 100_000),
+            "bets": [[int((b.date - start).days), int(b.chance * 100_000),
                       None if pd.isna(b.won) else int(b.won)] for b in g.itertuples()]}
     return out
 

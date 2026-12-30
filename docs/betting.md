@@ -1,6 +1,6 @@
 # Against the betting lines
 
-Generated 2026-12-30 22:04 UTC, games through 2026-12-29. **A backtest, not live results.** Every bet risks 1 unit at -110, where 52.4% must win to break even. Seasons are named by the year they end.
+Generated 2026-12-30 22:06 UTC, games through 2026-12-29. **A backtest, not live results.** Every bet risks 1 unit at -110, where 52.4% must win to break even. Seasons are named by the year they end.
 
 - We cannot confirm these prices could have been bet. Opening lines move quickly.
 - Past rosters and Torvik ratings were downloaded later and may carry hindsight. 2026-27 data was downloaded during the season.
