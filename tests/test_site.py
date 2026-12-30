@@ -64,10 +64,10 @@ def test_files_are_valid_without_any_log(tmp_path, monkeypatch):
 def test_backtest_file_keeps_ties_and_exact_chances():
     d = pd.DataFrame({"market": "Spread", "line": "opening line", "season": 2026, "gap": 2.0,
                       "date": pd.to_datetime(["2025-11-03", "2025-11-05", "2025-11-05"]),
-                      "chance": [0.52379, 0.52384, 0.6], "won": [1.0, 0.0, np.nan]})
+                      "chance": [0.52379, 0.52384000, 0.6], "won": [1.0, 0.0, np.nan]})
     bets = site.backtest_file(d)["opening"]["2026"]["bets"]
-    assert bets == [[0, 52379, 1], [2, 52384, 0], [2, 60000, None]]
-    assert [b[1] / 100_000 > cover.BREAK_EVEN for b in bets] == [False, True, True]
+    assert bets == [[0, 52379000, 1], [2, 52384000, 0], [2, 60000000, None]]
+    assert [b[1] / 1e8 > cover.BREAK_EVEN for b in bets] == [False, True, True]
 
 
 def test_defense_is_shown_as_higher_is_better():

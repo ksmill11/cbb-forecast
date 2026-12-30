@@ -114,14 +114,14 @@ def ratings_file(ratings: pd.DataFrame, teams: pd.DataFrame, names: pd.Series) -
 
 
 def backtest_file(replayed: pd.DataFrame) -> dict:
-    """Spread bets as [day number, chance x 100,000, 1 won / 0 lost / null tie], per season."""
+    """Spread bets as [day number, chance x 100,000,000, 1 won / 0 lost / null tie], per season."""
     out: dict[str, dict] = {"opening": {}, "last": {}}
     d = replayed[(replayed["market"] == "Spread") & (replayed["gap"].round(6) != 0)]
     for (line, season), g in d.sort_values("date").groupby(["line", "season"]):
         start = g["date"].min()
         out["opening" if "opening" in line else "last"][str(season)] = {
             "start": f"{start:%Y-%m-%d}", "end": f"{g['date'].max():%Y-%m-%d}",
-            "bets": [[int((b.date - start).days), int(b.chance * 100_000),
+            "bets": [[int((b.date - start).days), round(b.chance * 1e8),
                       None if pd.isna(b.won) else int(b.won)] for b in g.itertuples()]}
     return out
 

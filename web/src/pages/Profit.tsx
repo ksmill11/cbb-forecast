@@ -42,7 +42,7 @@ export function Profit() {
       return { start: first, rows: (liveRows ?? []).map((r) => ({ day: daysBetween(first, r.date), chance: r.chance!, won: r.won })) };
     }
     const s = test.data?.[source][season];
-    return { start: s?.start ?? "", rows: (s?.bets ?? []).map(([day, chance, won]) => ({ day, chance: chance / 100_000, won })) };
+    return { start: s?.start ?? "", rows: (s?.bets ?? []).map(([day, chance, won]) => ({ day, chance: chance / 1e8, won })) };
   }, [source, season, live.data, test.data]); // eslint-disable-line react-hooks/exhaustive-deps
   const all = useMemo(() => profit(rows), [rows]);
   const sure = useMemo(() => profit(rows, threshold(least)), [rows, least]);
@@ -82,7 +82,7 @@ export function Profit() {
           <summary>All seasons as a table</summary>
           <Table head={["Season", "Every game", "Return", "Confident", "Return", "Bets"].map((h, i) => (i === 4 ? "Return " : h))}
             rows={seasons.map((s) => {
-              const r = test.data![source][s].bets.map(([day, c, won]) => ({ day, chance: c / 100_000, won }));
+              const r = test.data![source][s].bets.map(([day, c, won]) => ({ day, chance: c / 1e8, won }));
               const a = profit(r), b = profit(r, threshold(least));
               return [seasonName(s), signed(a.units), `${signed(100 * a.ret)}%`, signed(b.units), `${signed(100 * b.ret)}%`, b.bets];
             })} />
