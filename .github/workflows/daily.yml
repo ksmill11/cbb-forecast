@@ -5,6 +5,8 @@ on:
   schedule:
     - cron: "17 13 * 11,12,1-4 *"
     - cron: "41 20 * 11,12,1-4 *"
+    # Late evening in the US, to save tomorrow's lines soon after they open.
+    - cron: "23 3 * 11,12,1-5 *"
   workflow_dispatch:
 permissions:
   contents: write
