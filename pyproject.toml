@@ -8,9 +8,15 @@ dependencies = [
   "pyarrow>=16",
   "requests>=2.32",
   "python-dotenv>=1.0",
+  "numpy>=2",
+  "scipy>=1.14",
+  "scikit-learn>=1.5",
+  "lightgbm>=4.5",
+  "threadpoolctl>=3.5",
 ]
 
 [project.optional-dependencies]
+geo = ["geonamescache>=3", "pillow>=10"]
 dev = ["pytest>=8", "ruff>=0.6"]
 
 [build-system]

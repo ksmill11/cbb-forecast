@@ -3,9 +3,29 @@
 Forecasts for men's college basketball: game scores and player stat lines, with an honest public
 record of how good they are. This is an analytics project, not betting advice.
 
-**Status:** Phase 1 (data) is complete. There is no model or website yet, so there is no
-performance to report. See the [data quality report](docs/data-quality.md) and the
-[design](docs/design.md).
+**Status:** Phases 1 and 2 are complete: data, game model, backtest and live prediction log. The
+website comes next.
+
+## How good is it?
+Average points missed on the final margin (lower is better), for games that have a betting line.
+These are backtests, not live results. Full tables: [backtest report](docs/backtest.md).
+
+| Method | 2025-26 final test (5,747 games) |
+|---|---:|
+| Home team wins | 11.66 |
+| Elo | 9.78 |
+| My ratings only | 9.11 |
+| **The model** | **9.02** |
+| Last recorded betting line | 9.01 |
+
+- It picked the winner in 72.7% of all 5,752 games that season.
+- Its total-points error was 13.60, worse than the line's 13.37.
+- In 2026-27 through December 29 (2,291 games) the model missed by 9.53 and the line by 9.35. That
+  gap is wider than in the final test. Treat the final test's near-tie with the line cautiously:
+  rosters and Torvik ratings for past seasons were downloaded afterwards and may carry hindsight.
+
+Live predictions are logged before tip-off in [`predictions/`](predictions) and never edited.
+Games against teams outside Division I are not predicted.
 
 ## Run it on your computer
 You need [Python 3.12](https://www.python.org/downloads/) and [Git](https://git-scm.com/downloads).
@@ -30,7 +50,18 @@ Open a terminal in this folder, then run these one at a time.
    ```bash
    python -m pipeline build
    ```
-6. Run the tests:
+6. Calculate features (a few minutes) and rerun the backtest:
+   ```bash
+   python -m pipeline features
+   ```
+   ```bash
+   python -m pipeline backtest
+   ```
+7. Log predictions for games that have not started:
+   ```bash
+   python -m pipeline predict
+   ```
+8. Run the tests:
    ```bash
    pytest
    ```
@@ -42,7 +73,7 @@ To see how many API calls you have used, run `python -m pipeline budget`.
 2. The key arrives by email. Put it in `.env`, never in any other file or in a chat.
 
 The free tier allows 1,000 calls a month, shared with CollegeFootballData. This project stops
-itself at 800. A full rebuild from nothing uses about 300.
+itself at 800. A full rebuild from nothing uses about 330.
 
 ## Adding the key to GitHub
 1. Open the repository on GitHub and choose **Settings**.
@@ -59,6 +90,10 @@ Add a line to `manual/overrides.csv`. The status can be `out`, `doubtful`, `ques
 2027-01-15,Duke,Player Name,out,ankle,2027-01-14
 ```
 
+Use what teams or conferences announce. Do not copy entries from sites whose terms forbid it
+(RotoWire, for example). Without any entries, the model still notices regular players who missed
+their team's last game.
+
 ## If a team name is not recognised
 The build stops and names the team. Add it to `manual/team_aliases.csv` with the team's id from
 `reference/teams.csv`, then run `python -m pipeline teams`.
@@ -67,5 +102,7 @@ The build stops and names the team. Add it to `manual/team_aliases.csv` with the
 - [SportsDataverse](https://sportsdataverse.org) (hoopR), CC BY 4.0
 - [CollegeBasketballData.com](https://collegebasketballdata.com)
 - [Bart Torvik](https://barttorvik.com)
+- City locations: [GeoNames](https://www.geonames.org), CC BY 4.0
+- Elevation: [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/)
 
 Raw data from these sources is not included in this repository.

@@ -16,6 +16,7 @@ DATASETS = {
     "schedule": "espn_mens_college_basketball_schedules/mbb_schedule_{season}.parquet",
     "team_box": "espn_mens_college_basketball_team_boxscores/team_box_{season}.parquet",
     "player_box": "espn_mens_college_basketball_player_boxscores/player_box_{season}.parquet",
+    "shots": "espn_mens_college_basketball_shots/shots_{season}.parquet",
     "crosswalk": "mbb_crosswalk/mbb_team_crosswalk_{season}.parquet",
 }
 
@@ -29,11 +30,12 @@ class HoopR(Source):
     name = "hoopr"
     min_interval = 0.5
 
-    def load(self, dataset: str, season: int, max_age_hours: float = 3) -> pd.DataFrame:
+    def load(self, dataset: str, season: int, max_age_hours: float = 3,
+             columns: list[str] | None = None) -> pd.DataFrame:
         fetched = self.download(
             f"{BASE}/{DATASETS[dataset].format(season=season)}",
             f"{dataset}_{season}.parquet",
             max_age_hours=max_age_hours if season >= current_season() else None,
             validate=_is_parquet,
         )
-        return pd.read_parquet(fetched.path)
+        return pd.read_parquet(fetched.path, columns=columns)

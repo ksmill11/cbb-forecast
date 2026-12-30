@@ -15,6 +15,7 @@ load_dotenv(ROOT / ".env")
 DATA = Path(os.environ.get("CBB_DATA_DIR") or ROOT / "data")
 RAW = DATA / "raw"
 TABLES = DATA / "tables"
+FEATURES = DATA / "features"
 STATE = DATA / "state"
 MANUAL = ROOT / "manual"
 REFERENCE = ROOT / "reference"

@@ -168,6 +168,22 @@ def player_games_table(box: pd.DataFrame, games: pd.DataFrame) -> pd.DataFrame:
     return out.sort_values(["date", "game_id", "team_id", "player_id"]).reset_index(drop=True)
 
 
+RIM = ["LayUpShot", "DunkShot", "TipShot"]
+
+
+def rim_table(shots: pd.DataFrame, games: pd.DataFrame) -> pd.DataFrame:
+    """Shots at the rim (layups, dunks, tip-ins) per team and game, from play-by-play."""
+    field = shots[shots["type_text"] != "MadeFreeThrow"]
+    rim = field[field["type_text"].isin(RIM)]
+    keys = ["game_id", "team_id"]
+    out = field.groupby(keys).size().rename("pbp_fga").to_frame()
+    out["rim_fga"] = rim.groupby(keys).size()
+    out["rim_fgm"] = rim[rim["scoring_play"]].groupby(keys).size()
+    out = out.fillna(0).astype(int).reset_index()
+    finals = games.loc[games["status"] == "final", ["game_id", "season", "date", "as_of"]]
+    return out.merge(finals, on="game_id").sort_values(["date", *keys]).reset_index(drop=True)
+
+
 def torvik_table(daily: pd.DataFrame, teams: TeamTable) -> pd.DataFrame:
     out = daily.copy()
     out.insert(1, "team_id", teams.match_names("torvik", out["team"]))
@@ -260,7 +276,8 @@ def build(seasons: list[int]) -> tuple[dict[str, pd.DataFrame], Notes]:
     teams, notes = TeamTable.read(), Notes()
     hoopr, torvik, cbbd = HoopR(), Torvik(), CBBD()
     parts: dict[str, list[pd.DataFrame]] = {
-        k: [] for k in ("games", "team_games", "player_games", "team_seasons", "torvik", "lines")
+        k: [] for k in ("games", "team_games", "player_games", "team_seasons", "torvik", "lines",
+                          "rim", "rosters", "recruiting")
     }
 
     for season in seasons:
@@ -297,6 +314,18 @@ def build(seasons: list[int]) -> tuple[dict[str, pd.DataFrame], Notes]:
         except SourceUnavailable as error:
             notes.unavailable.append(f"{season}: {error}")
         try:
+            columns = ["game_id", "team_id", "type_text", "scoring_play"]
+            parts["rim"].append(rim_table(hoopr.load("shots", season, columns=columns), games))
+        except SourceUnavailable as error:
+            notes.unavailable.append(f"{season}: {error}")
+        try:
+            parts["rosters"].append(cbbd.rosters(season).query("team_id in @d1_ids"))
+            classes = cbbd.recruiting(season)
+            classes["team_id"] = teams.match_cbbd(classes.pop("cbbd_id"))
+            parts["recruiting"].append(classes.dropna().astype({"team_id": "int64"}))
+        except SourceUnavailable as error:
+            notes.unavailable.append(f"{season}: {error}")
+        try:
             parts["lines"].append(lines_table(cbbd.lines(season), games, teams))
         except SourceUnavailable as error:
             notes.unavailable.append(f"{season}: {error}")
@@ -309,3 +338,8 @@ def build(seasons: list[int]) -> tuple[dict[str, pd.DataFrame], Notes]:
     for name, frame in tables.items():
         frame.to_parquet(config.TABLES / f"{name}.parquet", index=False)
     return tables, notes
+
+
+def read_tables() -> dict[str, pd.DataFrame]:
+    """The tables saved by the last `build`."""
+    return {p.stem: pd.read_parquet(p) for p in sorted(config.TABLES.glob("*.parquet"))}

@@ -6,9 +6,29 @@ import argparse
 import logging
 import sys
 
-from pipeline import build, config, quality
+import pandas as pd
+import requests
+
+from pipeline import build, config, geo, quality
+from pipeline.evaluate import report
+from pipeline.export import live
+from pipeline.features.build import build_features
+from pipeline.models.game import GameModel
+from pipeline.models.train import FOLDER, train
 from pipeline.sources.base import SourceUnavailable
 from pipeline.sources.cbbd import CBBD
+
+
+def show_budget() -> bool:
+    cbbd = CBBD()
+    try:
+        info = cbbd.account()
+    except (requests.RequestException, SourceUnavailable) as error:
+        print(f"CollegeBasketballData account not readable: {error}", file=sys.stderr)
+        return False
+    print(f"CollegeBasketballData calls this month: {info['usedCalls']} of "
+          f"{info['monthlyLimit']} (we stop at {cbbd.budget.cap})")
+    return True
 
 
 def main() -> int:
@@ -16,24 +36,27 @@ def main() -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("budget", help="show CollegeBasketballData calls used this month")
     commands.add_parser("teams", help="regenerate the team id table")
+    commands.add_parser("places", help="regenerate city locations (needs the `geo` extra)")
     run = commands.add_parser("build", help="download, build tables, write the quality report")
     run.add_argument("--from-season", type=int, default=config.FIRST_SEASON)
+    commands.add_parser("features", help="calculate ratings and features for every game")
+    test = commands.add_parser("backtest", help="score the model on past seasons")
+    test.add_argument("--open-final-test", action="store_true", help="can only be done once")
+    commands.add_parser("train", help="train the published model on all finished seasons")
+    commands.add_parser("predict", help="log predictions for games that have not started")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 
-    cbbd = CBBD()
-    try:
-        info = cbbd.account()
-        print(f"CollegeBasketballData calls this month: {info['usedCalls']} of "
-              f"{info['monthlyLimit']} (we stop at {cbbd.budget.cap})")
-    except Exception as error:  # the key is optional once the reference files exist
-        print(f"CollegeBasketballData account not readable: {error}", file=sys.stderr)
+    if args.command in ("budget", "teams", "build") and not show_budget():
         if args.command == "budget":
             return 1
 
     if args.command == "teams":
         table = build.refresh_team_table(config.all_seasons())
         print(f"{len(table.teams)} teams, {len(table.names)} source names")
+    elif args.command == "places":
+        missing = geo.write_places(pd.read_parquet(config.TABLES / "games.parquet"))
+        print(f"{len(missing)} cities not found: {missing}")
     elif args.command == "build":
         seasons = [s for s in config.all_seasons() if s >= args.from_season]
         try:
@@ -49,6 +72,25 @@ def main() -> int:
         for item in found:
             print(f"PROBLEM {item}", file=sys.stderr)
         return 1 if found else 0
+    elif args.command == "features":
+        tables = build.read_tables()
+        today = pd.Timestamp.now(config.EASTERN).tz_localize(None).normalize()
+        tables["games"] = tables["games"][tables["games"]["date"] < today]
+        features, ratings = build_features(tables, config.all_seasons())
+        config.FEATURES.mkdir(parents=True, exist_ok=True)
+        features.to_parquet(config.FEATURES / "games.parquet", index=False)
+        ratings.to_parquet(config.FEATURES / "ratings.parquet", index=False)
+        print(f"{len(features):,} games, {len(ratings):,} dated team ratings")
+    elif args.command == "backtest":
+        features = pd.read_parquet(config.FEATURES / "games.parquet")
+        print(report.run(features, build.read_tables(), args.open_final_test))
+    elif args.command == "train":
+        model = train(pd.read_parquet(config.FEATURES / "games.parquet"))
+        print(f"{model.version}, trained on games through {model.trained_through}")
+    elif args.command == "predict":
+        rows = live.predict(build.read_tables(), GameModel.load(FOLDER))
+        path = live.write_log(rows)
+        print(f"logged {len(rows)} games to {path}" if path else "no upcoming games to log")
     return 0
 
 

@@ -18,6 +18,11 @@ and player stat lines, publish them on GitHub Pages, and honestly track how good
 - KenPom has no module yet: its API documentation is only available to buyers.
 - NCAA tournament games are predicted like any other neutral-site game.
 - Live predictions start being logged at the end of Phase 2.
+- The game model is a regularised regression. LightGBM and a blend were tested and did not help.
+  Elo and style matchups were tested and dropped. See `docs/backtest.md`.
+- Player absences come from box scores (regulars who missed the last game) plus
+  `manual/overrides.csv`. RotoWire, MyGameSim and Action Network were checked and their terms
+  forbid automated collection, so they are not used.
 
 ## Seasons
 | Use | Seasons |

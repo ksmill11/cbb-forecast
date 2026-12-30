@@ -1,0 +1,370 @@
+team_id,city,state
+2,Auburn,AL
+5,Birmingham,AL
+6,Mobile,AL
+8,Fayetteville,AR
+9,Tempe,AZ
+12,Tucson,AZ
+13,San Luis Obispo,CA
+16,Sacramento,CA
+21,San Diego,CA
+23,San Jose,CA
+24,Stanford,CA
+25,Berkeley,CA
+26,Los Angeles,CA
+27,Riverside,CA
+28,San Diego,CA
+30,Los Angeles,CA
+36,Fort Collins,CO
+38,Boulder,CO
+41,Storrs,CT
+42,West Hartford,CT
+43,New Haven,CT
+44,Washington,DC
+45,Washington,DC
+46,Washington,DC
+47,Washington,DC
+48,Newark,DE
+50,Tallahassee,FL
+52,Tallahassee,FL
+55,Jacksonville,AL
+56,Deland,FL
+57,Gainesville,FL
+58,Tampa,FL
+59,Atlanta,GA
+61,Athens,GA
+62,Honolulu,HI
+66,Ames,IA
+68,Boise,ID
+70,Moscow,ID
+71,Peoria,IL
+77,Evanston,IL
+79,Carbondale,IL
+82,Chicago,IL
+84,Bloomington,IN
+85,Indianapolis,IN
+87,South Bend,IN
+88,Evansville,IN
+91,Louisville,KY
+93,Murray,KY
+94,Highland Heights,KY
+96,Lexington,KY
+97,Louisville,KY
+98,Bowling Green,KY
+99,Baton Rouge,LA
+103,Chestnut Hill,MA
+104,Boston,MA
+107,Worcester,MA
+108,Cambridge,MA
+111,Boston,MA
+113,Amherst,MA
+116,Emmitsburg,MD
+119,Towson,MD
+120,College Park,MD
+127,East Lansing,MI
+130,Ann Arbor,MI
+135,Minneapolis,MN
+139,St. Louis,MO
+140,Kansas City,MO
+142,Columbia,MO
+145,Oxford,MS
+147,Bozeman,MT
+149,Missoula,MT
+150,Durham,NC
+151,Greenville,NC
+152,Raleigh,NC
+153,Chapel Hill,NC
+154,Winston-Salem,NC
+155,Grand Forks,ND
+156,Omaha,NE
+158,Lincoln,NE
+159,Hanover,NH
+160,Durham,NH
+161,Teaneck,NJ
+163,Princeton,NJ
+164,Piscataway,NJ
+166,Las Cruces,NM
+167,Albuquerque,NM
+171,New York,NY
+172,Ithaca,NY
+179,Saint Bonaventure,NY
+183,Syracuse,NY
+189,Bowling Green,OH
+193,Oxford,OH
+194,Columbus,OH
+195,Athens,OH
+197,Stillwater,OK
+198,Tulsa,OK
+201,Norman,OK
+202,Tulsa,OK
+204,Corvallis,OR
+213,University Park,PA
+218,Philadelphia,PA
+219,Philadelphia,PA
+221,Pittsburgh,PA
+222,Villanova,PA
+225,Providence,RI
+227,Kingston,RI
+228,Clemson,SC
+231,Greenville,SC
+232,Charleston,SC
+233,Vermillion,SD
+235,Memphis,TN
+236,Chattanooga,TN
+238,Nashville,TN
+239,Waco,TX
+242,Houston,TX
+245,College Station,TX
+248,Houston,TX
+249,Denton,TX
+250,Arlington,TX
+251,Austin,TX
+252,Provo,UT
+253,Cedar City,UT
+254,Salt Lake City,UT
+256,Harrisonburg,VA
+257,Richmond,VA
+258,Charlottesville,VA
+259,Blacksburg,VA
+261,Burlington,VT
+264,Seattle,WA
+265,Pullman,WA
+269,Milwaukee,WI
+270,Milwaukee,WI
+275,Madison,WI
+276,Huntington,WV
+277,Morgantown,WV
+278,Fresno,CA
+279,Stockton,CA
+282,Terre Haute,IN
+284,South Easton,MA
+288,Nashville,TN
+290,Statesboro,GA
+292,Edinburg,TX
+294,Jacksonville,FL
+295,Norfolk,VA
+299,Long Beach,CA
+300,Irvine,CA
+301,San Diego,CA
+302,Davis,CA
+304,Pocatello,ID
+305,Chicago,IL
+309,Lafayette,LA
+311,Bangor,ME
+314,New Rochelle,NY
+315,Niagara Falls,NY
+322,Easton,PA
+324,Conway,SC
+325,Cleveland,OH
+326,San Marcos,TX
+328,Logan,UT
+331,Cheney,WA
+333,Tuscaloosa,AL
+338,Kennesaw,GA
+339,Evansville,IN
+344,Starkville,MS
+349,West Point,NY
+350,Wilmington,NC
+356,Champaign,IL
+357,Corpus Christi,TX
+399,Albany,NY
+526,Fort Myers,FL
+2000,Abilene,TX
+2005,Colorado Springs,CO
+2006,Akron,OH
+2010,Normal,AL
+2011,Montgomery,AL
+2016,Lorman,MS
+2026,Boone,NC
+2029,Pine Bluff,AR
+2031,Little Rock,AR
+2032,Jonesboro,AR
+2046,Clarksville,TN
+2050,Muncie,IN
+2057,Nashville,TN
+2065,Daytona Beach,FL
+2066,Binghamton,NY
+2083,Lewisburg,PA
+2084,Buffalo,NY
+2086,Indianapolis,IN
+2097,Buies Creek,NC
+2099,Buffalo,NY
+2110,Conway,AR
+2115,New Britain,CT
+2116,Orlando,FL
+2117,Mount Pleasant,MI
+2127,Charleston,SC
+2130,Chicago,IL
+2132,Cincinnati,OH
+2142,Hamilton,NY
+2154,Baltimore,MD
+2166,Davidson,NC
+2168,Dayton,OH
+2169,Dover,DE
+2172,Denver,CO
+2174,Detroit,MI
+2181,Des Moines,IA
+2182,Philadelphia,PA
+2184,Pittsburgh,PA
+2193,Johnson City,TN
+2197,Charleston,IL
+2198,Richmond,KY
+2199,Ypsilanti,MI
+2210,Elon,NC
+2217,Fairfield,CT
+2226,Boca Raton,FL
+2229,Miami,FL
+2230,Bronx,NY
+2239,Fullerton,CA
+2241,Boiling Springs,NC
+2244,Fairfax,VA
+2247,Atlanta,GA
+2250,Spokane,WA
+2253,Phoenix,AZ
+2261,Hampton,VA
+2272,High Point,NC
+2275,Hempstead,NY
+2277,Houston,TX
+2287,Normal,IL
+2294,Iowa City,IA
+2296,Jackson,MS
+2305,Lawrence,KS
+2306,Manhattan,KS
+2309,Kent,OH
+2320,Beaumont,TX
+2325,Philadelphia,PA
+2329,Bethlehem,PA
+2330,Syracuse,NY
+2335,Lynchburg,VA
+2344,Farmville,VA
+2348,Ruston,LA
+2349,Lowell,MA
+2350,Chicago,IL
+2351,Los Angeles,CA
+2352,Baltimore,MD
+2363,Riverdale,NY
+2368,Poughkeepsie,NY
+2377,Lake Charles,LA
+2378,Baltimore,MD
+2379,Princess Anne,MD
+2382,Macon,GA
+2385,Erie,PA
+2390,Coral Gables,FL
+2393,Murfreesboro,TN
+2400,Itta Bena,MS
+2405,West Long Branch,NJ
+2413,Morehead,KY
+2415,Baltimore,MD
+2426,Annapolis,MD
+2427,Asheville,NC
+2428,Durham,NC
+2429,Charlotte,NC
+2430,Greensboro,NC
+2433,Monroe,LA
+2437,Omaha,NE
+2439,Las Vegas,NV
+2440,Reno,NV
+2441,West Haven,CT
+2443,New Orleans,LA
+2447,Thibodaux,LA
+2448,Greensboro,NC
+2449,Fargo,ND
+2450,Norfolk,VA
+2453,Florence,AL
+2454,Jacksonville,FL
+2458,Greeley,CO
+2459,Dekalb,IL
+2460,Cedar Falls,IA
+2463,Northridge,CA
+2464,Flagstaff,AZ
+2466,Natchitoches,LA
+2473,Rochester,MI
+2483,Eugene,OR
+2492,Malibu,CA
+2501,Portland,OR
+2502,Portland,OR
+2504,Prairie View,TX
+2506,Clinton,SC
+2507,Providence,RI
+2509,West Lafayette,IN
+2511,Charlotte,NC
+2514,Hamden,CT
+2515,Radford,VA
+2520,Lawrenceville,NJ
+2523,Moon Township,PA
+2529,Fairfield,CT
+2534,Huntsville,TX
+2535,Homewood,AL
+2539,San Francisco,CA
+2540,Santa Barbara,CA
+2541,Santa Clara,CA
+2542,Savannah,GA
+2545,Hammond,LA
+2546,Cape Girardeau,MO
+2547,Seattle,WA
+2550,Newark,NJ
+2561,Albany,NY
+2565,Edwardsville,IL
+2567,Dallas,TX
+2569,Orangeburg,SC
+2571,Brookings,SD
+2572,Hattiesburg,MS
+2579,Columbia,SC
+2582,Baton Rouge,LA
+2597,Brooklyn,NY
+2598,Loretto,PA
+2599,Queens,NY
+2603,Philadelphia,PA
+2608,Moraga,CA
+2612,Jersey City,NJ
+2617,Nacogdoches,TX
+2619,Stony Brook,NY
+2623,Springfield,MO
+2627,Stephenville,TX
+2628,Fort Worth,TX
+2630,Martin,TN
+2633,Knoxville,TN
+2634,Nashville,TN
+2635,Cookeville,TN
+2636,San Antonio,TX
+2638,El Paso,TX
+2640,Houston,TX
+2641,Lubbock,TX
+2643,Charleston,SC
+2649,Toledo,OH
+2653,Troy,AL
+2655,New Orleans,LA
+2670,Richmond,VA
+2674,Valparaiso,IN
+2678,Lexington,VA
+2681,Staten Island,NY
+2692,Ogden,UT
+2697,Pensacola,FL
+2698,Carrollton,GA
+2710,Macomb,IL
+2711,Kalamazoo,MI
+2717,Cullowhee,NC
+2724,Wichita,KS
+2729,Williamsburg,VA
+2737,Rock Hill,SC
+2739,Ashwaubenon,WI
+2747,Spartanburg,SC
+2750,Dayton,OH
+2751,Laramie,WY
+2752,Cincinnati,OH
+2754,Youngstown,OH
+2755,Grambling,LA
+2771,North Andover,MA
+2803,Smithfield,RI
+2815,Saint Charles,MO
+2837,Commerce,TX
+2856,Riverside,CA
+2870,Fort Wayne,IN
+2885,Newark,NJ
+2900,Saint Paul,MN
+2908,Spartanburg,SC
+2916,San Antonio,TX
+2934,Bakersfield,CA
+3084,Orem,UT
+3101,St. George,UT
+112358,Brooklyn,NY

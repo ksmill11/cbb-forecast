@@ -1,0 +1,436 @@
+{
+ "opened": "2026-12-30T21:09:21+00:00",
+ "season": 2026,
+ "groups": [
+  "ratings",
+  "torvik",
+  "four_factors",
+  "form",
+  "luck",
+  "schedule",
+  "home_court",
+  "absences"
+ ],
+ "tree_weight": 0.0,
+ "all_games": {
+  "Home team wins": {
+   "games": 5752,
+   "log_loss": 0.6559,
+   "brier": 0.2316,
+   "picked_winner_%": 61.72,
+   "margin_error": 11.6538,
+   "total_error": 15.9037
+  },
+  "Elo": {
+   "games": 5752,
+   "log_loss": 0.5513,
+   "brier": 0.1871,
+   "picked_winner_%": 71.05,
+   "margin_error": 9.7817,
+   "total_error": NaN
+  },
+  "My ratings only": {
+   "games": 5752,
+   "log_loss": 0.5236,
+   "brier": 0.1781,
+   "picked_winner_%": 71.96,
+   "margin_error": 9.1093,
+   "total_error": 13.7188
+  },
+  "The model without Torvik": {
+   "games": 5752,
+   "log_loss": 0.521,
+   "brier": 0.1769,
+   "picked_winner_%": 72.18,
+   "margin_error": 9.0553,
+   "total_error": 13.6382
+  },
+  "The model": {
+   "games": 5752,
+   "log_loss": 0.5194,
+   "brier": 0.1759,
+   "picked_winner_%": 72.72,
+   "margin_error": 9.0185,
+   "total_error": 13.6049
+  }
+ },
+ "games_with_a_line": {
+  "Home team wins": {
+   "games": 5747,
+   "log_loss": 0.6557,
+   "brier": 0.2316,
+   "picked_winner_%": 61.72,
+   "margin_error": 11.6553,
+   "total_error": 15.9051
+  },
+  "Elo": {
+   "games": 5747,
+   "log_loss": 0.5511,
+   "brier": 0.187,
+   "picked_winner_%": 71.1,
+   "margin_error": 9.7822,
+   "total_error": NaN
+  },
+  "My ratings only": {
+   "games": 5747,
+   "log_loss": 0.5235,
+   "brier": 0.178,
+   "picked_winner_%": 71.99,
+   "margin_error": 9.109,
+   "total_error": 13.7161
+  },
+  "The model without Torvik": {
+   "games": 5747,
+   "log_loss": 0.5208,
+   "brier": 0.1768,
+   "picked_winner_%": 72.21,
+   "margin_error": 9.0552,
+   "total_error": 13.6357
+  },
+  "The model": {
+   "games": 5747,
+   "log_loss": 0.5192,
+   "brier": 0.1759,
+   "picked_winner_%": 72.75,
+   "margin_error": 9.018,
+   "total_error": 13.6022
+  },
+  "Closing line": {
+   "games": 5747,
+   "log_loss": 0.52,
+   "brier": 0.1764,
+   "picked_winner_%": 72.12,
+   "margin_error": 9.0134,
+   "total_error": 13.3741
+  }
+ },
+ "calibration": {
+  "50% to 60%": {
+   "games": 1453,
+   "said": 0.5495761183757742,
+   "happened": 0.5437026841018582
+  },
+  "60% to 70%": {
+   "games": 1306,
+   "said": 0.6482009954058193,
+   "happened": 0.6577335375191424
+  },
+  "70% to 80%": {
+   "games": 1179,
+   "said": 0.7477635284139101,
+   "happened": 0.7404580152671756
+  },
+  "80% to 90%": {
+   "games": 878,
+   "said": 0.846750569476082,
+   "happened": 0.8621867881548975
+  },
+  "90% to 100%": {
+   "games": 936,
+   "said": 0.9565542735042735,
+   "happened": 0.9636752136752137
+  }
+ },
+ "breakdowns": {
+  "month": {
+   "2025-11": {
+    "games": 1245,
+    "picked_winner": 79.92,
+    "model_error": 9.74,
+    "model_same_games": 9.73,
+    "line_error": 9.75
+   },
+   "2025-12": {
+    "games": 963,
+    "picked_winner": 77.47,
+    "model_error": 9.0,
+    "model_same_games": 9.01,
+    "line_error": 9.01
+   },
+   "2026-01": {
+    "games": 1549,
+    "picked_winner": 69.4,
+    "model_error": 8.84,
+    "model_same_games": 8.84,
+    "line_error": 8.81
+   },
+   "2026-02": {
+    "games": 1369,
+    "picked_winner": 68.3,
+    "model_error": 8.73,
+    "model_same_games": 8.73,
+    "line_error": 8.71
+   },
+   "2026-03": {
+    "games": 613,
+    "picked_winner": 69.0,
+    "model_error": 8.67,
+    "model_same_games": 8.67,
+    "line_error": 8.72
+   },
+   "2026-04": {
+    "games": 13,
+    "picked_winner": 69.23,
+    "model_error": 9.15,
+    "model_same_games": 9.15,
+    "line_error": 9.48
+   }
+  },
+  "favourite by": {
+   "0-3": {
+    "games": 1522,
+    "picked_winner": 54.34,
+    "model_error": 8.97,
+    "model_same_games": 8.97,
+    "line_error": 8.95
+   },
+   "3-7": {
+    "games": 1656,
+    "picked_winner": 67.27,
+    "model_error": 8.95,
+    "model_same_games": 8.95,
+    "line_error": 8.91
+   },
+   "7-12": {
+    "games": 1290,
+    "picked_winner": 79.77,
+    "model_error": 8.52,
+    "model_same_games": 8.52,
+    "line_error": 8.62
+   },
+   "12-20": {
+    "games": 797,
+    "picked_winner": 92.1,
+    "model_error": 9.32,
+    "model_same_games": 9.32,
+    "line_error": 9.28
+   },
+   "20+": {
+    "games": 487,
+    "picked_winner": 98.36,
+    "model_error": 10.22,
+    "model_same_games": 10.22,
+    "line_error": 10.19
+   }
+  },
+  "conference": {
+   "A-10": {
+    "games": 259,
+    "picked_winner": 73.36,
+    "model_error": 8.77,
+    "model_same_games": 8.77,
+    "line_error": 8.88
+   },
+   "ACC": {
+    "games": 370,
+    "picked_winner": 78.38,
+    "model_error": 9.14,
+    "model_same_games": 9.14,
+    "line_error": 8.87
+   },
+   "ASUN": {
+    "games": 161,
+    "picked_winner": 67.08,
+    "model_error": 8.85,
+    "model_same_games": 8.85,
+    "line_error": 8.95
+   },
+   "Am. East": {
+    "games": 112,
+    "picked_winner": 70.54,
+    "model_error": 9.42,
+    "model_same_games": 9.44,
+    "line_error": 9.41
+   },
+   "American": {
+    "games": 219,
+    "picked_winner": 71.23,
+    "model_error": 8.9,
+    "model_same_games": 8.9,
+    "line_error": 8.56
+   },
+   "Big 12": {
+    "games": 343,
+    "picked_winner": 80.17,
+    "model_error": 9.26,
+    "model_same_games": 9.26,
+    "line_error": 9.36
+   },
+   "Big East": {
+    "games": 218,
+    "picked_winner": 78.44,
+    "model_error": 8.87,
+    "model_same_games": 8.87,
+    "line_error": 9.07
+   },
+   "Big Sky": {
+    "games": 130,
+    "picked_winner": 68.46,
+    "model_error": 8.82,
+    "model_same_games": 8.82,
+    "line_error": 8.89
+   },
+   "Big South": {
+    "games": 126,
+    "picked_winner": 77.78,
+    "model_error": 8.94,
+    "model_same_games": 8.94,
+    "line_error": 9.37
+   },
+   "Big Ten": {
+    "games": 372,
+    "picked_winner": 81.18,
+    "model_error": 9.9,
+    "model_same_games": 9.9,
+    "line_error": 9.65
+   },
+   "Big West": {
+    "games": 166,
+    "picked_winner": 68.67,
+    "model_error": 8.65,
+    "model_same_games": 8.67,
+    "line_error": 8.5
+   },
+   "CAA": {
+    "games": 184,
+    "picked_winner": 69.57,
+    "model_error": 8.79,
+    "model_same_games": 8.79,
+    "line_error": 8.58
+   },
+   "CUSA": {
+    "games": 182,
+    "picked_winner": 63.19,
+    "model_error": 8.7,
+    "model_same_games": 8.7,
+    "line_error": 8.64
+   },
+   "Horizon": {
+    "games": 148,
+    "picked_winner": 69.59,
+    "model_error": 8.42,
+    "model_same_games": 8.42,
+    "line_error": 8.85
+   },
+   "Ivy": {
+    "games": 98,
+    "picked_winner": 65.31,
+    "model_error": 9.63,
+    "model_same_games": 9.63,
+    "line_error": 9.35
+   },
+   "MAC": {
+    "games": 190,
+    "picked_winner": 72.63,
+    "model_error": 8.89,
+    "model_same_games": 8.89,
+    "line_error": 8.97
+   },
+   "MEAC": {
+    "games": 88,
+    "picked_winner": 69.32,
+    "model_error": 7.7,
+    "model_same_games": 7.7,
+    "line_error": 7.66
+   },
+   "MVC": {
+    "games": 183,
+    "picked_winner": 73.22,
+    "model_error": 9.54,
+    "model_same_games": 9.54,
+    "line_error": 9.83
+   },
+   "Metro": {
+    "games": 182,
+    "picked_winner": 70.88,
+    "model_error": 8.35,
+    "model_same_games": 8.35,
+    "line_error": 8.34
+   },
+   "Mountain West": {
+    "games": 226,
+    "picked_winner": 78.32,
+    "model_error": 9.28,
+    "model_same_games": 9.28,
+    "line_error": 9.21
+   },
+   "NEC": {
+    "games": 119,
+    "picked_winner": 69.75,
+    "model_error": 8.47,
+    "model_same_games": 8.47,
+    "line_error": 8.13
+   },
+   "OVC": {
+    "games": 132,
+    "picked_winner": 63.64,
+    "model_error": 9.31,
+    "model_same_games": 9.31,
+    "line_error": 9.07
+   },
+   "Patriot": {
+    "games": 147,
+    "picked_winner": 68.71,
+    "model_error": 8.76,
+    "model_same_games": 8.72,
+    "line_error": 8.53
+   },
+   "SEC": {
+    "games": 333,
+    "picked_winner": 79.58,
+    "model_error": 9.67,
+    "model_same_games": 9.67,
+    "line_error": 9.94
+   },
+   "SWAC": {
+    "games": 142,
+    "picked_winner": 60.56,
+    "model_error": 9.15,
+    "model_same_games": 9.14,
+    "line_error": 9.09
+   },
+   "SoCon": {
+    "games": 137,
+    "picked_winner": 69.34,
+    "model_error": 8.62,
+    "model_same_games": 8.62,
+    "line_error": 9.16
+   },
+   "Southland": {
+    "games": 155,
+    "picked_winner": 70.32,
+    "model_error": 8.61,
+    "model_same_games": 8.61,
+    "line_error": 8.68
+   },
+   "Summit": {
+    "games": 119,
+    "picked_winner": 69.75,
+    "model_error": 9.29,
+    "model_same_games": 9.29,
+    "line_error": 9.33
+   },
+   "Sun Belt": {
+    "games": 205,
+    "picked_winner": 63.41,
+    "model_error": 8.64,
+    "model_same_games": 8.64,
+    "line_error": 8.87
+   },
+   "UAC": {
+    "games": 96,
+    "picked_winner": 69.79,
+    "model_error": 8.32,
+    "model_same_games": 8.32,
+    "line_error": 8.18
+   },
+   "WCC": {
+    "games": 210,
+    "picked_winner": 75.71,
+    "model_error": 9.21,
+    "model_same_games": 9.21,
+    "line_error": 8.96
+   }
+  }
+ }
+}

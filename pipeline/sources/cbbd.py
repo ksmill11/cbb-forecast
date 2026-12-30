@@ -116,6 +116,24 @@ class CBBD(Source):
             "venue_id": r["currentVenueId"],
         } for r in rows])
 
+    def rosters(self, season: int) -> pd.DataFrame:
+        """Who is on each team. `sourceId` values are ESPN ids, which follow transfers."""
+        age = 24 * 7 if season >= config.current_season() else None
+        rows = self._json("/teams/roster", f"rosters_{season}.json", {"season": season},
+                          max_age_hours=age)
+        return pd.DataFrame([{
+            "season": season, "team_id": int(t["teamSourceId"]), "player_id": int(p["sourceId"]),
+            "player": p["name"], "position": p["position"], "height": p["height"],
+            "first_season": p["startSeason"],
+        } for t in rows for p in t["players"] if p["sourceId"]])
+
+    def recruiting(self, season: int) -> pd.DataFrame:
+        """Rating of the recruiting class that arrives for `season` (the class of season - 1)."""
+        rows = self._json("/recruiting/teams", f"recruiting_{season}.json", {"year": season - 1})
+        return pd.DataFrame([{
+            "season": season, "cbbd_id": r["teamId"], "recruit_rating": float(r["rating"] or 0),
+        } for r in rows], columns=["season", "cbbd_id", "recruit_rating"])
+
     def lines(self, season: int) -> pd.DataFrame:
         """Betting lines, one row per game and provider."""
         return flatten_lines(self._by_window("/lines", "lines", season))

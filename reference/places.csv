@@ -1,0 +1,420 @@
+city,state,latitude,longitude,timezone,elevation_m
+Abilene,TX,32.4487,-99.7331,America/Chicago,524
+Akron,OH,41.0814,-81.519,America/New_York,292
+Albany,NY,42.6526,-73.7562,America/New_York,45
+Albuquerque,NM,35.0845,-106.6511,America/Denver,1510
+Alexandria,LA,31.3113,-92.4451,America/Chicago,23
+Allentown,PA,40.6084,-75.4902,America/New_York,105
+Ames,IA,42.0347,-93.6199,America/Chicago,289
+Amherst,MA,42.3672,-72.5185,America/New_York,71
+Anaheim,CA,33.8353,-117.9145,America/Los_Angeles,48
+Anchorage,AK,61.2181,-149.9003,America/Anchorage,44
+Ann Arbor,MI,42.2776,-83.7409,America/Detroit,267
+Annapolis,MD,38.9786,-76.4918,America/New_York,13
+Arlington,TX,32.7357,-97.1081,America/Chicago,185
+Asheville,NC,35.6009,-82.554,America/New_York,648
+Ashwaubenon,WI,44.4822,-88.0701,America/Chicago,185
+Athens,GA,33.9609,-83.3779,America/New_York,231
+Athens,OH,39.3292,-82.1013,America/New_York,219
+Atlanta,GA,33.749,-84.388,America/New_York,319
+Atlantic City,NJ,39.3642,-74.4231,America/New_York,6
+Auburn,AL,32.6099,-85.4808,America/Chicago,214
+Auburn Hills,MI,42.6875,-83.2341,America/Detroit,292
+Austin,TX,30.2672,-97.7431,America/Chicago,149
+Ave Maria,FL,26.3367,-81.4381,America/New_York,8
+Bakersfield,CA,35.3733,-119.0187,America/Los_Angeles,123
+Baltimore,MD,39.2904,-76.6122,America/New_York,10
+Bangor,ME,44.7988,-68.7726,America/New_York,17
+Baton Rouge,LA,30.4433,-91.1875,America/Chicago,14
+Beaumont,TX,30.0861,-94.1018,America/Chicago,6
+Berea,KY,37.5687,-84.2963,America/New_York,311
+Berkeley,CA,37.8716,-122.2728,America/Los_Angeles,51
+Bethlehem,PA,40.6259,-75.3705,America/New_York,109
+Billings,MT,45.7833,-108.5007,America/Denver,952
+Biloxi,MS,30.396,-88.8853,America/Chicago,8
+Binghamton,NY,42.0987,-75.918,America/New_York,265
+Birmingham,AL,33.5207,-86.8025,America/Chicago,185
+Blacksburg,VA,37.2296,-80.4139,America/New_York,634
+Bloomington,IN,39.1653,-86.5264,America/Indiana/Indianapolis,233
+Boca Raton,FL,26.3587,-80.0831,America/New_York,4
+Boiling Springs,NC,35.2543,-81.667,America/New_York,270
+Boise,ID,43.6135,-116.2035,America/Boise,822
+Boone,NC,36.2168,-81.6745,America/New_York,980
+Bossier City,LA,32.516,-93.7321,America/Chicago,53
+Boston,MA,42.3584,-71.0598,America/New_York,14
+Boulder,CO,40.015,-105.2706,America/Denver,1622
+Bowling Green,KY,36.9903,-86.4436,America/Chicago,162
+Bowling Green,OH,41.3748,-83.6513,America/New_York,211
+Bozeman,MT,45.6797,-111.0386,America/Denver,1468
+Bridgeport,CT,41.1792,-73.1894,America/New_York,5
+Bronx,NY,40.8499,-73.8664,America/New_York,16
+Brookings,SD,44.3114,-96.7984,America/Chicago,494
+Brooklyn,NY,40.6501,-73.9496,America/New_York,15
+Buffalo,NY,42.8865,-78.8784,America/New_York,183
+Buies Creek,NC,35.4132,-78.7356,America/New_York,63
+Burlington,VT,44.4759,-73.2121,America/New_York,60
+Cambridge,MA,42.3751,-71.1056,America/New_York,7
+Canton,IL,40.5581,-90.0351,America/Chicago,197
+Cape Girardeau,MO,37.3059,-89.5182,America/Chicago,108
+Carbondale,IL,37.7273,-89.2168,America/Chicago,127
+Carrollton,GA,33.5801,-85.0766,America/New_York,336
+Cedar City,UT,37.6775,-113.0619,America/Denver,1782
+Cedar Falls,IA,42.5278,-92.4455,America/Chicago,268
+Cedar Park,TX,30.5052,-97.8203,America/Chicago,275
+Champaign,IL,40.1164,-88.2434,America/Chicago,224
+Chapel Hill,NC,35.9132,-79.0558,America/New_York,149
+Charleston,IL,41.9142,-88.3087,America/Chicago,223
+Charleston,SC,32.7763,-79.9327,America/New_York,3
+Charleston,WV,38.3498,-81.6326,America/New_York,181
+Charlotte,NC,35.2271,-80.8431,America/New_York,231
+Charlottesville,VA,38.0293,-78.4767,America/New_York,143
+Chattanooga,TN,35.0456,-85.3097,America/New_York,207
+Cheney,WA,47.4874,-117.5758,America/Los_Angeles,717
+Chestnut Hill,MA,42.3306,-71.1662,America/New_York,60
+Chicago,IL,41.85,-87.65,America/Chicago,179
+Cincinnati,OH,39.1271,-84.5144,America/New_York,266
+Clarksville,TN,36.5298,-87.3594,America/Chicago,145
+Clemson,SC,34.6834,-82.8374,America/New_York,223
+Cleveland,OH,41.4995,-81.6954,America/New_York,199
+Clinton,SC,34.4726,-81.8807,America/New_York,206
+College Park,GA,33.6534,-84.4494,America/New_York,319
+College Park,MD,38.9807,-76.9369,America/New_York,22
+College Station,TX,30.628,-96.3344,America/Chicago,103
+Colorado Springs,CO,38.8339,-104.8214,America/Denver,1832
+Columbia,MO,38.9517,-92.3341,America/Chicago,216
+Columbia,SC,34.0007,-81.0348,America/New_York,91
+Columbus,OH,39.9612,-82.9988,America/New_York,235
+Commerce,TX,33.2471,-95.9,America/Chicago,170
+Conway,AR,35.0887,-92.4421,America/Chicago,95
+Conway,SC,33.836,-79.0478,America/New_York,10
+Cookeville,TN,36.1628,-85.5016,America/Chicago,336
+Coral Gables,FL,25.7215,-80.2684,America/New_York,2
+Corpus Christi,TX,27.8006,-97.3964,America/Chicago,4
+Corvallis,OR,44.5646,-123.262,America/Los_Angeles,70
+Cullowhee,NC,35.3137,-83.1765,America/New_York,648
+Dallas,PA,41.3362,-75.9633,America/New_York,343
+Dallas,TX,32.7831,-96.8067,America/Chicago,128
+Davidson,NC,35.5023,-80.8391,America/New_York,236
+Davis,CA,38.5449,-121.7405,America/Los_Angeles,16
+Dayton,OH,39.7589,-84.1916,America/New_York,226
+Daytona Beach,FL,29.2108,-81.0228,America/New_York,4
+DeLand,FL,29.0283,-81.3031,America/New_York,11
+Dekalb,IL,41.9295,-88.7504,America/Chicago,268
+Deland,FL,29.0283,-81.3031,America/New_York,11
+Denton,TX,33.2148,-97.1331,America/Chicago,201
+Denver,CO,39.7392,-104.9847,America/Denver,1609
+Des Moines,IA,41.6005,-93.6091,America/Chicago,267
+Destin,FL,30.3935,-86.4958,America/Chicago,10
+Detroit,MI,42.3314,-83.0457,America/Detroit,182
+Dothan,AL,31.2232,-85.3905,America/Chicago,98
+Dover,DE,39.1582,-75.5244,America/New_York,9
+Durham,NC,35.994,-78.8986,America/New_York,122
+Durham,NH,43.134,-70.9265,America/New_York,12
+East Lansing,MI,42.737,-84.4839,America/Detroit,262
+East Rutherford,NJ,40.834,-74.0971,America/New_York,24
+Easton,PA,40.6884,-75.2207,America/New_York,102
+Edinburg,TX,26.3017,-98.1633,America/Chicago,29
+Edwardsville,IL,38.8114,-89.9532,America/Chicago,165
+El Paso,TX,31.7587,-106.4869,America/Denver,1132
+Elizabeth City,NC,36.2946,-76.2511,America/New_York,1
+Elmont,NY,40.7009,-73.7129,America/New_York,12
+Elon,NC,36.1029,-79.5067,America/New_York,216
+Emmitsburg,MD,39.7045,-77.3269,America/New_York,131
+Erie,PA,42.1292,-80.0851,America/New_York,199
+Estero,FL,26.4381,-81.8067,America/New_York,4
+Eugene,OR,44.0521,-123.0867,America/Los_Angeles,131
+Evanston,IL,42.0411,-87.6901,America/Chicago,187
+Evansville,IN,37.9748,-87.5559,America/Chicago,118
+Everett,WA,47.979,-122.2021,America/Los_Angeles,23
+Fairfax,VA,38.8462,-77.3064,America/New_York,130
+Fairfield,CT,41.1412,-73.2637,America/New_York,5
+Fargo,ND,46.8772,-96.7898,America/Chicago,275
+Farmville,VA,39.0437,-77.4875,America/New_York,90
+Fayetteville,AR,36.0626,-94.1574,America/Chicago,429
+Flagstaff,AZ,35.1981,-111.6513,America/Phoenix,2104
+Florence,AL,34.7998,-87.6773,America/Chicago,168
+Fort Bliss,TX,31.8136,-106.4122,America/Denver,1186
+Fort Collins,CO,40.5853,-105.0844,America/Denver,1525
+Fort Lauderdale,FL,26.1223,-80.1434,America/New_York,1
+Fort Myers,FL,26.6217,-81.8406,America/New_York,8
+Fort Wayne,IN,41.1306,-85.1289,America/Indiana/Indianapolis,247
+Fort Worth,TX,32.7254,-97.3208,America/Chicago,198
+Fresno,CA,36.7477,-119.7724,America/Los_Angeles,94
+Frisco,TX,33.1507,-96.8236,America/Chicago,213
+Fullerton,CA,33.8703,-117.9253,America/Los_Angeles,50
+Gainesville,FL,29.6516,-82.3248,America/New_York,54
+Garland,TX,32.9126,-96.6389,America/Chicago,167
+Georgetown,KY,38.2098,-84.5588,America/New_York,258
+Glassboro,NJ,39.7029,-75.1118,America/New_York,45
+Glendale,AZ,33.5386,-112.186,America/Phoenix,351
+Glens Falls,NY,43.3095,-73.644,America/New_York,104
+Grambling,LA,32.5277,-92.714,America/Chicago,94
+Grand Forks,ND,47.9253,-97.0328,America/Chicago,253
+Grand Rapids,MI,42.9634,-85.6681,America/Detroit,194
+Greeley,CO,40.4233,-104.7091,America/Denver,1424
+Green Bay,WI,44.5192,-88.0198,America/Chicago,181
+Greensboro,NC,36.0726,-79.792,America/New_York,252
+Greenville,NC,35.6127,-77.3663,America/New_York,16
+Greenville,SC,34.8526,-82.394,America/New_York,302
+Greenwood,MS,33.5162,-90.1795,America/Chicago,40
+Hackensack,NJ,40.8859,-74.0435,America/New_York,6
+Hamden,CT,41.3959,-72.8968,America/New_York,27
+Hamilton,NY,42.0776,-78.4297,America/New_York,441
+Hammond,LA,30.5046,-90.4629,America/Chicago,12
+Hampton,VA,37.0299,-76.3452,America/New_York,2
+Hanover,NH,43.7023,-72.2895,America/New_York,162
+Harrisonburg,VA,38.4496,-78.8689,America/New_York,403
+Hartford,CT,41.7637,-72.6851,America/New_York,11
+Hattiesburg,MS,31.3271,-89.2903,America/Chicago,50
+Hempstead,NY,40.7062,-73.6187,America/New_York,17
+Henderson,NV,36.0397,-114.9819,America/Los_Angeles,567
+Hershey,PA,40.2859,-76.6502,America/New_York,126
+Hickory,NC,35.7332,-81.3412,America/New_York,349
+High Point,NC,35.9557,-80.0053,America/New_York,281
+Highland Heights,KY,39.0331,-84.4519,America/New_York,262
+Hobbs,NM,32.7026,-103.136,America/Denver,1104
+Hoffman Estates,IL,42.0428,-88.0798,America/Chicago,240
+Homewood,AL,33.4718,-86.8008,America/Chicago,202
+Honolulu,HI,21.3069,-157.8583,Pacific/Honolulu,5
+Hot Springs,AR,34.5037,-93.0552,America/Chicago,182
+Houston,TX,29.7633,-95.3633,America/Chicago,11
+Huntington,WV,38.4192,-82.4451,America/New_York,172
+Huntsville,AL,34.7304,-86.5859,America/Chicago,195
+Huntsville,TX,30.7235,-95.5508,America/Chicago,116
+Idaho Falls,ID,43.4666,-112.0341,America/Boise,1434
+Indianapolis,IN,39.7684,-86.158,America/Indiana/Indianapolis,218
+Inglewood,CA,33.9617,-118.3531,America/Los_Angeles,39
+Iowa City,IA,41.6611,-91.5302,America/Chicago,203
+Irvine,CA,33.6695,-117.8231,America/Los_Angeles,21
+Ithaca,NY,42.4406,-76.4966,America/New_York,126
+Itta Bena,MS,33.4951,-90.3198,America/Chicago,40
+Jackson,MS,32.2988,-90.1848,America/Chicago,85
+Jacksonville,AL,33.8138,-85.7613,America/Chicago,218
+Jacksonville,FL,30.3322,-81.6556,America/New_York,11
+Jersey City,NJ,40.7282,-74.0776,America/New_York,10
+Johnson City,TN,36.3134,-82.3535,America/New_York,499
+Johnstown,PA,40.3267,-78.922,America/New_York,355
+Jonesboro,AR,35.8423,-90.7043,America/Chicago,99
+Kalamazoo,MI,42.2917,-85.5872,America/Detroit,240
+Kansas City,MO,39.0997,-94.5786,America/Chicago,273
+Katy,TX,29.7858,-95.8244,America/Chicago,42
+Kennesaw,GA,34.0234,-84.6155,America/New_York,332
+Kennewick,WA,46.2112,-119.1372,America/Los_Angeles,124
+Kent,OH,41.1537,-81.3579,America/New_York,323
+Kent,WA,47.3809,-122.2348,America/Los_Angeles,13
+Kingston,RI,41.4804,-71.5226,America/New_York,75
+Kissimmee,FL,28.3047,-81.4167,America/New_York,22
+Knoxville,TN,35.9606,-83.9207,America/New_York,275
+Lafayette,LA,30.2241,-92.0198,America/Chicago,11
+Laie,HI,21.6455,-157.9225,Pacific/Honolulu,3
+Lake Charles,LA,30.2131,-93.2044,America/Chicago,4
+Lakeland,FL,28.0395,-81.9498,America/New_York,59
+Laramie,WY,41.3114,-105.5911,America/Denver,2184
+Las Cruces,NM,32.3123,-106.7783,America/Denver,1190
+Las Vegas,NV,36.175,-115.1372,America/Los_Angeles,610
+Lawrence,KS,38.9717,-95.2352,America/Chicago,263
+Lawrenceville,NJ,40.2973,-74.7296,America/New_York,36
+Lewisburg,PA,40.9645,-76.8844,America/New_York,143
+Lexington,KY,37.9887,-84.4777,America/New_York,293
+Lexington,VA,37.784,-79.4428,America/New_York,325
+Lincoln,NE,40.8,-96.667,America/Chicago,366
+Little Rock,AR,34.7465,-92.2896,America/Chicago,101
+Logan,UT,41.7355,-111.8344,America/Denver,1382
+Long Beach,CA,33.767,-118.1892,America/Los_Angeles,7
+Loretto,PA,40.5031,-78.6303,America/New_York,590
+Lorman,MS,31.961,-90.984,America/Chicago,36
+Los Angeles,CA,34.0522,-118.2437,America/Los_Angeles,90
+Louisville,KY,38.2542,-85.7594,America/Kentucky/Louisville,140
+Lowell,MA,42.6334,-71.3162,America/New_York,34
+Lubbock,TX,33.5779,-101.8552,America/Chicago,976
+Lynchburg,VA,37.4138,-79.1423,America/New_York,196
+Macomb,IL,40.4592,-90.6718,America/Chicago,216
+Macon,GA,32.8407,-83.6324,America/New_York,114
+Madison,WI,43.0731,-89.4012,America/Chicago,265
+Malibu,CA,34.0258,-118.7804,America/Los_Angeles,41
+Manhattan,KS,39.1836,-96.5717,America/Chicago,312
+Marietta,GA,33.9526,-84.5499,America/New_York,344
+Martin,TN,36.3434,-88.8503,America/Chicago,124
+Maui,HI,20.8753,-156.6798,Pacific/Honolulu,1
+Melbourne,FL,28.0836,-80.6081,America/New_York,6
+Memphis,TN,35.1495,-90.049,America/Chicago,78
+Miami,FL,25.7743,-80.1937,America/New_York,2
+Miami Shores,FL,25.8632,-80.1928,America/New_York,2
+Midland,MI,43.6156,-84.2472,America/Detroit,191
+Midland,TX,31.9974,-102.0779,America/Chicago,847
+Milwaukee,WI,43.0389,-87.9065,America/Chicago,188
+Minneapolis,MN,44.98,-93.2638,America/Chicago,253
+Missoula,MT,46.8721,-113.994,America/Denver,979
+Mobile,AL,30.6944,-88.043,America/Chicago,12
+Moline,IL,41.5067,-90.5151,America/Chicago,176
+Monroe,LA,32.5093,-92.1193,America/Chicago,23
+Montgomery,AL,32.3668,-86.3,America/Chicago,72
+Moon Township,PA,40.5184,-80.1667,America/New_York,222
+Moraga,CA,37.8349,-122.1297,America/Los_Angeles,149
+Morehead,KY,37.2711,-87.1764,America/Chicago,154
+Morgantown,WV,39.6295,-79.9559,America/New_York,271
+Moscow,ID,46.7324,-117.0002,America/Los_Angeles,788
+Mount Pleasant,MI,43.5978,-84.7675,America/Detroit,235
+Muncie,IN,40.1934,-85.3864,America/Indiana/Indianapolis,290
+Murfreesboro,TN,35.8456,-86.3903,America/Chicago,186
+Murray,KY,36.6103,-88.3148,America/Chicago,163
+Nacogdoches,TX,31.6035,-94.6555,America/Chicago,91
+Naples,FL,26.1423,-81.796,America/New_York,2
+Nashville,TN,36.1659,-86.7844,America/Chicago,170
+Natchitoches,LA,31.7607,-93.0863,America/Chicago,34
+New Britain,CT,41.6612,-72.7795,America/New_York,50
+New Haven,CT,41.3081,-72.9282,America/New_York,11
+New Orleans,LA,29.9547,-90.0751,America/Chicago,0
+New Rochelle,NY,40.9115,-73.7823,America/New_York,26
+New York,NY,40.7143,-74.006,America/New_York,11
+Newark,DE,39.6837,-75.7497,America/New_York,38
+Newark,NJ,40.7357,-74.1724,America/New_York,10
+Niagara Falls,NY,43.0945,-79.0567,America/New_York,187
+Niceville,FL,30.5169,-86.4822,America/Chicago,21
+Norfolk,VA,36.8468,-76.2852,America/New_York,2
+Normal,AL,34.7304,-86.5859,America/Chicago,195
+Normal,IL,40.5142,-88.9906,America/Chicago,244
+Norman,OK,35.2226,-97.4395,America/Chicago,357
+North Andover,MA,42.6987,-71.1351,America/New_York,31
+North Charleston,SC,32.8546,-79.9748,America/New_York,4
+North Little Rock,AR,34.7695,-92.2671,America/Chicago,81
+Northridge,CA,34.2283,-118.5367,America/Los_Angeles,247
+Oceanside,CA,33.1959,-117.3795,America/Los_Angeles,20
+Ogden,UT,41.223,-111.9738,America/Denver,1312
+Oklahoma City,OK,35.4676,-97.5164,America/Chicago,365
+Omaha,NE,41.2563,-95.9404,America/Chicago,331
+Orangeburg,SC,33.4918,-80.8556,America/New_York,74
+Orem,UT,40.2969,-111.6946,America/Denver,1455
+Orlando,FL,28.5383,-81.3792,America/New_York,31
+Orono,ME,44.8831,-68.672,America/New_York,36
+Oxford,MS,34.3665,-89.5192,America/Chicago,155
+Oxford,OH,39.507,-84.7452,America/New_York,280
+Palm Springs,CA,33.8303,-116.5453,America/Los_Angeles,145
+Pearl Harbor,HI,21.3069,-157.8583,Pacific/Honolulu,5
+Pensacola,FL,30.4213,-87.2169,America/Chicago,20
+Peoria,IL,40.6936,-89.589,America/Chicago,152
+Philadelphia,PA,39.9524,-75.1636,America/New_York,14
+Phoenix,AZ,33.4484,-112.074,America/Phoenix,331
+Pine Bluff,AR,34.2284,-92.0032,America/Chicago,67
+Piscataway,NJ,40.4993,-74.399,America/New_York,29
+Pittsburgh,PA,40.4406,-79.9959,America/New_York,236
+Pocatello,ID,42.8713,-112.4455,America/Boise,1360
+Portland,ME,43.6574,-70.2589,America/New_York,23
+Portland,OR,45.5234,-122.6762,America/Los_Angeles,10
+Poughkeepsie,NY,41.7004,-73.921,America/New_York,61
+Prairie View,TX,30.0933,-95.9877,America/Chicago,83
+Prescott Valley,AZ,34.61,-112.3157,America/Phoenix,1532
+Princess Anne,MD,38.2029,-75.6924,America/New_York,5
+Princeton,NJ,40.3487,-74.659,America/New_York,65
+Providence,RI,41.824,-71.4128,America/New_York,3
+Provo,UT,40.2338,-111.6585,America/Denver,1387
+Pullman,WA,46.7313,-117.1796,America/Los_Angeles,716
+Queens,NY,40.6815,-73.8365,America/New_York,12
+Radford,VA,37.1318,-80.5764,America/New_York,575
+Raleigh,NC,35.7721,-78.6386,America/New_York,95
+Rapid City,SD,44.0805,-103.231,America/Denver,989
+Reading,PA,40.3357,-75.9269,America/New_York,78
+Reno,NV,39.5296,-119.8138,America/Los_Angeles,1373
+Richmond,KY,37.7479,-84.2947,America/New_York,288
+Richmond,VA,37.5538,-77.4603,America/New_York,65
+Rio Rancho,NM,35.2334,-106.6645,America/Denver,1608
+Riverdale,NY,40.9006,-73.9064,America/New_York,53
+Riverside,CA,33.9534,-117.3962,America/Los_Angeles,253
+Rochester,MI,42.6806,-83.1338,America/Detroit,230
+Rochester,NY,43.1548,-77.6156,America/New_York,154
+Rock Hill,SC,34.9249,-81.0251,America/New_York,207
+Rosemont,IL,41.9953,-87.8845,America/Chicago,194
+Rosemont,PA,40.304,-80.0867,America/New_York,354
+Ruston,LA,32.5232,-92.6379,America/Chicago,103
+Sacramento,CA,38.5816,-121.4944,America/Los_Angeles,8
+Saint Bonaventure,NY,42.0803,-78.475,America/New_York,434
+Saint Charles,MO,38.7839,-90.4812,America/Chicago,149
+Saint Paul,MN,44.9444,-93.0933,America/Chicago,242
+Saint Petersburg,FL,27.7709,-82.6793,America/New_York,13
+Salt Lake City,UT,40.7608,-111.8911,America/Denver,1299
+San Antonio,TX,29.4241,-98.4936,America/Chicago,198
+San Diego,CA,32.7157,-117.1647,America/Los_Angeles,12
+San Francisco,CA,37.7749,-122.4194,America/Los_Angeles,16
+San Jose,CA,37.3394,-121.895,America/Los_Angeles,25
+San Juan Capistrano,CA,33.5017,-117.6625,America/Los_Angeles,36
+San Luis Obispo,CA,35.2828,-120.6596,America/Los_Angeles,71
+San Marcos,TX,29.8833,-97.9414,America/Chicago,188
+Santa Barbara,CA,34.4208,-119.6982,America/Los_Angeles,15
+Santa Clara,CA,37.3541,-121.9552,America/Los_Angeles,22
+Santa Cruz,CA,36.9741,-122.0308,America/Los_Angeles,17
+Savannah,GA,32.0835,-81.0998,America/New_York,10
+Seaside,CA,36.6111,-121.8516,America/Los_Angeles,8
+Seattle,WA,47.6062,-122.3321,America/Los_Angeles,58
+Shreveport,LA,32.5251,-93.7502,America/Chicago,48
+Sioux City,IA,42.5,-96.4003,America/Chicago,366
+Sioux Falls,SD,43.5437,-96.728,America/Chicago,436
+Smithfield,RI,41.922,-71.5495,America/New_York,79
+South Bend,IN,41.6834,-86.25,America/Indiana/Indianapolis,210
+South Easton,MA,42.0834,-71.0184,America/New_York,34
+South Orange,NJ,40.749,-74.2613,America/New_York,43
+South Padre Island,TX,26.1037,-97.1647,America/Chicago,3
+Southaven,MS,34.989,-90.0126,America/Chicago,95
+Spartanburg,SC,34.9496,-81.9321,America/New_York,243
+Spokane,WA,47.6597,-117.4291,America/Los_Angeles,536
+Springfield,IL,39.8017,-89.6437,America/Chicago,183
+Springfield,MA,42.1015,-72.5898,America/New_York,19
+Springfield,MO,37.2153,-93.2982,America/Chicago,397
+St. Augustine,FL,29.8947,-81.3145,America/New_York,2
+St. George,UT,37.1041,-113.5841,America/Denver,824
+St. Louis,MO,38.6273,-90.1979,America/Chicago,142
+St. Petersburg,FL,27.7709,-82.6793,America/New_York,13
+Stanford,CA,37.4241,-122.1661,America/Los_Angeles,30
+Starkville,MS,33.4505,-88.8196,America/Chicago,101
+Stateline,NV,38.9624,-119.9399,America/Los_Angeles,1915
+Staten Island,NY,40.5623,-74.1399,America/New_York,22
+Statesboro,GA,32.4488,-81.7832,America/New_York,77
+Stephenville,TX,32.2207,-98.2023,America/Chicago,388
+Stillwater,OK,36.1156,-97.0584,America/Chicago,276
+Stockton,CA,37.9577,-121.2908,America/Los_Angeles,4
+Stony Brook,NY,40.9256,-73.1409,America/New_York,27
+Storrs,CT,41.8084,-72.2495,America/New_York,184
+Sunrise,FL,26.134,-80.1131,America/New_York,1
+Syracuse,NY,43.0481,-76.1474,America/New_York,121
+Tallahassee,FL,30.4383,-84.2807,America/New_York,61
+Tampa,FL,27.9475,-82.4584,America/New_York,5
+Teaneck,NJ,40.8976,-74.016,America/New_York,36
+Tempe,AZ,33.4148,-111.9093,America/Phoenix,360
+Terre Haute,IN,39.4667,-87.4139,America/Indiana/Indianapolis,153
+Thibodaux,LA,29.7958,-90.8229,America/Chicago,4
+Thousand Oaks,CA,34.1706,-118.8376,America/Los_Angeles,269
+Toledo,OH,41.6639,-83.5552,America/New_York,187
+Towson,MD,39.4015,-76.6019,America/New_York,141
+Trenton,NJ,40.2171,-74.7429,America/New_York,19
+Troy,AL,31.8088,-85.9699,America/Chicago,165
+Tuba City,AZ,36.135,-111.2399,America/Denver,1512
+Tucson,AZ,32.2217,-110.9265,America/Phoenix,758
+Tulsa,OK,36.154,-95.9928,America/Chicago,218
+Tupelo,MS,34.2581,-88.7046,America/Chicago,84
+Tuscaloosa,AL,33.2098,-87.5692,America/Chicago,68
+Uncasville,CT,41.4345,-72.1098,America/New_York,26
+Union,NJ,40.6976,-74.2632,America/New_York,31
+Uniondale,NY,40.7004,-73.5929,America/New_York,16
+University Park,PA,40.7934,-77.86,America/New_York,351
+Valparaiso,IN,41.4731,-87.0611,America/Chicago,243
+Vermillion,SD,42.7794,-96.9292,America/Chicago,373
+Villanova,PA,40.304,-80.0867,America/New_York,354
+Waco,TX,31.5493,-97.1467,America/Chicago,143
+Wailuku,HI,20.8913,-156.506,Pacific/Honolulu,77
+Washington,DC,38.8951,-77.0364,America/New_York,7
+West Hartford,CT,41.762,-72.742,America/New_York,40
+West Haven,CT,41.2707,-72.9471,America/New_York,4
+West Lafayette,IN,40.4259,-86.9081,America/Indiana/Indianapolis,186
+West Long Branch,NJ,40.2904,-74.0176,America/New_York,8
+West Point,NY,41.3915,-73.956,America/New_York,48
+Westwego,LA,29.906,-90.1423,America/Chicago,0
+White Sulphur Springs,WV,37.7965,-80.2976,America/New_York,566
+Wichita,KS,37.6922,-97.3375,America/Chicago,396
+Wilkes Barre Township,PA,41.2459,-75.8813,America/New_York,167
+Williamsburg,VA,37.2707,-76.7075,America/New_York,26
+Wilmington,DE,39.746,-75.5466,America/New_York,27
+Wilmington,NC,34.2356,-77.946,America/New_York,8
+Winston-Salem,NC,36.0999,-80.2442,America/New_York,278
+Worcester,MA,42.2626,-71.8023,America/New_York,146
+Xenia,OH,39.6848,-83.9296,America/New_York,285
+Youngstown,OH,41.0998,-80.6495,America/New_York,261
+Ypsilanti,MI,42.2411,-83.613,America/Detroit,221
