@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 
 from pipeline import config
+from pipeline.evaluate import openers
 from pipeline.evaluate.grade import graded, suggestion_record
 from pipeline.evaluate.players import FINAL_TEST as PLAYER_TEST
 from pipeline.evaluate.players import NAMES
@@ -219,6 +220,14 @@ def run(log: pd.DataFrame, tables: dict[str, pd.DataFrame], folder: Path | None 
     save("players", players_file(lines, shown, tables), folder)
     test = json.loads(PLAYER_TEST.read_text()) if PLAYER_TEST.exists() else None
     save("player_report", {"test": test, "live": player_record(lines, tables)}, folder)
+    picks = openers.results(openers.read(), games)
+    totals = openers.summary(picks)
+    waiting = picks[picks["ahead"].isna()].tail(40) if len(picks) else picks
+    save("openers", totals | {
+        "verdict": openers.verdict(totals),
+        "waiting": waiting[["game_id", "date", "home", "away", "side", "spread", "opener",
+                            "next_spread", "last_spread", "seen_at"]].astype(object).where(
+            waiting.notna(), None).to_dict("records") if len(waiting) else []}, folder)
     save("report", json.loads(FINAL_TEST.read_text()), folder)
     if RATINGS.exists():
         names = pd.read_csv(config.REFERENCE / "teams.csv").set_index("team_id")["name"]

@@ -11,7 +11,7 @@ import pandas as pd
 import requests
 
 from pipeline import build, config, geo, quality
-from pipeline.evaluate import betting, grade, players, report
+from pipeline.evaluate import betting, grade, openers, players, report
 from pipeline.export import live, live_players, site
 from pipeline.features.build import build_features
 from pipeline.models import cover
@@ -21,6 +21,7 @@ from pipeline.models.train import FOLDER, train
 from pipeline.sources.base import SourceUnavailable
 from pipeline.sources.cbbd import CBBD
 from pipeline.sources.overrides import load_overrides
+from pipeline.teams import TeamTable
 
 
 def show_budget() -> bool:
@@ -48,6 +49,7 @@ def main() -> int:
     test.add_argument("--open-final-test", action="store_true", help="can only be done once")
     who = commands.add_parser("players", help="score the player stat lines on past seasons")
     who.add_argument("--open-final-test", action="store_true", help="can only be done once")
+    commands.add_parser("openers", help="save current lines and make paper picks on new ones")
     commands.add_parser("train", help="train the published model on all finished seasons")
     commands.add_parser("predict", help="log predictions for games that have not started")
     commands.add_parser("betting", help="replay past seasons against the betting lines")
@@ -115,6 +117,15 @@ def main() -> int:
         flagged = sum(bool(r["disagrees"]) for r in rows)
         print(f"logged {len(rows)} games to {path}, {flagged} of them 2+ points from the line"
               if path else "no upcoming games to log")
+    elif args.command == "openers":
+        source, now = CBBD(), datetime.now(UTC)
+        source.account()  # free, and keeps the monthly count right on a fresh machine
+        looks = openers.read()
+        rows = openers.look(live.read_log(), source.lines_soon(now), now, cover.load(FOLDER),
+                            set(looks["game_id"]) if len(looks) else set(), TeamTable.read())
+        openers.write(rows)
+        print(f"{len(rows)} lines saved, {sum(r['first'] for r in rows)} seen for the first time, "
+              f"{sum(r['pick'] is not None for r in rows)} paper picks")
     elif args.command == "betting":
         features = pd.read_parquet(config.FEATURES / "games.parquet")
         print(betting.run(features, build.read_tables()["lines"]))
@@ -124,6 +135,7 @@ def main() -> int:
         log, tables = live.read_log(), build.read_tables()
         print(grade.write_report(log, tables))
         print(grade.suggestions_page(log, tables))
+        print(openers.verdict(openers.write_page(tables["games"])))
     return 0
 
 

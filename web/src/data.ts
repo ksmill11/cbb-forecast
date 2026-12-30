@@ -33,6 +33,13 @@ type PlayerScores = Record<string, Record<string, number>>;
 export interface PlayerReport {
   test: { players: number; stats: PlayerScores } | null; live: { players: number; stats: PlayerScores };
 }
+interface Paper { won: number; lost: number; tied: number; win_rate: number | null; units: number; error: number | null }
+export interface Openers {
+  start: string; enough: number; picks: number; finished: number; verdict: string;
+  first_price?: Paper; one_look_later?: Paper; still_there?: number | null; points_gained?: number | null;
+  waiting: { game_id: number; date: string; home: string; away: string; side: string; spread: number;
+    opener: number | null; next_spread: number | null; last_spread: number | null; seen_at: string }[];
+}
 type Bet = [number, number, 0 | 1 | null];
 export type Backtest = Record<"opening" | "last", Record<string, { start: string; end: string; bets: Bet[] }>>;
 type Scores = Record<string, Record<string, number | null>>;

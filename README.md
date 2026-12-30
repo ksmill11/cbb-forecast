@@ -35,6 +35,11 @@ Season-by-season results against the lines are in [docs/betting.md](docs/betting
 (`python -m pipeline betting`). Lines only choose suggestions; they never change predicted scores.
 Games against teams outside Division I are not predicted.
 
+## Paper test of opening lines
+In past tests the suggestions only made money at opening lines. [This test](docs/opening-lines.md)
+checks whether that is real and whether those prices last long enough to use. Its rules were fixed
+before it began.
+
 ## Keeping up with the season
 Team ratings, form and missing players update every day. Every Tuesday the model also relearns how
 much each input matters, with this season's games counting most. It is replaced only if relearning

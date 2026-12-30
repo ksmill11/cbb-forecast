@@ -141,6 +141,14 @@ class CBBD(Source):
         """Betting lines, one row per game and provider."""
         return flatten_lines(self._by_window("/lines", "lines", season))
 
+    def lines_soon(self, now: datetime) -> pd.DataFrame:
+        """Lines for games around `now` only. Usually one call, two when half-months meet."""
+        season, found = config.current_season(now), []
+        for start, end in windows(season):
+            if start <= now + timedelta(days=2) and end >= now - timedelta(days=1):
+                found += self._window("/lines", "lines", start, end, 0.2)
+        return flatten_lines(found)
+
     def games(self, season: int) -> pd.DataFrame:
         """Game list, used to find games missing from the bulk files."""
         return flatten_games(self._by_window("/games", "games", season))
@@ -149,7 +157,7 @@ class CBBD(Source):
         """Fetch a season in half-month windows, so no call reaches the row limit."""
         found, today = [], datetime.now(UTC)
         for start, end in windows(season):
-            if start > today:
+            if start > today + timedelta(days=2):  # tomorrow can fall in the next half-month
                 break
             # A window is final once it has been over for three days.
             age = None if end < today - timedelta(days=3) else 1
@@ -157,14 +165,18 @@ class CBBD(Source):
             saved = self._saved(self.dir / name, self.dir / f"{name}.meta.json")
             if age is None and saved and saved.fetched_at < end + timedelta(days=3):
                 age = 0  # saved while games were still being played, so fetch once more
-            rows = self._json(endpoint, name, {
-                "startDateRange": f"{start:%Y-%m-%dT%H:%M:%SZ}",
-                "endDateRange": f"{end:%Y-%m-%dT%H:%M:%SZ}",
-            }, max_age_hours=age)
-            if len(rows) >= MAX_ROWS:
-                raise ValueError(f"cbbd {label} {start:%Y-%m-%d}: hit the {MAX_ROWS}-row limit")
-            found += rows
+            found += self._window(endpoint, label, start, end, age)
         return found
+
+    def _window(self, endpoint: str, label: str, start: datetime, end: datetime,
+                age: float | None) -> list[dict]:
+        rows = self._json(endpoint, f"{label}_{start:%Y%m%d}.json", {
+            "startDateRange": f"{start:%Y-%m-%dT%H:%M:%SZ}",
+            "endDateRange": f"{end:%Y-%m-%dT%H:%M:%SZ}",
+        }, max_age_hours=age)
+        if len(rows) >= MAX_ROWS:
+            raise ValueError(f"cbbd {label} {start:%Y-%m-%d}: hit the {MAX_ROWS}-row limit")
+        return rows
 
 
 def windows(season: int) -> list[tuple[datetime, datetime]]:

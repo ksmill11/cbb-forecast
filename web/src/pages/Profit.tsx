@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { ProfitChart } from "../charts";
-import { useData, type Backtest, type LiveRow, type Meta } from "../data";
+import { useData, type Openers, type Backtest, type LiveRow, type Meta } from "../data";
 import { addDays, dayName, daysBetween, pct, profit, seasonName, signed, spread, threshold, type Record_, type Settled } from "../math";
 import { Choice, Failed, Loading, Table } from "../ui";
 
@@ -88,12 +88,44 @@ export function Profit() {
             })} />
         </details>
       )}
+      <OpeningTest />
       <h2>Every live suggestion</h2>
       {picks.length ? (
         <Table head={["Suggestion", "Game", "Date", "Chance", "Result"]} rows={picks.map((r) => [
           `${r.pick!.side} ${spread(r.pick!.spread)}`, `${r.away} at ${r.home}`, dayName(r.date), pct(r.pick!.chance, 1),
           r.won === null ? "Tied" : r.won ? "✓ Won" : "✗ Lost"])} />
       ) : <p>None has finished yet. The live record began {meta?.last_prediction ? "on December 30, 2026" : "with the first prediction"}.</p>}
+    </>
+  );
+}
+
+/** The paper test of betting when lines open. Its rules were fixed before the first game that counts. */
+function OpeningTest() {
+  const { data } = useData<Openers>("openers");
+  if (!data) return null;
+  const line = (b: Openers["first_price"]) => b && b.won + b.lost > 0
+    ? `${b.won}–${b.lost}, ${signed(b.units)} units, ${pct(b.win_rate!, 1)} right (give or take ${(100 * b.error!).toFixed(0)})` : "None finished yet";
+  return (
+    <>
+      <h2>Paper test: betting when lines open</h2>
+      <p><b>{data.verdict}</b></p>
+      <p>
+        Past tests only made money at opening lines, which move fast. From {dayName(data.start)} this records a pick the first time a spread appears,
+        then checks whether that price was still there. No real money, and no conclusion before {data.enough} finished picks.
+      </p>
+      {data.picks > 0 && (
+        <dl>
+          <div><dt>At the first spread seen</dt><dd>{line(data.first_price)}</dd></div>
+          <div><dt>At the spread one check later</dt><dd>{line(data.one_look_later)}</dd></div>
+          {data.still_there != null && <div><dt>Spread still as good one check later</dt><dd>{pct(data.still_there)}</dd></div>}
+          {data.points_gained != null && <div><dt>First spread against the last one seen</dt><dd>{signed(data.points_gained)} points</dd></div>}
+        </dl>
+      )}
+      {data.waiting.length > 0 && (
+        <Table head={["Paper pick", "Game", "Opened", "Seen", "Now"]} rows={data.waiting.map((w) => [
+          w.side, `${w.away} at ${w.home}, ${dayName(w.date)}`, w.opener === null ? "–" : spread(w.opener), spread(w.spread),
+          w.last_spread === null ? "–" : spread(w.last_spread)])} />
+      )}
     </>
   );
 }

@@ -48,6 +48,9 @@ jobs:
           key: raw-${{ github.run_id }}
       - name: Log predictions
         run: python -m pipeline predict
+      # Another look at the lines for the paper test, using the predictions just made.
+      - name: Save lines for the paper test
+        run: python -m pipeline openers
       - name: Grade finished games
         run: python -m pipeline grade
       - name: Write the website's data
@@ -56,7 +59,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add predictions docs/data-quality.md docs/live-results.md docs/suggestions.md
+          git add predictions docs/data-quality.md docs/live-results.md docs/suggestions.md docs/opening-lines.md
           git diff --cached --quiet && exit 0
           git commit -m "Log predictions $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase
