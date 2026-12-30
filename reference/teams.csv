@@ -1,0 +1,370 @@
+team_id,cbbd_id,name,abbreviation
+2,16,Auburn,AUB
+5,305,UAB,UAB
+6,265,South Alabama,USA
+8,12,Arkansas,ARK
+9,10,Arizona State,ASU
+12,11,Arizona,ARIZ
+13,35,Cal Poly,CP
+16,249,Sacramento State,SAC
+21,257,San Diego State,SDSU
+23,260,San José State,SJSU
+24,281,Stanford,STAN
+25,40,California,CAL
+26,313,UCLA,UCLA
+27,309,UC Riverside,UCR
+28,310,UC San Diego,UCSD
+30,323,USC,USC
+36,57,Colorado State,CSU
+38,56,Colorado,COLO
+41,314,UConn,CONN
+42,363,Hartford,HART
+43,360,Yale,YALE
+44,8,American University,AMER
+45,96,George Washington,GW
+46,97,Georgetown,GTWN
+47,114,Howard,HOW
+48,66,Delaware,DEL
+50,85,Florida A&M,FAMU
+52,90,Florida State,FSU
+55,128,Jacksonville State,JVST
+56,283,Stetson,STET
+57,87,Florida,FLA
+58,271,South Florida,USF
+59,101,Georgia Tech,GT
+61,98,Georgia,UGA
+62,108,Hawai'i,HAW
+66,125,Iowa State,ISU
+68,25,Boise State,BOIS
+70,117,Idaho,IDHO
+71,29,Bradley,BRAD
+77,212,Northwestern,NU
+79,273,Southern Illinois,SIU
+82,315,UIC,UIC
+84,121,Indiana,IU
+85,115,IU Indianapolis,IUIN
+87,213,Notre Dame,ND
+88,365,Southern Indiana,USI
+91,21,Bellarmine,BELL
+93,184,Murray State,MUR
+94,210,Northern Kentucky,NKU
+96,135,Kentucky,UK
+97,150,Louisville,LOU
+98,350,Western Kentucky,WKU
+99,136,LSU,LSU
+103,26,Boston College,BC
+104,27,Boston University,BU
+107,111,Holy Cross,HC
+108,107,Harvard,HARV
+111,205,Northeastern,NE
+113,161,Massachusetts,MASS
+116,183,Mount St. Mary's,MSM
+119,301,Towson,TOW
+120,160,Maryland,MD
+127,169,Michigan State,MSU
+130,170,Michigan,MICH
+135,173,Minnesota,MINN
+139,252,Saint Louis,SLU
+140,130,Kansas City,KC
+142,177,Missouri,MIZ
+145,220,Ole Miss,MISS
+147,180,Montana State,MTST
+149,179,Montana,MONT
+150,72,Duke,DUKE
+151,74,East Carolina,ECU
+152,185,NC State,NCSU
+153,200,North Carolina,UNC
+154,342,Wake Forest,WAKE
+155,201,North Dakota,UND
+156,61,Creighton,CREI
+158,188,Nebraska,NEB
+159,62,Dartmouth,DART
+160,190,New Hampshire,UNH
+161,84,Fairleigh Dickinson,FDU
+163,234,Princeton,PRIN
+164,245,Rutgers,RUTG
+166,192,New Mexico State,NMSU
+167,191,New Mexico,UNM
+171,58,Columbia,COLU
+172,60,Cornell,COR
+179,277,St. Bonaventure,SBU
+183,286,Syracuse,SYR
+189,28,Bowling Green,BGSU
+193,167,Miami (OH),M-OH
+194,216,Ohio State,OSU
+195,215,Ohio,OHIO
+197,218,Oklahoma State,OKST
+198,222,Oral Roberts,ORU
+201,217,Oklahoma,OU
+202,304,Tulsa,TLSA
+204,224,Oregon State,ORST
+213,226,Penn State,PSU
+218,289,Temple,TEM
+219,227,Pennsylvania,PENN
+221,229,Pittsburgh,PITT
+222,338,Villanova,VILL
+225,30,Brown,BRWN
+227,240,Rhode Island,URI
+228,52,Clemson,CLEM
+231,93,Furman,FUR
+232,46,Charleston,COFC
+233,269,South Dakota,SDAK
+235,163,Memphis,MEM
+236,49,Chattanooga,UTC
+238,336,Vanderbilt,VAN
+239,20,Baylor,BAY
+242,241,Rice,RICE
+245,293,Texas A&M,TA&M
+248,113,Houston,HOU
+249,204,North Texas,UNT
+250,324,UT Arlington,UTA
+251,295,Texas,TEX
+252,18,BYU,BYU
+253,276,Southern Utah,SUU
+254,331,Utah,UTAH
+256,129,James Madison,JMU
+257,242,Richmond,RICH
+258,339,Virginia,UVA
+259,340,Virginia Tech,VT
+261,337,Vermont,UVM
+264,343,Washington,WASH
+265,344,Washington State,WSU
+269,157,Marquette,MARQ
+270,172,Milwaukee,MILW
+275,355,Wisconsin,WIS
+276,158,Marshall,MRSH
+277,347,West Virginia,WVU
+278,92,Fresno State,FRES
+279,225,Pacific,PAC
+282,122,Indiana State,INST
+284,284,Stonehill,STO
+288,143,Lipscomb,LIP
+290,99,Georgia Southern,GASO
+292,326,UT Rio Grande Valley,RGV
+294,127,Jacksonville,JAX
+295,219,Old Dominion,ODU
+299,145,Long Beach State,LBSU
+300,308,UC Irvine,UCI
+301,258,San Diego,USD
+302,307,UC Davis,UCD
+304,116,Idaho State,IDST
+305,65,DePaul,DEP
+309,148,Louisiana,UL
+311,154,Maine,ME
+314,123,Iona,IONA
+315,194,Niagara,NIA
+322,138,Lafayette,LAF
+324,54,Coastal Carolina,CCU
+325,53,Cleveland State,CLE
+326,297,Texas State,TXST
+328,329,Utah State,USU
+331,80,Eastern Washington,EWU
+333,5,Alabama,ALA
+338,133,Kennesaw State,KENN
+339,82,Evansville,EVAN
+344,174,Mississippi State,MSST
+349,15,Army,ARMY
+350,321,UNC Wilmington,UNCW
+356,118,Illinois,ILL
+357,294,Texas A&M-Corpus Christi,AMCC
+399,306,UAlbany,ALB
+526,88,Florida Gulf Coast,FGCU
+2000,1,Abilene Christian,ACU
+2005,2,Air Force,AFA
+2006,3,Akron,AKR
+2010,4,Alabama A&M,AAMU
+2011,6,Alabama State,ALST
+2016,7,Alcorn State,ALCN
+2026,9,App State,APP
+2029,14,Arkansas-Pine Bluff,UAPB
+2031,144,Little Rock,LR
+2032,13,Arkansas State,ARST
+2046,17,Austin Peay,APSU
+2050,19,Ball State,BALL
+2057,22,Belmont,BEL
+2065,23,Bethune-Cookman,BCU
+2066,24,Binghamton,BING
+2083,32,Bucknell,BUCK
+2084,33,Buffalo,BUF
+2086,34,Butler,BUT
+2097,41,Campbell,CAM
+2099,42,Canisius,CAN
+2110,43,Central Arkansas,CARK
+2115,44,Central Connecticut,CCSU
+2116,312,UCF,UCF
+2117,45,Central Michigan,CMU
+2127,47,Charleston Southern,CHSO
+2130,50,Chicago State,CHST
+2132,51,Cincinnati,CIN
+2142,55,Colgate,COLG
+2154,59,Coppin State,COPP
+2166,63,Davidson,DAV
+2168,64,Dayton,DAY
+2169,67,Delaware State,DSU
+2172,68,Denver,DEN
+2174,69,Detroit Mercy,DETM
+2181,70,Drake,DRKE
+2182,71,Drexel,DREX
+2184,73,Duquesne,DUQ
+2193,75,East Tennessee State,ETSU
+2197,77,Eastern Illinois,EIU
+2198,78,Eastern Kentucky,EKU
+2199,79,Eastern Michigan,EMU
+2210,81,Elon,ELON
+2217,83,Fairfield,FAIR
+2226,86,Florida Atlantic,FAU
+2229,89,Florida International,FIU
+2230,91,Fordham,FOR
+2239,37,Cal State Fullerton,CSUF
+2241,94,Gardner-Webb,GWEB
+2244,95,George Mason,GMU
+2247,100,Georgia State,GAST
+2250,102,Gonzaga,GONZ
+2253,104,Grand Canyon,GCU
+2261,106,Hampton,HAMP
+2272,109,High Point,HPU
+2275,110,Hofstra,HOF
+2277,112,Houston Christian,HCU
+2287,119,Illinois State,ILST
+2294,124,Iowa,IOWA
+2296,126,Jackson State,JKST
+2305,131,Kansas,KU
+2306,132,Kansas State,KSU
+2309,134,Kent State,KENT
+2320,139,Lamar,LAM
+2325,137,La Salle,LAS
+2329,141,Lehigh,LEH
+2330,140,Le Moyne,LEM
+2335,142,Liberty,LIB
+2344,147,Longwood,LONG
+2348,149,Louisiana Tech,LT
+2349,318,UMass Lowell,UML
+2350,151,Loyola Chicago,LUC
+2351,153,Loyola Marymount,LMU
+2352,152,Loyola Maryland,L-MD
+2363,155,Manhattan,MAN
+2368,156,Marist,MRST
+2377,162,McNeese,MCN
+2378,317,UMBC,UMBC
+2379,159,Maryland Eastern Shore,UMES
+2382,164,Mercer,MER
+2385,165,Mercyhurst,MERC
+2390,168,Miami,MIA
+2393,171,Middle Tennessee,MTSU
+2400,175,Mississippi Valley State,MVSU
+2405,178,Monmouth,MONM
+2413,181,Morehead State,MORE
+2415,182,Morgan State,MORG
+2426,187,Navy,NAVY
+2427,319,UNC Asheville,UNCA
+2428,199,North Carolina Central,NCCU
+2429,48,Charlotte,CLT
+2430,320,UNC Greensboro,UNCG
+2433,316,UL Monroe,ULM
+2437,221,Omaha,OMA
+2439,322,UNLV,UNLV
+2440,189,Nevada,NEV
+2441,1507,New Haven,NHVN
+2443,193,New Orleans,UNO
+2447,195,Nicholls,NICH
+2448,198,North Carolina A&T,NCAT
+2449,202,North Dakota State,NDSU
+2450,196,Norfolk State,NORF
+2453,197,North Alabama,UNA
+2454,203,North Florida,UNF
+2458,207,Northern Colorado,UNCO
+2459,208,Northern Illinois,NIU
+2460,209,Northern Iowa,UNI
+2463,38,Cal State Northridge,CSUN
+2464,206,Northern Arizona,NAU
+2466,211,Northwestern State,NWST
+2473,214,Oakland,OAK
+2483,223,Oregon,ORE
+2492,228,Pepperdine,PEPP
+2501,230,Portland,PORT
+2502,231,Portland State,PRST
+2504,232,Prairie View A&M,PV
+2506,233,Presbyterian,PRES
+2507,235,Providence,PROV
+2509,236,Purdue,PUR
+2511,362,Queens University,QUC
+2514,238,Quinnipiac,QUIN
+2515,239,Radford,RAD
+2520,243,Rider,RID
+2523,244,Robert Morris,RMU
+2529,250,Sacred Heart,SHU
+2534,255,Sam Houston,SHSU
+2535,256,Samford,SAM
+2539,259,San Francisco,SF
+2540,311,UC Santa Barbara,UCSB
+2541,261,Santa Clara,SCU
+2542,380,Savannah State,
+2545,246,SE Louisiana,SELA
+2546,272,Southeast Missouri State,SEMO
+2547,262,Seattle U,SEA
+2550,263,Seton Hall,HALL
+2561,264,Siena,SIE
+2565,247,SIU Edwardsville,SIUE
+2567,248,SMU,SMU
+2569,267,South Carolina State,SCST
+2571,270,South Dakota State,SDST
+2572,275,Southern Miss,USM
+2579,266,South Carolina,SC
+2582,274,Southern,SOU
+2597,364,St. Francis Brooklyn,SFBK
+2598,278,St. Francis (PA),SFPA
+2599,279,St. John's,SJU
+2603,251,Saint Joseph's,JOES
+2608,253,Saint Mary's,SMC
+2612,254,Saint Peter's,SPU
+2617,282,Stephen F. Austin,SFA
+2619,285,Stony Brook,STBK
+2623,176,Missouri State,MOST
+2627,288,Tarleton State,TAR
+2628,287,TCU,TCU
+2630,325,UT Martin,UTM
+2633,292,Tennessee,TENN
+2634,290,Tennessee State,TNST
+2635,291,Tennessee Tech,TNTC
+2636,328,UTSA,UTSA
+2638,327,UTEP,UTEP
+2640,296,Texas Southern,TXSO
+2641,298,Texas Tech,TTU
+2643,299,The Citadel,CIT
+2649,300,Toledo,TOL
+2653,302,Troy,TROY
+2655,303,Tulane,TULN
+2670,333,VCU,VCU
+2674,335,Valparaiso,VAL
+2678,334,VMI,VMI
+2681,341,Wagner,WAG
+2692,345,Weber State,WEB
+2697,1073,West Florida,WEST 
+2698,346,West Georgia,WGA
+2710,349,Western Illinois,WIU
+2711,351,Western Michigan,WMU
+2717,348,Western Carolina,WCU
+2724,352,Wichita State,WICH
+2729,353,William & Mary,W&M
+2737,354,Winthrop,WIN
+2739,105,Green Bay,GB
+2747,356,Wofford,WOF
+2750,357,Wright State,WRST
+2751,358,Wyoming,WYO
+2752,359,Xavier,XAV
+2754,361,Youngstown State,YSU
+2755,103,Grambling,GRAM
+2771,166,Merrimack,MRMK
+2803,31,Bryant,BRY
+2815,366,Lindenwood,LIN
+2837,76,East Texas A&M,ETAM
+2856,39,California Baptist,CBU
+2870,237,Purdue Fort Wayne,PFW
+2885,186,NJIT,NJIT
+2900,280,St. Thomas-Minnesota,STMN
+2908,268,South Carolina Upstate,UPST
+2916,120,Incarnate Word,UIW
+2934,36,Cal State Bakersfield,CSUB
+3084,332,Utah Valley,UVU
+3101,330,Utah Tech,UTU
+112358,146,Long Island University,LIU

@@ -1,0 +1,383 @@
+source,source_name,team_id
+torvik,Abilene Christian,2000
+torvik,Air Force,2005
+torvik,Akron,2006
+torvik,Alabama,333
+torvik,Alabama A&M,2010
+torvik,Alabama St.,2011
+torvik,Albany,399
+torvik,Alcorn St.,2016
+torvik,American,44
+torvik,Appalachian St.,2026
+torvik,Arizona,12
+torvik,Arizona St.,9
+torvik,Arkansas,8
+torvik,Arkansas Little Rock,2031
+torvik,Arkansas Pine Bluff,2029
+torvik,Arkansas St.,2032
+torvik,Army,349
+torvik,Auburn,2
+torvik,Austin Peay,2046
+torvik,BYU,252
+torvik,Ball St.,2050
+torvik,Baylor,239
+torvik,Bellarmine,91
+torvik,Belmont,2057
+torvik,Bethune Cookman,2065
+torvik,Binghamton,2066
+torvik,Boise St.,68
+torvik,Boston College,103
+torvik,Boston University,104
+torvik,Bowling Green,189
+torvik,Bradley,71
+torvik,Brown,225
+torvik,Bryant,2803
+torvik,Bucknell,2083
+torvik,Buffalo,2084
+torvik,Butler,2086
+torvik,Cal Baptist,2856
+torvik,Cal Poly,13
+torvik,Cal St. Bakersfield,2934
+torvik,Cal St. Fullerton,2239
+torvik,Cal St. Northridge,2463
+torvik,California,25
+torvik,Campbell,2097
+torvik,Canisius,2099
+torvik,Central Arkansas,2110
+torvik,Central Connecticut,2115
+torvik,Central Michigan,2117
+torvik,Charleston,232
+torvik,Charleston Southern,2127
+torvik,Charlotte,2429
+torvik,Chattanooga,236
+torvik,Chicago St.,2130
+torvik,Cincinnati,2132
+torvik,Clemson,228
+torvik,Cleveland St.,325
+torvik,Coastal Carolina,324
+torvik,Colgate,2142
+torvik,College of Charleston,232
+torvik,Colorado,38
+torvik,Colorado St.,36
+torvik,Columbia,171
+torvik,Connecticut,41
+torvik,Coppin St.,2154
+torvik,Cornell,172
+torvik,Creighton,156
+torvik,Dartmouth,159
+torvik,Davidson,2166
+torvik,Dayton,2168
+torvik,DePaul,305
+torvik,Delaware,48
+torvik,Delaware St.,2169
+torvik,Denver,2172
+torvik,Detroit,2174
+torvik,Detroit Mercy,2174
+torvik,Dixie St.,3101
+torvik,Drake,2181
+torvik,Drexel,2182
+torvik,Duke,150
+torvik,Duquesne,2184
+torvik,East Carolina,151
+torvik,East Tennessee St.,2193
+torvik,East Texas A&M,2837
+torvik,Eastern Illinois,2197
+torvik,Eastern Kentucky,2198
+torvik,Eastern Michigan,2199
+torvik,Eastern Washington,331
+torvik,Elon,2210
+torvik,Evansville,339
+torvik,FIU,2229
+torvik,Fairfield,2217
+torvik,Fairleigh Dickinson,161
+torvik,Florida,57
+torvik,Florida A&M,50
+torvik,Florida Atlantic,2226
+torvik,Florida Gulf Coast,526
+torvik,Florida St.,52
+torvik,Fordham,2230
+torvik,Fort Wayne,2870
+torvik,Fresno St.,278
+torvik,Furman,231
+torvik,Gardner Webb,2241
+torvik,George Mason,2244
+torvik,George Washington,45
+torvik,Georgetown,46
+torvik,Georgia,61
+torvik,Georgia Southern,290
+torvik,Georgia St.,2247
+torvik,Georgia Tech,59
+torvik,Gonzaga,2250
+torvik,Grambling St.,2755
+torvik,Grand Canyon,2253
+torvik,Green Bay,2739
+torvik,Hampton,2261
+torvik,Hartford,42
+torvik,Harvard,108
+torvik,Hawaii,62
+torvik,High Point,2272
+torvik,Hofstra,2275
+torvik,Holy Cross,107
+torvik,Houston,248
+torvik,Houston Baptist,2277
+torvik,Houston Christian,2277
+torvik,Howard,47
+torvik,IPFW,2870
+torvik,IU Indy,85
+torvik,IUPUI,85
+torvik,Idaho,70
+torvik,Idaho St.,304
+torvik,Illinois,356
+torvik,Illinois Chicago,82
+torvik,Illinois St.,2287
+torvik,Incarnate Word,2916
+torvik,Indiana,84
+torvik,Indiana St.,282
+torvik,Iona,314
+torvik,Iowa,2294
+torvik,Iowa St.,66
+torvik,Jackson St.,2296
+torvik,Jacksonville,294
+torvik,Jacksonville St.,55
+torvik,James Madison,256
+torvik,Kansas,2305
+torvik,Kansas St.,2306
+torvik,Kennesaw St.,338
+torvik,Kent St.,2309
+torvik,Kentucky,96
+torvik,LIU,112358
+torvik,LIU Brooklyn,112358
+torvik,LSU,99
+torvik,La Salle,2325
+torvik,Lafayette,322
+torvik,Lamar,2320
+torvik,Le Moyne,2330
+torvik,Lehigh,2329
+torvik,Liberty,2335
+torvik,Lindenwood,2815
+torvik,Lipscomb,288
+torvik,Little Rock,2031
+torvik,Long Beach St.,299
+torvik,Longwood,2344
+torvik,Louisiana,309
+torvik,Louisiana Lafayette,309
+torvik,Louisiana Monroe,2433
+torvik,Louisiana Tech,2348
+torvik,Louisville,97
+torvik,Loyola Chicago,2350
+torvik,Loyola MD,2352
+torvik,Loyola Marymount,2351
+torvik,Maine,311
+torvik,Manhattan,2363
+torvik,Marist,2368
+torvik,Marquette,269
+torvik,Marshall,276
+torvik,Maryland,120
+torvik,Maryland Eastern Shore,2379
+torvik,Massachusetts,113
+torvik,McNeese St.,2377
+torvik,Memphis,235
+torvik,Mercer,2382
+torvik,Mercyhurst,2385
+torvik,Merrimack,2771
+torvik,Miami FL,2390
+torvik,Miami OH,193
+torvik,Michigan,130
+torvik,Michigan St.,127
+torvik,Middle Tennessee,2393
+torvik,Milwaukee,270
+torvik,Minnesota,135
+torvik,Mississippi,145
+torvik,Mississippi St.,344
+torvik,Mississippi Valley St.,2400
+torvik,Missouri,142
+torvik,Missouri St.,2623
+torvik,Monmouth,2405
+torvik,Montana,149
+torvik,Montana St.,147
+torvik,Morehead St.,2413
+torvik,Morgan St.,2415
+torvik,Mount St. Mary's,116
+torvik,Murray St.,93
+torvik,N.C. State,152
+torvik,NJIT,2885
+torvik,Navy,2426
+torvik,Nebraska,158
+torvik,Nebraska Omaha,2437
+torvik,Nevada,2440
+torvik,New Hampshire,160
+torvik,New Haven,2441
+torvik,New Mexico,167
+torvik,New Mexico St.,166
+torvik,New Orleans,2443
+torvik,Niagara,315
+torvik,Nicholls St.,2447
+torvik,Norfolk St.,2450
+torvik,North Alabama,2453
+torvik,North Carolina,153
+torvik,North Carolina A&T,2448
+torvik,North Carolina Central,2428
+torvik,North Carolina St.,152
+torvik,North Dakota,155
+torvik,North Dakota St.,2449
+torvik,North Florida,2454
+torvik,North Texas,249
+torvik,Northeastern,111
+torvik,Northern Arizona,2464
+torvik,Northern Colorado,2458
+torvik,Northern Illinois,2459
+torvik,Northern Iowa,2460
+torvik,Northern Kentucky,94
+torvik,Northwestern,77
+torvik,Northwestern St.,2466
+torvik,Notre Dame,87
+torvik,Oakland,2473
+torvik,Ohio,195
+torvik,Ohio St.,194
+torvik,Oklahoma,201
+torvik,Oklahoma St.,197
+torvik,Old Dominion,295
+torvik,Oral Roberts,198
+torvik,Oregon,2483
+torvik,Oregon St.,204
+torvik,Pacific,279
+torvik,Penn,219
+torvik,Penn St.,213
+torvik,Pepperdine,2492
+torvik,Pittsburgh,221
+torvik,Portland,2501
+torvik,Portland St.,2502
+torvik,Prairie View A&M,2504
+torvik,Presbyterian,2506
+torvik,Princeton,163
+torvik,Providence,2507
+torvik,Purdue,2509
+torvik,Purdue Fort Wayne,2870
+torvik,Queens,2511
+torvik,Quinnipiac,2514
+torvik,Radford,2515
+torvik,Rhode Island,227
+torvik,Rice,242
+torvik,Richmond,257
+torvik,Rider,2520
+torvik,Robert Morris,2523
+torvik,Rutgers,164
+torvik,SIU Edwardsville,2565
+torvik,SMU,2567
+torvik,Sacramento St.,16
+torvik,Sacred Heart,2529
+torvik,Saint Francis,2598
+torvik,Saint Joseph's,2603
+torvik,Saint Louis,139
+torvik,Saint Mary's,2608
+torvik,Saint Peter's,2612
+torvik,Sam Houston St.,2534
+torvik,Samford,2535
+torvik,San Diego,301
+torvik,San Diego St.,21
+torvik,San Francisco,2539
+torvik,San Jose St.,23
+torvik,Santa Clara,2541
+torvik,Savannah St.,2542
+torvik,Seattle,2547
+torvik,Seton Hall,2550
+torvik,Siena,2561
+torvik,South Alabama,6
+torvik,South Carolina,2579
+torvik,South Carolina St.,2569
+torvik,South Dakota,233
+torvik,South Dakota St.,2571
+torvik,South Florida,58
+torvik,Southeast Missouri St.,2546
+torvik,Southeastern Louisiana,2545
+torvik,Southern,2582
+torvik,Southern Illinois,79
+torvik,Southern Indiana,88
+torvik,Southern Miss,2572
+torvik,Southern Utah,253
+torvik,St. Bonaventure,179
+torvik,St. Francis NY,2597
+torvik,St. Francis PA,2598
+torvik,St. John's,2599
+torvik,St. Thomas,2900
+torvik,Stanford,24
+torvik,Stephen F. Austin,2617
+torvik,Stetson,56
+torvik,Stonehill,284
+torvik,Stony Brook,2619
+torvik,Syracuse,183
+torvik,TCU,2628
+torvik,Tarleton St.,2627
+torvik,Temple,218
+torvik,Tennessee,2633
+torvik,Tennessee Martin,2630
+torvik,Tennessee St.,2634
+torvik,Tennessee Tech,2635
+torvik,Texas,251
+torvik,Texas A&M,245
+torvik,Texas A&M Commerce,2837
+torvik,Texas A&M Corpus Chris,357
+torvik,Texas Southern,2640
+torvik,Texas St.,326
+torvik,Texas Tech,2641
+torvik,The Citadel,2643
+torvik,Toledo,2649
+torvik,Towson,119
+torvik,Troy,2653
+torvik,Tulane,2655
+torvik,Tulsa,202
+torvik,UAB,5
+torvik,UC Davis,302
+torvik,UC Irvine,300
+torvik,UC Riverside,27
+torvik,UC San Diego,28
+torvik,UC Santa Barbara,2540
+torvik,UCF,2116
+torvik,UCLA,26
+torvik,UMBC,2378
+torvik,UMKC,140
+torvik,UMass Lowell,2349
+torvik,UNC Asheville,2427
+torvik,UNC Greensboro,2430
+torvik,UNC Wilmington,350
+torvik,UNLV,2439
+torvik,USC,30
+torvik,USC Upstate,2908
+torvik,UT Arlington,250
+torvik,UT Rio Grande Valley,292
+torvik,UTEP,2638
+torvik,UTSA,2636
+torvik,Utah,254
+torvik,Utah St.,328
+torvik,Utah Tech,3101
+torvik,Utah Valley,3084
+torvik,VCU,2670
+torvik,VMI,2678
+torvik,Valparaiso,2674
+torvik,Vanderbilt,238
+torvik,Vermont,261
+torvik,Villanova,222
+torvik,Virginia,258
+torvik,Virginia Tech,259
+torvik,Wagner,2681
+torvik,Wake Forest,154
+torvik,Washington,264
+torvik,Washington St.,265
+torvik,Weber St.,2692
+torvik,West Florida,2697
+torvik,West Georgia,2698
+torvik,West Virginia,277
+torvik,Western Carolina,2717
+torvik,Western Illinois,2710
+torvik,Western Kentucky,98
+torvik,Western Michigan,2711
+torvik,Wichita St.,2724
+torvik,William & Mary,2729
+torvik,Winthrop,2737
+torvik,Wisconsin,275
+torvik,Wofford,2747
+torvik,Wright St.,2750
+torvik,Wyoming,2751
+torvik,Xavier,2752
+torvik,Yale,43
+torvik,Youngstown St.,2754
