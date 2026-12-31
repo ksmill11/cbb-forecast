@@ -1,6 +1,6 @@
 # Spread suggestions
 
-Updated 2026-12-31 01:48 UTC.
+Updated 2026-12-31 02:56 UTC.
 
 **Live record: 0 won, 0 lost, 0 tied.** Break-even at -110 is 52.4%.
 
@@ -12,8 +12,7 @@ Check injury news first. A big gap often means the line knows something the mode
 
 | date | game | suggestion | model has them | gap | chance when suggested | chance now | still suggested |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2026-12-30 | East Carolina at Memphis | Memphis -16.5 | winning by 19.9 | 3.4 | 53.9% | 52.9% | yes |
-| 2026-12-30 | Morehead State at UT Martin | Morehead State +10.25 | losing by 7.7 | 2.5 | 53.0% | - | **no, withdrawn** |
+| 2026-12-31 | Arkansas State at James Madison | James Madison -3.5 | winning by 6.6 | 3.1 | 52.4% | 52.4% | yes |
 | 2026-12-31 | Cornell at Gonzaga | Cornell +32.5 | losing by 21.9 | 10.6 | 58.2% | - | **no, withdrawn** |
 | 2026-12-31 | UC Santa Barbara at California Baptist | California Baptist +8.5 | winning by 0.2 | 8.7 | 57.0% | - | **no, withdrawn** |
 | 2026-12-31 | Tennessee State at Southern Indiana | Southern Indiana +8.5 | losing by 2.0 | 6.5 | 55.1% | - | **no, withdrawn** |
