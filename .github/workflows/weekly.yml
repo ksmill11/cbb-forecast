@@ -1,9 +1,8 @@
 name: Weekly relearning
-# Tuesday 05:19 UTC is late Monday night in the US, after the weekend's games are in the bulk files.
+# Only started by hand, as a spare. scripts/predict.sh relearns on Tuesday mornings instead, because
+# Torvik's site refuses GitHub's servers and relearning stops without his ratings.
 # The model is saved only if every step and test below passes. The next daily run then uses it.
 on:
-  schedule:
-    - cron: "19 5 * 11,12,1-4 2"
   workflow_dispatch:
 permissions:
   contents: write

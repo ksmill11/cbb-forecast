@@ -122,6 +122,11 @@ python -m pipeline site
 cd web && npm install && npm run dev
 ```
 
+## Where things run
+- `scripts/predict.sh` makes the predictions and, on Tuesdays, relearns. It runs outside GitHub,
+  because Torvik's site refuses GitHub's servers.
+- GitHub Actions records results, checks lines and publishes the website.
+
 ## When a source is missing
 If a source the model relies on cannot be read, no new predictions are made. The last good ones stay
 in use and the run shows a warning. This was added after the run of 2026-12-30 23:33 UTC, when

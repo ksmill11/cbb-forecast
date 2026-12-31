@@ -1,9 +1,10 @@
 name: Opening lines
+# The daily run looks three more times. Together that keeps us inside the free data plan.
 # Saves the current spreads for the paper test in docs/opening-lines.md. One data call per run.
 # Tomorrow's lines mostly appear from late afternoon to overnight in the US, so checks bunch there.
 on:
   schedule:
-    - cron: "34 0,1,2,4,6,9,12,16,22 * 11,12,1-4 *"
+    - cron: "34 0,1,4,6,9,16 * 11,12,1-4 *"
   workflow_dispatch:
 permissions:
   contents: write
