@@ -131,7 +131,8 @@ cd web && npm install && npm run dev
 If a source the model relies on cannot be read, no new predictions are made. The last good ones stay
 in use and the run shows a warning. This was added after the run of 2026-12-30 23:33 UTC, when
 Torvik's site refused GitHub's servers and that run's predictions were made without his ratings.
-They stay in the log, and their suggestions still count in the live record.
+They stay in the log, and their suggestions still count in the live record. Each game's official
+prediction is the last one made before tip-off with every input present.
 
 ## Who is available
 Each prediction run reads the public availability reports of the Sun Belt, Missouri Valley and

@@ -20,7 +20,7 @@ from pipeline.evaluate.players import FINAL_TEST as PLAYER_TEST
 from pipeline.evaluate.players import NAMES
 from pipeline.evaluate.report import FINAL_TEST
 from pipeline.export import live_players
-from pipeline.export.live import first_suggestions, still_suggested
+from pipeline.export.live import first_suggestions, newest, still_suggested
 from pipeline.models import cover
 from pipeline.models.players import SHOWN
 from pipeline.models.train import FOLDER
@@ -66,7 +66,7 @@ def games_file(log: pd.DataFrame, games: pd.DataFrame, now: datetime) -> list[di
         on="game_id")
     d = d[(d["logged_at"] < d["real_tip"])
           & (pd.to_datetime(d["date"]) >= today - pd.Timedelta(days=DAYS_SHOWN))]
-    d = d.sort_values("logged_at").drop_duplicates("game_id", keep="last")
+    d = newest(d)
     d["tip_utc"] = d["real_tip"].where(d["tip_known"])
     made = first_suggestions(log)
     first = made.set_index("game_id")["suggestion"].to_dict() if len(made) else {}

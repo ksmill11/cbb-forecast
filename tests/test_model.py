@@ -124,6 +124,15 @@ def test_official_prediction_is_the_last_before_the_real_tip():
     assert live.official(log, games)["home_win"].tolist() == [0.6]
 
 
+def test_a_prediction_with_missing_inputs_never_replaces_a_complete_one():
+    log = pd.DataFrame({
+        "game_id": [1, 1, 2], "home_win": [0.5, 0.9, 0.7],
+        "logged_at": pd.to_datetime(["2027-01-05T14:00Z", "2027-01-05T20:00Z",
+                                     "2027-01-05T20:00Z"]),
+        "inputs": [{"torvik_margin": 1.0}, {"torvik_margin": None}, {"torvik_margin": None}]})
+    assert live.newest(log).set_index("game_id")["home_win"].to_dict() == {1: 0.5, 2: 0.7}
+
+
 def overrides(status, player="A Star"):
     return pd.DataFrame({"game_date": [pd.Timestamp("2027-01-05")], "team": ["Duke"],
                          "player": [player], "status": [status]})

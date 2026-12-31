@@ -207,10 +207,21 @@ def read_log(folder: Path | None = None) -> pd.DataFrame:
     return log
 
 
+def newest(log: pd.DataFrame) -> pd.DataFrame:
+    """The last prediction for each game, preferring ones made with every input.
+
+    Each logged row records its own inputs, so this never depends on how a game ended.
+    """
+    whole = log["inputs"].map(
+        lambda x: not isinstance(x, dict) or None not in x.values()) if "inputs" in log else True
+    return log.assign(whole=whole).sort_values(["whole", "logged_at"]).drop_duplicates(
+        "game_id", keep="last").drop(columns="whole")
+
+
 def official(log: pd.DataFrame, games: pd.DataFrame) -> pd.DataFrame:
-    """Keep the last prediction before the real tip time, dropping any made too late."""
+    """The newest prediction made before the real tip time. Any made later is dropped."""
     actual = games[["game_id", "tip_utc", "date"]].rename(
         columns={"tip_utc": "real_tip", "date": "real_date"})
     d = log.merge(actual, on="game_id")
     early = d["logged_at"] < d["real_tip"]
-    return d[early].sort_values("logged_at").drop_duplicates("game_id", keep="last")
+    return newest(d[early])
