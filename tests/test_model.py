@@ -9,7 +9,15 @@ import pytest
 from pipeline.evaluate.metrics import calibration, score
 from pipeline.export import live
 from pipeline.features.context import apply_overrides
-from pipeline.models.game import GameModel, columns_for, forecast, simulate, summarise, targets
+from pipeline.models.game import (
+    GameModel,
+    MissingInputs,
+    columns_for,
+    forecast,
+    simulate,
+    summarise,
+    targets,
+)
 
 
 @pytest.fixture(scope="module")
@@ -139,3 +147,11 @@ def test_manual_overrides_change_the_missing_minutes(status, last, expected):
 def test_targets():
     f = pd.DataFrame({"home_score": [80], "away_score": [70]})
     assert targets(f).iloc[0].tolist() == [10.0, 150.0]
+
+
+def test_a_missing_input_stops_predictions(model, data):
+    f = data[1].copy()
+    f.loc[0, "base_margin"] = np.nan  # a single gap is normal
+    model.check_inputs(f)
+    with pytest.raises(MissingInputs, match="base_margin"):
+        model.check_inputs(f.assign(base_margin=np.nan))

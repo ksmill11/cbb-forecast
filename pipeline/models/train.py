@@ -65,6 +65,7 @@ def relearning_helps(r: pd.DataFrame) -> tuple[bool, dict]:
 def train(features: pd.DataFrame, lines: pd.DataFrame) -> GameModel:
     season = config.current_season()
     f = bt.finished(features, season)
+    GameModel(CHOSEN).check_inputs(f[f["season"] == f["season"].max()])
     past = f[f["season"] < season].reset_index(drop=True)
     better, facts = relearning_helps(replay(f, season))
     # The size of typical misses comes from walk-forward forecasts, not from fitted games.

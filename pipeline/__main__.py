@@ -15,7 +15,7 @@ from pipeline.evaluate import betting, grade, openers, players, report
 from pipeline.export import live, live_players, site
 from pipeline.features.build import build_features
 from pipeline.models import cover
-from pipeline.models.game import GameModel
+from pipeline.models.game import GameModel, MissingInputs
 from pipeline.models.players import PlayerModel
 from pipeline.models.train import FOLDER, train
 from pipeline.sources import availability
@@ -114,7 +114,12 @@ def main() -> int:
                                       tables["player_games"], today)
         print(f"{len(listed) - len(manual)} players listed in conference availability reports")
         features = live.upcoming(tables, now, listed=listed)
-        rows = live.predict(tables, GameModel.load(FOLDER), now, features)
+        try:
+            rows = live.predict(tables, GameModel.load(FOLDER), now, features)
+        except MissingInputs as error:
+            # The last good predictions stay in use, and the website shows how old they are.
+            availability.warn(f"No new predictions: {error}")
+            return 0
         path = live.write_log(live.suggest(rows, live.read_log(), cover.load(FOLDER)))
         lines = live_players.predict(tables, features, rows, PlayerModel.load(players.FOLDER),
                                      listed)

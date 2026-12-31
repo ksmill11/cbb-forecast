@@ -31,6 +31,7 @@ function App() {
     document.title = `${TABS.find(([key]) => key === tab)?.[1] ?? "Games"} · CBB Forecast`;
   }, [tab]);
   const hours = meta ? (Date.now() - Date.parse(meta.updated)) / 36e5 : 0;
+  const oldPicks = meta?.last_prediction ? (Date.now() - Date.parse(meta.last_prediction)) / 36e5 : 0;
   const soon = meta?.next_game && Date.parse(meta.next_game) - Date.now() < 7 * 864e5;
   return (
     <>
@@ -49,6 +50,11 @@ function App() {
           <p className="notice" role="status">
             <b>Out of date.</b> The last update was {stamp(meta.updated)}. An automatic run probably failed,
             so games and lines may have changed.
+          </p>
+        )}
+        {meta?.last_prediction && soon && hours <= 26 && oldPicks > 14 && (
+          <p className="notice" role="status">
+            <b>Predictions are from {stamp(meta.last_prediction)}.</b> Newer ones could not be made because a data source was unavailable.
           </p>
         )}
         {page === "game" ? <GamePage id={Number(id)} />

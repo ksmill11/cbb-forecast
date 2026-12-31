@@ -114,6 +114,7 @@ def predict(tables: dict[str, pd.DataFrame], model: GameModel, now: datetime | N
     today = pd.Timestamp(now).tz_convert(config.EASTERN).tz_localize(None).normalize()
     if f.empty:
         return []
+    model.check_inputs(f)  # never quietly publish a forecast made without part of its inputs
     finals = games[(games["status"] == "final") & (games["date"] < today)]
     waiting = games[(games["status"].isin(["scheduled", "in_progress"]))
                     & (games["date"] < today) & (games["date"] >= today - pd.Timedelta(days=3))]

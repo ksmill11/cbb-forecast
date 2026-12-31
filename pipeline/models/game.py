@@ -31,6 +31,12 @@ GROUPS: dict[str, list[str]] = {
     "absences": ["missing_diff", "missing_sum", "missing_skill_diff", "missing_skill_sum"],
 }
 TARGETS = ("margin", "total")
+
+
+class MissingInputs(ValueError):
+    """Something the model relies on has no data at all, for example because a site refused us."""
+
+
 SIMULATIONS = 10_000
 TREES = {"objective": "l2", "learning_rate": 0.03, "num_leaves": 12, "min_child_samples": 200,
          "feature_fraction": 0.6, "bagging_fraction": 0.7, "bagging_freq": 1, "lambda_l2": 20.0,
@@ -98,6 +104,11 @@ class GameModel:
                 self.trees[t] = lgb.train(TREES, data, ROUNDS)
         self.trained_through = str(f["date"].max().date())
         return self
+
+    def check_inputs(self, f: pd.DataFrame) -> None:
+        gone = [c for c in columns_for(self.groups) if f[c].isna().all()]
+        if gone and len(f):
+            raise MissingInputs(f"no data at all for {', '.join(gone)}")
 
     def predict(self, f: pd.DataFrame, tree_weight: float | None = None) -> pd.DataFrame:
         weight = self.tree_weight if tree_weight is None else tree_weight
