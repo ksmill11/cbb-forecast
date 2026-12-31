@@ -1,8 +1,8 @@
 # Spread suggestions
 
-Updated 2026-12-31 04:21 UTC.
+Updated 2026-12-31 14:15 UTC.
 
-**Live record: 0 won, 0 lost, 0 tied.** Break-even at -110 is 52.4%.
+**Live record: 6 won, 12 lost, 0 tied.** That is 33.3%, give or take 23.1. Break-even at -110 is 52.4%.
 
 Every spread where the model's estimated chance to cover beats break-even, most likely first. A suggestion marked withdrawn no longer passes on the newest numbers, but still counts in the live record.
 
