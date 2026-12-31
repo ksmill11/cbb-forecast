@@ -1,6 +1,6 @@
 # Live results
 
-Updated 2026-12-31 14:15 UTC. Only predictions logged before tip-off. Nothing here is a backtest.
+Updated 2026-12-31 22:43 UTC. Only predictions logged before tip-off. Nothing here is a backtest.
 
 - Finished games: 32
 - Picked the winner: 62.5%
