@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Make and save new predictions from a machine that Torvik's site serves. GitHub's own daily run
-# starts about 15 minutes later, records results and publishes the website from this log.
+# starts shortly after, records results and publishes the website from this log.
 # On Tuesday mornings (UTC) the model relearns first. Prints a short summary; stops on any error.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -29,7 +29,11 @@ if [ ! -d data/raw/cbbd ]; then
   if [ "$used" -gt 400 ]; then echo "saved data is gone and $used data calls are used"; exit 1; fi
 fi
 run build
-if [ "$(date -u +%u%H)" = "213" ] || [ "${1:-}" = "relearn" ]; then
+due() {  # Tuesday from 12:00 UTC, once
+  [ "$(date -u +%u)" = 2 ] && [ "$(date -u +%H)" -ge 12 ] &&
+    ! tail -n 1 model/history.jsonl | grep -q "game-$(date -u +%Y%m%d)"
+}
+if [ "${1:-}" = "relearn" ] || due; then
   run features
   run train
   "$PY" -m pytest -q >"$LOG" 2>&1 || { tail -n 25 "$LOG"; git checkout -q -- model; exit 1; }

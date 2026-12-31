@@ -165,8 +165,8 @@ def page(r: pd.DataFrame, s: dict) -> str:
             f"{START} on.", "",
             f"**{verdict(s)}**", "", "## The rules, fixed on 2026-12-30", "",
             "- Lines are checked about 9 times a day (12 planned at first; changed on 2026-12-30, "
-            "before any game counted, to save data calls). The first time a game's spread is seen, the "
-            "usual suggestion rule picks a side or passes. That choice is final.",
+            "before any game counted, to save data calls). The first time a game's spread is "
+            "seen, the usual suggestion rule picks a side or passes. That choice is final.",
             "- Each pick is graded at 1 unit and -110, at the spread first seen and again at the "
             "spread one look later. The second is the fairer test of what a person could get.",
             "- The first spread we see may not be the true opener, which can come and go between "

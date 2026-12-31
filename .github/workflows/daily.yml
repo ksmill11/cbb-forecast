@@ -1,5 +1,5 @@
 name: Daily predictions
-# New predictions come from scripts/predict.sh, about 15 minutes before each run here, because
+# New predictions come from scripts/predict.sh, shortly before each run here, because
 # Torvik's site refuses GitHub's servers. This run records results and publishes the website.
 # Times are UTC. The bulk files finish updating around 12:40 UTC. GitHub can start late, so the
 # code itself refuses to log any game that has started.
