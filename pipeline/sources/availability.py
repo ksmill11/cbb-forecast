@@ -25,7 +25,9 @@ log = logging.getLogger(__name__)
 
 SUN_BELT = ("https://sbcautostorage.blob.core.windows.net/availability-reports/"
             "sbc-mens-basketball/prod/report.json")
+# The archive is filled in after games are played. The published page holds the next games' reports.
 HDI = "https://app.hdintelligence.com/api/get-archive-public"
+HDI_LIVE = "https://app.hdintelligence.com/api/get-publish-public"
 HDI_CONFERENCES = ("MVC", "MWC")
 STATUS = {"out": "out", "out for season": "out", "doubtful": "doubtful",
           "questionable": "questionable", "game time decision": "questionable",
@@ -58,7 +60,12 @@ class Availability(Source):
         body = {"sport": "Men's Basketball", "organization": conference, "conference": conference}
         saved = self.download(HDI, f"hdi_{conference}.json", max_age_hours=0.5,
                               validate=is_object, post=body)
-        return parse_hdi(json.loads(saved.path.read_text()))
+        live = self.download(HDI_LIVE, f"hdi_live_{conference}.json", max_age_hours=0.5,
+                             validate=is_object, post=body)
+        found = [parse_hdi(json.loads(saved.path.read_text())),
+                 parse_hdi_live(json.loads(live.path.read_text()))]
+        found = [f for f in found if len(f)]
+        return pd.concat(found, ignore_index=True) if found else pd.DataFrame(columns=COLUMNS)
 
     def reports(self) -> pd.DataFrame:
         """Every report we can read. A source that fails is skipped, with a visible warning."""
@@ -108,6 +115,28 @@ def parse_hdi(report: dict) -> pd.DataFrame:
     return frame(rows)
 
 
+def parse_hdi_live(report: dict) -> pd.DataFrame:
+    """Reports for the next games, by game number. Every player is listed, healthy ones too."""
+    rows = [{"game_date": game["footer"]["date"], "team": side["teamDisplayName"],
+             "player": re.sub(r"^\s*#\d+\s*", "", p["name"]), "status": p["status"],
+             "note": "conference report", "entered_at": None}
+            for game in report.values() if isinstance(game, dict)  # skips "_nextReportDate"
+            for side in game["games"] for p in side["rows"]]
+    return frame(rows)
+
+
+def returning(player_games: pd.DataFrame) -> set[tuple]:
+    """Regulars who missed their team's last game, as (team_id, player)."""
+    found = set()
+    for team, p in player_games.groupby("team_id"):
+        last = p[["date", "game_id"]].drop_duplicates().sort_values("date")["game_id"].tail(10)
+        recent = p[p["game_id"].isin(last) & (p["min"] > 0)]
+        minutes = recent.groupby("player")["min"].sum() / len(last)
+        played = set(recent.loc[recent["game_id"] == last.iloc[-1], "player"])
+        found |= {(team, name) for name in minutes.index[minutes >= 4] if name not in played}
+    return found
+
+
 def combine(manual: pd.DataFrame, reports: pd.DataFrame, player_games: pd.DataFrame,
             today: pd.Timestamp) -> pd.DataFrame:
     """Reports for upcoming games in the shape of manual/overrides.csv. Manual entries win."""
@@ -137,8 +166,12 @@ def combine(manual: pd.DataFrame, reports: pd.DataFrame, player_games: pd.DataFr
     r = r.assign(key=r["player"].map(simple)).drop(columns="player").merge(
         who, on=["team_id", "key"], how="left")
     # Someone who has not played this season changes nothing: the ratings never included them.
-    r = r[r["player"].notna()]
+    r = r[r["player"].notna()].drop_duplicates(["game_date", "team", "player"], keep="last")
+    # "Available" is news only for a regular who missed the last game.
+    back = returning(now[now["team_id"].isin(set(r["team_id"]))])
+    r = r.loc[[s != "available" or k in back for s, k in
+               zip(r["status"], zip(r["team_id"], r["player"], strict=True), strict=True)]]
     mine = set(zip(manual["game_date"], manual["team"], manual["player"].map(simple), strict=True))
     keep = [k not in mine for k in zip(r["game_date"], r["team"], r["key"], strict=True)]
-    r = r[keep].drop_duplicates(["game_date", "team", "player"], keep="last")
+    r = r.loc[keep]
     return pd.concat([manual, r[COLUMNS]], ignore_index=True) if len(r) else manual

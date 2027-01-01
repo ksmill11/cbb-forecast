@@ -4,7 +4,13 @@ from types import SimpleNamespace
 import pandas as pd
 import requests
 
-from pipeline.sources.availability import Availability, combine, parse_hdi, parse_sun_belt
+from pipeline.sources.availability import (
+    Availability,
+    combine,
+    parse_hdi,
+    parse_hdi_live,
+    parse_sun_belt,
+)
 from pipeline.sources.overrides import COLUMNS
 
 DAY = pd.Timestamp("2026-12-31")
@@ -20,7 +26,9 @@ def hdi(initial, game_day, date="Thu, 31 Dec 2026 00:00:00 GMT", team="Drake"):
 
 
 def players(*rows):
-    return pd.DataFrame(rows, columns=["team_id", "player"]).assign(season=2027)
+    """Everyone played the team's last game."""
+    return pd.DataFrame(rows, columns=["team_id", "player"]).assign(
+        season=2027, game_id=1, date=pd.Timestamp("2026-12-29"), min=20.0)
 
 
 NONE = pd.DataFrame(columns=COLUMNS)
@@ -51,6 +59,24 @@ def test_surprises_warn_but_do_not_stop_the_run(capsys):
     assert combine(NONE, parse_hdi(hdi("Out", None, team="Nowhere Tech")), SQUAD, DAY).empty
     assert parse_hdi(hdi("Suspended?", None)).empty
     assert capsys.readouterr().out.count("::warning::") == 2
+
+
+def test_reports_for_the_next_games_replace_older_ones():
+    def page(status):
+        return {"_nextReportDate": "2027-01-01", "1": {"footer": {"date": "2026-12-31"}, "games": [
+            {"teamDisplayName": "Drake", "rows": [{"name": " #3 Al Jones", "status": status}]}]}}
+
+    both = pd.concat([parse_hdi(hdi("Questionable", None)), parse_hdi_live(page("Out"))])
+    assert combine(NONE, both, SQUAD, DAY)[["player", "status"]].values.tolist() == [
+        ["Al Jones", "out"]]
+    assert parse_hdi_live({"_nextReportDate": "2027-01-01"}).empty
+    # Healthy players are listed too. Only one who missed the last game is news.
+    back = parse_hdi_live(page("Available"))
+    assert combine(NONE, back, SQUAD, DAY).empty
+    missed = pd.concat([SQUAD.assign(game_id=0, date=pd.Timestamp("2026-12-20")),
+                        SQUAD[SQUAD["player"] != "Al Jones"],
+                        players((2181, "Bo Smith"))])
+    assert combine(NONE, back, missed, DAY)["status"].tolist() == ["available"]
 
 
 def test_one_failing_source_does_not_lose_the_others(tmp_path):
