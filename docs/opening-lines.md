@@ -1,6 +1,6 @@
 # Paper test: betting when lines open
 
-Updated 2026-12-31 22:43 UTC. **No real money.** Games from 2026-12-31 on.
+Updated 2027-01-01 04:22 UTC. **No real money.** Games from 2026-12-31 on.
 
 **Too early to say: 0 of 300 picks have finished.**
 

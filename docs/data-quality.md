@@ -1,12 +1,12 @@
 # Data quality report
 
-Generated 2026-12-31 22:42 UTC by `python -m pipeline build`. A season is named by the year it ends in.
+Generated 2027-01-01 04:22 UTC by `python -m pipeline build`. A season is named by the year it ends in.
 
 ## Problems that must be fixed
 None.
 
 ## Sources missing or out of date
-None.
+- torvik: using an older copy of 2027_team_results_daily.zip
 
 ## Rows left out on purpose
 - 2027: games with teams still to be decided: 75
