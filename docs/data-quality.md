@@ -1,12 +1,12 @@
 # Data quality report
 
-Generated 2027-01-01 14:10 UTC by `python -m pipeline build`. A season is named by the year it ends in.
+Generated 2027-01-01 22:41 UTC by `python -m pipeline build`. A season is named by the year it ends in.
 
 ## Problems that must be fixed
 None.
 
 ## Sources missing or out of date
-- torvik: using an older copy of 2027_team_results_daily.zip
+None.
 
 ## Rows left out on purpose
 - 2027: games with teams still to be decided: 75
@@ -88,4 +88,4 @@ Checked by comparing each rating's win-loss record with our own game list.
 | 2024 | 11452 | 99.9 | 0.1 | 0 |
 | 2025 | 11528 | 99.7 | 0.1 | 0.2 |
 | 2026 | 11504 | 99.9 | 0.1 | 0 |
-| 2027 | 4685 | 99.7 | 0.2 | 0.1 |
+| 2027 | 4767 | 99.7 | 0.2 | 0.1 |

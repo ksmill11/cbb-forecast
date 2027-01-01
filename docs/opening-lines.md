@@ -1,6 +1,6 @@
 # Paper test: betting when lines open
 
-Updated 2027-01-01 14:10 UTC. **No real money.** Games from 2026-12-31 on.
+Updated 2027-01-01 22:41 UTC. **No real money.** Games from 2026-12-31 on.
 
 **Too early to say: 1 of 300 picks have finished.**
 
@@ -14,12 +14,16 @@ Updated 2027-01-01 14:10 UTC. **No real money.** Games from 2026-12-31 on.
 
 ## So far
 
-- Picks: 1, of which 1 have finished
+- Picks: 5, of which 1 have finished
 - At the first spread seen: 0-1-0 (0.0%, give or take 98.0), -1.0 units
 - At the spread one look later: 0-1-0 (0.0%, give or take 98.0), -1.0 units
-- Spread still as good one look later: 100%
-- First spread against the last one seen: -1.00 points for our side on average
+- Spread still as good one look later: 50%
+- First spread against the last one seen: +1.00 points for our side on average
 
 | date | game | pick | hours before | one look later | last | result |
 |---|---|---|---:|---:|---:|---|
+| 2027-01-02 | Washington at Michigan | Michigan -11.5 | 20 | - | - | waiting |
+| 2027-01-02 | California at Duke | Duke -16.5 | 21 | - | - | waiting |
+| 2027-01-02 | Alabama at Mississippi State | Mississippi State +1.5 | 24 | - | - | waiting |
+| 2027-01-02 | Arizona at Iowa State | Iowa State -1.5 | 24 | -4.5 | -4.5 | waiting |
 | 2026-12-31 | Arkansas State at James Madison | James Madison -3.5 | 20 | -3.5 | -2.5 | lost |
