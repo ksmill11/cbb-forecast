@@ -1,8 +1,8 @@
 # Paper test: betting when lines open
 
-Updated 2027-01-01 04:22 UTC. **No real money.** Games from 2026-12-31 on.
+Updated 2027-01-01 14:10 UTC. **No real money.** Games from 2026-12-31 on.
 
-**Too early to say: 0 of 300 picks have finished.**
+**Too early to say: 1 of 300 picks have finished.**
 
 ## The rules, fixed on 2026-12-30
 
@@ -14,12 +14,12 @@ Updated 2027-01-01 04:22 UTC. **No real money.** Games from 2026-12-31 on.
 
 ## So far
 
-- Picks: 1, of which 0 have finished
-- At the first spread seen: 0-0-0 (none finished), +0.0 units
-- At the spread one look later: 0-0-0 (none finished), +0.0 units
+- Picks: 1, of which 1 have finished
+- At the first spread seen: 0-1-0 (0.0%, give or take 98.0), -1.0 units
+- At the spread one look later: 0-1-0 (0.0%, give or take 98.0), -1.0 units
 - Spread still as good one look later: 100%
 - First spread against the last one seen: -1.00 points for our side on average
 
 | date | game | pick | hours before | one look later | last | result |
 |---|---|---|---:|---:|---:|---|
-| 2026-12-31 | Arkansas State at James Madison | James Madison -3.5 | 20 | -3.5 | -2.5 | waiting |
+| 2026-12-31 | Arkansas State at James Madison | James Madison -3.5 | 20 | -3.5 | -2.5 | lost |

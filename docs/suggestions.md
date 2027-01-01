@@ -1,8 +1,8 @@
 # Spread suggestions
 
-Updated 2027-01-01 04:22 UTC.
+Updated 2027-01-01 14:10 UTC.
 
-**Live record: 6 won, 12 lost, 0 tied.** That is 33.3%, give or take 23.1. Break-even at -110 is 52.4%.
+**Live record: 14 won, 20 lost, 0 tied.** That is 41.2%, give or take 16.8. Break-even at -110 is 52.4%.
 
 Every spread where the model's estimated chance to cover beats break-even, most likely first. A suggestion marked withdrawn no longer passes on the newest numbers, but still counts in the live record.
 
@@ -10,4 +10,6 @@ Every spread where the model's estimated chance to cover beats break-even, most 
 
 Check injury news first. A big gap often means the line knows something the model does not. If the spread you can get is worse than the one shown, the gap is smaller.
 
-No upcoming suggestions.
+| date | game | suggestion | model has them | gap | chance when suggested | chance now | still suggested |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2027-01-01 | Charleston Southern at Longwood | Longwood -3.5 | winning by 7.3 | 3.8 | 53.0% | 53.7% | yes |

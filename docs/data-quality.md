@@ -1,6 +1,6 @@
 # Data quality report
 
-Generated 2027-01-01 04:22 UTC by `python -m pipeline build`. A season is named by the year it ends in.
+Generated 2027-01-01 14:10 UTC by `python -m pipeline build`. A season is named by the year it ends in.
 
 ## Problems that must be fixed
 None.
@@ -30,7 +30,7 @@ None.
 | 2024 | 362 | 6243 | 5726 | 746 | 346 | 6 | 3 | 2 |
 | 2025 | 364 | 6292 | 5764 | 747 | 325 | 7 | 7 | 3 |
 | 2026 | 365 | 6300 | 5752 | 708 | 327 | 18 | 1 | 0 |
-| 2027 | 365 | 2924 | 2343 | 366 | 122 | 7 | 1 | 0 |
+| 2027 | 365 | 2971 | 2384 | 366 | 125 | 7 | 1 | 0 |
 
 ## Do the box scores add up?
 Counts of team-games. Two per game.
@@ -49,7 +49,7 @@ Counts of team-games. Two per game.
 | 2024 | 12480 | 0 | 3 | 0 | 18 | 17 |
 | 2025 | 12570 | 0 | 14 | 0 | 21 | 8 |
 | 2026 | 12598 | 0 | 12 | 0 | 14 | 6 |
-| 2027 | 5846 | 0 | 5 | 0 | 5 | 1 |
+| 2027 | 5940 | 0 | 5 | 0 | 5 | 1 |
 
 ## Betting lines (benchmark only, never a model input)
 Division I games. Errors are average points missed by the median line.
@@ -68,7 +68,7 @@ Division I games. Errors are average points missed by the median line.
 | 2024 | 5726 | 92.6 | 8.87 | 12.9 | 72.9 |
 | 2025 | 5764 | 94.3 | 8.74 | 12.67 | 73.9 |
 | 2026 | 5752 | 87.8 | 8.92 | 13.37 | 73.3 |
-| 2027 | 2343 | 99.6 | 9.3 | 13.12 | 76 |
+| 2027 | 2384 | 99.6 | 9.29 | 13.14 | 75.9 |
 
 ## Torvik rating dates
 A rating dated D already includes games on D, so we only use it from D + 1.
