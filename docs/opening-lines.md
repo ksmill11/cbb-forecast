@@ -1,6 +1,6 @@
 # Paper test: betting when lines open
 
-Updated 2027-01-02 13:57 UTC. **No real money.** Games from 2026-12-31 on.
+Updated 2027-01-02 16:00 UTC. **No real money.** Games from 2026-12-31 on.
 
 **Too early to say: 1 of 300 picks have finished.**
 
@@ -18,7 +18,7 @@ Updated 2027-01-02 13:57 UTC. **No real money.** Games from 2026-12-31 on.
 - At the first spread seen: 0-1-0 (0.0%, give or take 98.0), -1.0 units
 - At the spread one look later: 0-1-0 (0.0%, give or take 98.0), -1.0 units
 - Spread still as good one look later: 67%
-- First spread against the last one seen: +0.67 points for our side on average
+- First spread against the last one seen: +0.79 points for our side on average
 
 | date | game | pick | hours before | one look later | last | result |
 |---|---|---|---:|---:|---:|---|
@@ -26,11 +26,11 @@ Updated 2027-01-02 13:57 UTC. **No real money.** Games from 2026-12-31 on.
 | 2027-01-02 | Florida Gulf Coast at Little Rock | Florida Gulf Coast +3.5 | 21 | +2.5 | +2.5 | waiting |
 | 2027-01-02 | Mercyhurst at New Haven | New Haven +4.5 | 14 | +5.5 | +3.5 | waiting |
 | 2027-01-02 | Denver at San Francisco | Denver +9.5 | 22 | +9.5 | +9 | waiting |
-| 2027-01-02 | UT Martin at Lindenwood | Lindenwood +6.5 | 20 | +6.5 | +6.5 | waiting |
+| 2027-01-02 | UT Martin at Lindenwood | Lindenwood +6.5 | 20 | +6.5 | +6 | waiting |
 | 2027-01-02 | New Mexico at UTEP | UTEP +11.5 | 23 | +11.5 | +11 | waiting |
 | 2027-01-02 | Delaware at Liberty | Delaware +10.5 | 21 | +10 | +9.5 | waiting |
-| 2027-01-02 | Washington at Michigan | Michigan -11.5 | 20 | -11.5 | -13 | waiting |
-| 2027-01-02 | California at Duke | Duke -16.5 | 21 | -16.5 | -17 | waiting |
+| 2027-01-02 | Washington at Michigan | Michigan -11.5 | 20 | -11.5 | -13.5 | waiting |
+| 2027-01-02 | California at Duke | Duke -16.5 | 21 | -16.5 | -17.5 | waiting |
 | 2027-01-02 | Alabama at Mississippi State | Mississippi State +1.5 | 24 | +1.5 | +1.5 | waiting |
 | 2027-01-02 | Arizona at Iowa State | Iowa State -1.5 | 24 | -4.5 | -3.5 | waiting |
 | 2026-12-31 | Arkansas State at James Madison | James Madison -3.5 | 20 | -3.5 | -2.5 | lost |
