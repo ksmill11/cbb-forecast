@@ -53,6 +53,7 @@ def main() -> int:
     commands.add_parser("openers", help="save current lines and make paper picks on new ones")
     commands.add_parser("train", help="train the published model on all finished seasons")
     commands.add_parser("predict", help="log predictions for games that have not started")
+    commands.add_parser("ratings", help="update the team ratings shown on the website")
     commands.add_parser("betting", help="replay past seasons against the betting lines")
     commands.add_parser("site", help="write the data files for the website")
     commands.add_parser("grade", help="score the live predictions that have finished")
@@ -128,6 +129,9 @@ def main() -> int:
         flagged = sum(bool(r["disagrees"]) for r in rows)
         print(f"logged {len(rows)} games to {path}, {flagged} of them 2+ points from the line"
               if path else "no upcoming games to log")
+    elif args.command == "ratings":
+        live.upcoming(build.read_tables(), datetime.now(UTC))  # saves them for the website
+        print("ratings updated")
     elif args.command == "openers":
         source, now = CBBD(), datetime.now(UTC)
         source.account()  # free, and keeps the monthly count right on a fresh machine

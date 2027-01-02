@@ -1,4 +1,4 @@
-name: Daily predictions
+name: Daily update
 # New predictions come from scripts/predict.sh, shortly before each run here, because
 # Torvik's site refuses GitHub's servers. This run records results and publishes the website.
 # Times are UTC. The bulk files finish updating around 12:40 UTC. GitHub can start late, so the
@@ -49,9 +49,11 @@ jobs:
             data/raw
             data/state
           key: raw-${{ github.run_id }}
-      - name: Log predictions
-        run: python -m pipeline predict
-      # Another look at the lines for the paper test, using the predictions just made.
+      # Never log predictions here: this machine may hold an old copy of Torvik's ratings, and the
+      # newest prediction before tip-off is the one that counts.
+      - name: Update the ratings page
+        run: python -m pipeline ratings
+      # Another look at the lines for the paper test, using the predictions already logged.
       - name: Save lines for the paper test
         run: python -m pipeline openers
       - name: Grade finished games
@@ -64,7 +66,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add predictions docs/data-quality.md docs/live-results.md docs/suggestions.md docs/opening-lines.md
           git diff --cached --quiet && exit 0
-          git commit -m "Log predictions $(date -u +%Y-%m-%dT%H:%MZ)"
+          git commit -m "Update results $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase
           git push
       # If anything above fails, the site is not replaced: the last good version stays up and

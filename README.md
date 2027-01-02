@@ -110,7 +110,7 @@ itself at 800. A full rebuild from nothing uses about 330.
 ## Turning on GitHub Pages
 1. On GitHub, open **Settings**, then **Pages**.
 2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-3. Open **Actions**, choose **Daily predictions**, then **Run workflow**.
+3. Open **Actions**, choose **Daily update**, then **Run workflow**.
 
 The site appears at `https://<owner>.github.io/cbb-forecast/` and updates after every run.
 
@@ -125,7 +125,8 @@ cd web && npm install && npm run dev
 ## Where things run
 - `scripts/predict.sh` makes the predictions and, on Tuesdays, relearns. It runs outside GitHub,
   because Torvik's site refuses GitHub's servers.
-- GitHub Actions records results, checks lines and publishes the website.
+- GitHub Actions records results, checks lines and publishes the website. It never logs predictions,
+  because it may hold an old copy of Torvik's ratings.
 
 ## When a source is missing
 If a source the model relies on cannot be read, no new predictions are made. The last good ones stay

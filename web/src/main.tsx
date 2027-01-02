@@ -54,7 +54,7 @@ function App() {
         )}
         {meta?.last_prediction && soon && hours <= 26 && oldPicks > 14 && (
           <p className="notice" role="status">
-            <b>Predictions are from {stamp(meta.last_prediction)}.</b> Newer ones could not be made because a data source was unavailable.
+            <b>Predictions are from {stamp(meta.last_prediction)}.</b> Newer ones have not been made, so they may miss recent results and injuries.
           </p>
         )}
         {page === "game" ? <GamePage id={Number(id)} />

@@ -35,9 +35,13 @@ STATUS = {"out": "out", "out for season": "out", "doubtful": "doubtful",
 SUFFIX = re.compile(r"\b(jr|sr|ii|iii|iv)\b")
 
 
+def unaccented(name: str) -> str:
+    return unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+
+
 def simple(name: str) -> str:
     """A name without accents, punctuation, suffixes or capitals, for matching."""
-    plain = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+    plain = unaccented(name).lower()
     return re.sub(r"[^a-z]", "", SUFFIX.sub("", plain.replace(".", "")))
 
 
@@ -108,9 +112,12 @@ def parse_hdi(report: dict) -> pd.DataFrame:
     """The game-day status replaces the one from the night before."""
     rows = []
     for r in report.get("data") or []:
+        told = [s for s in (r.get("Game Day"), r.get("Initial")) if s and s.strip() != "-"]
+        if not told:  # "-" means not reported yet
+            continue
         date = pd.to_datetime(r["Week"], format="%a, %d %b %Y %H:%M:%S GMT")
         rows.append({"game_date": date, "team": r["TeamDisplay"], "player": r["Player"],
-                     "status": r.get("Game Day") or r.get("Initial"), "note": "conference report",
+                     "status": told[0], "note": "conference report",
                      "entered_at": None})
     return frame(rows)
 
@@ -146,7 +153,10 @@ def combine(manual: pd.DataFrame, reports: pd.DataFrame, player_games: pd.DataFr
     teams = pd.read_csv(config.REFERENCE / "teams.csv")
     names = pd.read_csv(config.REFERENCE / "team_names.csv")
     # An alias can be shared by two schools, so only names with one meaning are used.
+    plain = teams["name"].map(unaccented)  # one report writes "San Jose State", for example
     known = pd.concat([names[["source_name", "team_id"]],
+                       teams.assign(plain=plain)[["plain", "team_id"]].set_axis(
+                           ["source_name", "team_id"], axis=1),
                        teams[["name", "team_id"]].set_axis(["source_name", "team_id"], axis=1),
                        teams[["abbreviation", "team_id"]].set_axis(["source_name", "team_id"],
                                                                  axis=1)]).drop_duplicates()

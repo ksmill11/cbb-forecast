@@ -44,7 +44,15 @@ def test_the_game_day_status_replaces_the_first_one():
     assert parse_hdi(hdi("Available", "Out"))["status"].tolist() == ["out"]
     assert parse_hdi(hdi("Doubtful", None))["status"].tolist() == ["doubtful"]
     assert parse_hdi(hdi("Out", "Game Time Decision"))["status"].tolist() == ["questionable"]
+    assert parse_hdi(hdi("Out", "-"))["status"].tolist() == ["out"]  # not reported yet
+    assert parse_hdi(hdi("-", "-")).empty
     assert parse_hdi({"data": None}).empty
+
+
+def test_a_team_matches_without_its_accent():
+    r = combine(NONE, parse_hdi(hdi("Out", None, team="San Jose State")),
+                players((23, "Al Jones")), DAY)
+    assert r["team"].tolist() == ["San José State"]
 
 
 def test_manual_entries_win_and_past_games_are_ignored():
