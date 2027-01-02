@@ -1,6 +1,6 @@
 # Spread suggestions
 
-Updated 2027-01-01 22:41 UTC.
+Updated 2027-01-02 04:12 UTC.
 
 **Live record: 14 won, 20 lost, 0 tied.** That is 41.2%, give or take 16.8. Break-even at -110 is 52.4%.
 
@@ -12,7 +12,17 @@ Check injury news first. A big gap often means the line knows something the mode
 
 | date | game | suggestion | model has them | gap | chance when suggested | chance now | still suggested |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2027-01-02 | Mercyhurst at New Haven | New Haven +5.5 | losing by 0.7 | 4.8 | 54.0% | 53.2% | yes |
 | 2027-01-02 | Alabama at Mississippi State | Mississippi State +1.5 | winning by 3.3 | 4.8 | 53.7% | 53.7% | yes |
-| 2027-01-02 | Washington at Michigan | Michigan -11.5 | winning by 16.1 | 4.6 | 53.6% | 53.6% | yes |
-| 2027-01-02 | California at Duke | Duke -16.5 | winning by 19.5 | 3 | 52.4% | 52.4% | yes |
+| 2027-01-02 | Washington at Michigan | Michigan -11.5 | winning by 16.1 | 4.6 | 53.6% | 52.8% | yes |
+| 2027-01-02 | New Mexico at UTEP | UTEP +11.5 | losing by 7.8 | 3.7 | 53.0% | 53.0% | yes |
+| 2027-01-02 | Grambling at Prairie View A&M | Prairie View A&M +4.5 | losing by 0.8 | 3.7 | 53.0% | 53.0% | yes |
+| 2027-01-02 | UC Irvine at Cal State Fullerton | UC Irvine -2.5 | winning by 6.3 | 3.8 | 53.0% | 53.0% | yes |
+| 2027-01-02 | UT Martin at Lindenwood | Lindenwood +6.5 | losing by 3.3 | 3.2 | 52.6% | 52.6% | yes |
+| 2027-01-02 | East Tennessee State at Samford | East Tennessee State +1.5 | winning by 1.6 | 3.1 | 52.5% | 52.5% | yes |
+| 2027-01-02 | Denver at San Francisco | Denver +9.5 | losing by 6.5 | 3 | 52.5% | 52.5% | yes |
+| 2027-01-02 | Florida Gulf Coast at Little Rock | Florida Gulf Coast +3.5 | losing by 0.5 | 3 | 52.4% | 52.4% | yes |
+| 2027-01-02 | New Hampshire at UMass Lowell | New Hampshire +10.5 | losing by 6.4 | 4.1 | 53.4% | - | **no, withdrawn** |
 | 2027-01-02 | Chattanooga at The Citadel | The Citadel +8.5 | losing by 5.4 | 3.1 | 52.5% | - | **no, withdrawn** |
+| 2027-01-02 | California at Duke | Duke -16.5 | winning by 19.5 | 3 | 52.4% | - | **no, withdrawn** |
+| 2027-01-02 | Army at Loyola Maryland | Loyola Maryland +4.5 | losing by 1.6 | 2.9 | 52.4% | - | **no, withdrawn** |
